@@ -1,7 +1,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>CCAR-P Quick Search</title>
-<meta name="description" content="Tra cứu nhanh 119 câu hỏi và đáp án CCAR-P với tìm kiếm tức thì, lọc loại câu hỏi và xem đáp án đúng.">
+<meta name="description" content="Tra cứu nhiều bộ câu hỏi CCAR-P với tìm kiếm tức thì, lọc loại câu hỏi và xem đáp án đúng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@
   --good: #16724b;
   --good-soft: #e4f5ec;
   --shadow: 0 12px 32px rgba(28, 49, 66, .08);
+  --radius: 8px;
   --display: "Space Grotesk", sans-serif;
   --body: "DM Sans", sans-serif;
   --mono: "DM Mono", monospace;
@@ -59,7 +60,10 @@ h1 { max-width: 650px; margin: 0; font: 700 clamp(2.2rem, 6vw, 4.8rem)/.94 var(-
 .stat { padding: 14px; border-left: 2px solid var(--accent); background: var(--surface); }
 .stat strong { display: block; font: 700 25px/1 var(--display); font-variant-numeric: tabular-nums; }
 .stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; }
-.controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding-block: 8px 10px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); }
+.controls { display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 1fr) auto; gap: 8px; align-items: center; padding-block: 8px 10px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); }
+.set-select-wrap { min-width: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+#set-select { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 32px 10px 12px; background: var(--surface); color: var(--ink); font-size: 13px; box-shadow: var(--shadow); }
 .search-wrap { position: relative; }
 .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-family: var(--mono); }
 #search { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 36px 10px 34px; background: var(--surface); color: var(--ink); font-size: 14px; box-shadow: var(--shadow); }
@@ -132,7 +136,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     <div>
       <p class="eyebrow">Question bank · 2026</p>
       <h1 id="page-title">Tìm đúng câu.<br><em>Nhớ đúng đáp án.</em></h1>
-      <p class="hero-copy">Tra cứu tức thì bộ 119 câu hỏi CCAR-P. Gõ từ khóa tiếng Anh hoặc tiếng Việt, lọc theo dạng câu hỏi, rồi mở từng thẻ để xem đáp án đúng.</p>
+      <p class="hero-copy">Tra cứu nhiều bộ câu hỏi. Chọn một bộ đề hoặc <strong>All</strong> để tổng hợp tất cả, rồi tìm theo từ khóa tiếng Anh hoặc tiếng Việt và lọc theo dạng câu hỏi.</p>
     </div>
     <div class="stats" aria-label="Thống kê bộ câu hỏi">
       <div class="stat"><strong id="total-count">—</strong><span>câu hỏi</span></div>
@@ -140,7 +144,11 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     </div>
   </section>
 
-  <section class="controls" aria-label="Bộ lọc và tìm kiếm">
+  <section class="controls" aria-label="Bộ đề, bộ lọc và tìm kiếm">
+    <div class="set-select-wrap">
+      <label class="sr-only" for="set-select">Chọn bộ đề</label>
+      <select id="set-select" aria-label="Chọn bộ đề"><option value="">Đang tải bộ đề…</option></select>
+    </div>
     <div class="search-wrap">
       <span class="search-icon" aria-hidden="true">⌕</span>
       <input id="search" type="search" placeholder="Tìm theo câu hỏi, lựa chọn, ID hoặc đáp án…" autocomplete="off" aria-label="Tìm kiếm câu hỏi">
@@ -156,16 +164,17 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 
   <div class="results-line"><span id="result-summary">Đang tải bộ câu hỏi…</span><strong id="result-count"></strong></div>
   <section id="results" aria-live="polite"></section>
-  <footer>Đáp án được lấy từ file nguồn <code>CCARP_questions_answers.md</code>. Nhấn vào một câu để mở đầy đủ lựa chọn và đáp án.</footer>
+  <footer>Đáp án được lấy từ các file JSON trong repository. Thêm một file <code>.json</code> cùng thư mục rồi commit lên GitHub để bộ đề tự xuất hiện trong dropdown.</footer>
 </main>
 
 <script>
 (() => {
-  const state = { questions: [], query: '', filter: 'all' };
+  const state = { questions: [], query: '', filter: 'all', sets: [], selectedSet: 'all' };
   const $ = (selector) => document.querySelector(selector);
   const results = $('#results');
   const search = $('#search');
   const clear = $('#clear-search');
+  const setSelect = $('#set-select');
 
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
   const typeLabel = (type) => ({ single: 'Chọn 1', multiple: 'Chọn nhiều', table: 'Bảng' }[type] || type);
@@ -190,18 +199,62 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     clear.style.display = state.query ? 'block' : 'none';
   }
 
+  async function listQuestionSets() {
+    const url = 'https://api.github.com/repos/quangvu1809/AnthropicStudy/contents/';
+    const response = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!response.ok) throw new Error(`Không thể đọc danh sách bộ đề (HTTP ${response.status})`);
+    const files = await response.json();
+    return files.filter((file) => file.type === 'file' && file.name.toLowerCase().endsWith('.json')).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  }
+
+  function setLabel(filename) { return filename.replace(/\.json$/i, ''); }
+
+  function populateSetSelect(files) {
+    state.sets = files;
+    setSelect.innerHTML = '<option value="all">All — tất cả bộ đề</option>' + files.map((file) => `<option value="${escapeHTML(file.name)}">${escapeHTML(setLabel(file.name))}</option>`).join('');
+    setSelect.value = state.selectedSet;
+  }
+
+  async function loadQuestions(urls) {
+    const responses = await Promise.all(urls.map(async (url) => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const questions = await response.json();
+      if (!Array.isArray(questions)) throw new Error('JSON không có dạng danh sách câu hỏi');
+      return questions;
+    }));
+    return responses.flat();
+  }
+
   async function load() {
     try {
-      const response = await fetch('./questions.json');
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      state.questions = await response.json();
+      const files = await listQuestionSets();
+      if (!files.length) throw new Error('Không tìm thấy file JSON nào');
+      populateSetSelect(files);
+      const selectedFiles = state.selectedSet === 'all' ? files : files.filter((file) => file.name === state.selectedSet);
+      state.questions = await loadQuestions(selectedFiles.map((file) => file.download_url));
       $('#total-count').textContent = state.questions.length;
       render();
     } catch (error) {
       $('#result-summary').textContent = 'Không thể tải dữ liệu';
-      results.innerHTML = `<div class="load-error"><strong>Chưa tải được questions.json.</strong><br>Hãy đảm bảo file <code>questions.json</code> nằm cùng thư mục với <code>index.html</code> khi đưa lên GitHub Pages.</div>`;
+      results.innerHTML = `<div class="load-error"><strong>Chưa tải được danh sách bộ đề.</strong><br>${escapeHTML(error.message)}<br>Hãy mở trang qua GitHub Pages hoặc một web server để trình duyệt cho phép tải dữ liệu.</div>`;
     }
   }
+
+  setSelect.addEventListener('change', async (event) => {
+    state.selectedSet = event.target.value;
+    setSelect.disabled = true;
+    $('#result-summary').textContent = 'Đang tải bộ câu hỏi…';
+    results.innerHTML = '';
+    try {
+      const files = state.selectedSet === 'all' ? state.sets : state.sets.filter((file) => file.name === state.selectedSet);
+      state.questions = await loadQuestions(files.map((file) => file.download_url));
+      $('#total-count').textContent = state.questions.length;
+      render();
+    } catch (error) {
+      results.innerHTML = `<div class="load-error"><strong>Chưa tải được bộ đề.</strong><br>${escapeHTML(error.message)}</div>`;
+    } finally { setSelect.disabled = false; }
+  });
 
   search.addEventListener('input', (event) => { state.query = event.target.value; render(); });
   clear.addEventListener('click', () => { search.value = ''; state.query = ''; search.focus(); render(); });
