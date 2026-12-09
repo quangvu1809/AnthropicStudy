@@ -1,7 +1,8 @@
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>CCAR-P Quick Search</title>
-<meta name="description" content="Tra cứu nhiều bộ câu hỏi CCAR-P với tìm kiếm tức thì, lọc loại câu hỏi và xem đáp án đúng.">
+<title>CCAR-P / CCAR-F — Study Desk</title>
+<meta name="description" content="Tra cứu và luyện đề nhiều bộ câu hỏi CCAR-P, CCAR-F với tìm kiếm tức thì, lọc loại câu hỏi và chế độ luyện tập có chấm điểm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -99,6 +100,57 @@ h1 { max-width: 650px; margin: 0; font: 700 clamp(2.2rem, 6vw, 4.8rem)/.94 var(-
 .empty strong { display: block; margin-bottom: 6px; color: var(--ink); font-family: var(--display); font-size: 19px; }
 .load-error { padding: 24px; border: 1px solid #bd5c5c; border-radius: 10px; background: var(--surface); color: var(--ink); }
 footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.mode-switch { display: flex; gap: 6px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-raised); }
+.mode-button { border: 0; border-radius: 7px; padding: 8px 11px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.mode-button.active { background: var(--accent); color: var(--bg); }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.practice-panel { margin: 8px 0 16px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+.practice-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.practice-heading h2 { margin: 0; font: 700 22px/1.1 var(--display); letter-spacing: -.04em; }
+.practice-heading p { max-width: 520px; margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.quiz-setup { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
+.quiz-field { display: grid; gap: 5px; color: var(--muted); font-size: 11px; font-weight: 700; }
+.quiz-field select { min-width: 150px; border: 1px solid var(--line); border-radius: 7px; padding: 9px 28px 9px 10px; background: var(--surface); color: var(--ink); font-size: 13px; }
+.primary-button, .secondary-button { border-radius: 7px; padding: 9px 13px; font-size: 12px; font-weight: 700; }
+.primary-button { border: 1px solid var(--accent); background: var(--accent); color: var(--bg); }
+.secondary-button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.quiz-shell { display: grid; gap: 12px; }
+.quiz-topline, .quiz-navigation { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.quiz-topline { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.quiz-progress { height: 5px; margin: 8px 0 4px; overflow: hidden; border-radius: 999px; background: var(--surface-raised); }
+.quiz-progress span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .2s ease; }
+.quiz-card { padding: 18px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.quiz-card h3 { margin: 0 0 9px; font: 600 18px/1.35 var(--display); }
+.quiz-prompt { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+.quiz-options { display: grid; gap: 8px; }
+.quiz-option { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 10px; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; background: var(--surface); color: var(--ink); text-align: left; font-size: 13px; line-height: 1.45; }
+.quiz-option:hover, .quiz-option.selected { border-color: var(--accent); background: var(--accent-soft); }
+.quiz-option.correct { border-color: var(--good); background: var(--good-soft); }
+.quiz-option.wrong { border-color: #bd5c5c; background: color-mix(in srgb, #bd5c5c 10%, var(--surface)); }
+.quiz-option:disabled { cursor: default; }
+.quiz-letter { color: var(--accent-strong); font-family: var(--mono); font-weight: 700; }
+.table-practice { display: grid; gap: 8px; }
+.table-row { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; line-height: 1.45; }
+.table-row.correct { border-color: var(--good); background: var(--good-soft); }
+.table-row.wrong { border-color: #bd5c5c; background: color-mix(in srgb, #bd5c5c 10%, var(--surface)); }
+.table-row select { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 8px; background: var(--surface); color: var(--ink); font-size: 12px; }
+.answer-feedback { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--good); background: var(--good-soft); color: var(--ink); font-size: 12px; line-height: 1.55; }
+.answer-feedback strong { color: var(--good); }
+.quiz-navigation { padding-top: 2px; }
+.quiz-navigation .nav-group { display: flex; gap: 7px; }
+.quiz-navigation button:disabled { opacity: .45; cursor: default; }
+.quiz-score { color: var(--muted); font-size: 12px; }
+.quiz-summary { padding: 18px; border: 1px solid var(--good); border-radius: 9px; background: var(--good-soft); }
+.quiz-summary h3 { margin: 0 0 4px; font: 600 20px/1.3 var(--display); }
+.quiz-summary p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.quiz-summary .score-value { color: var(--good); font-family: var(--mono); font-size: 15px; font-weight: 700; }
+.summary-list { display: grid; gap: 6px; max-height: 320px; margin: 14px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.summary-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.4; }
+.summary-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.summary-item strong { flex: none; font-family: var(--mono); }
+.summary-item.correct strong { color: var(--good); }
+.summary-item.wrong strong { color: #bd5c5c; }
+
 @media (max-width: 700px) {
   .shell { padding-block: 6px 32px; }
   .topbar { margin-bottom: 4px; }
@@ -123,15 +175,42 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   .prompt { margin: 12px 0; font-size: 12px; line-height: 1.45; }
   .option { gap: 7px; padding: 7px 8px; font-size: 11px; line-height: 1.35; }
   .answer-box { margin-top: 10px; padding-top: 10px; }
+  .practice-panel { padding: 13px; }
+  .practice-heading { display: block; margin-bottom: 12px; }
+  .practice-heading h2 { font-size: 19px; }
+  .practice-heading p { font-size: 11px; }
+  .quiz-setup { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 7px; }
+  .quiz-field select, .primary-button { width: 100%; min-width: 0; }
+  .quiz-field:first-child { grid-column: 1 / -1; }
+  .quiz-card { padding: 13px; }
+  .quiz-card h3 { font-size: 15px; }
+  .quiz-prompt { font-size: 12px; line-height: 1.45; }
+  .quiz-option { padding: 9px 10px; font-size: 11px; }
+  .table-row { grid-template-columns: 1fr; gap: 6px; font-size: 11px; }
+  .quiz-navigation { align-items: stretch; flex-wrap: wrap; }
+  .quiz-navigation .nav-group { flex: 1 1 100%; order: 2; flex-wrap: wrap; }
+  .quiz-navigation > button { order: 1; flex: 1; }
+  .quiz-navigation button { flex: 1; }
+  .quiz-score { font-size: 10px; }
+  .quiz-summary { padding: 14px; }
+  .quiz-summary h3 { font-size: 17px; }
+  .summary-list { max-height: 240px; }
+  .summary-item { font-size: 11px; }
+  .brand-sub { display: none; }
+  .topbar-actions { gap: 6px; }
+  .mode-switch { gap: 4px; padding: 3px; }
+  .mode-button { padding: 6px 8px; font-size: 10px; }
+  .theme-toggle { padding: 6px 8px; font-size: 10px; }
   footer { margin-top: 20px; font-size: 10px; }
 }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
 </style>
 
 <main class="shell">
   <header class="topbar">
-    <a class="brand" href="."><span class="brand-mark">Q</span><span>CCAR-P / quick search</span></a>
-    <button class="theme-toggle" id="theme-toggle" type="button">Đổi giao diện</button>
+    <a class="brand" href="."><span class="brand-mark">Q</span><span>CCAR-P <span class="brand-sub">/ study desk</span></span></a>
+    <div class="topbar-actions"><div class="mode-switch" role="tablist" aria-label="Chọn chế độ"><button class="mode-button active" data-mode="search" type="button" role="tab" aria-selected="true">Live Search</button><button class="mode-button" data-mode="practice" type="button" role="tab" aria-selected="false">Luyện đề</button></div><button class="theme-toggle" id="theme-toggle" type="button">Đổi giao diện</button></div>
   </header>
 
   <section class="hero" aria-labelledby="page-title">
@@ -146,7 +225,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     </div>
   </section>
 
-  <section class="controls" aria-label="Bộ đề, bộ lọc và tìm kiếm">
+  <section class="controls search-only" aria-label="Bộ đề, bộ lọc và tìm kiếm">
     <div class="set-select-wrap">
       <label class="sr-only" for="set-select">Chọn bộ đề</label>
       <select id="set-select" aria-label="Chọn bộ đề"><option value="">Đang tải bộ đề…</option></select>
@@ -164,14 +243,24 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     </div>
   </section>
 
+  <div id="practice-view" hidden>
+    <section class="practice-panel" aria-labelledby="practice-title">
+      <div class="practice-heading"><div><h2 id="practice-title">Tạo bộ đề luyện tập</h2><p>Chọn bộ câu hỏi và số lượng. Bạn có thể quay lại câu trước để xem lại lựa chọn, đáp án đúng và mẹo nhớ keyword.</p></div></div>
+      <div class="quiz-setup"><label class="quiz-field">Nguồn câu hỏi<select id="practice-set"></select></label><label class="quiz-field">Số câu<select id="practice-size"><option value="10">10 câu</option><option value="20">20 câu</option><option value="50">50 câu</option><option value="all">Toàn bộ</option></select></label><button class="primary-button" id="start-practice" type="button">Tạo bộ đề</button></div>
+    </section>
+    <section id="quiz-shell" class="quiz-shell" aria-live="polite"></section>
+  </div>
+
+  <div id="search-view">
   <div class="results-line"><span id="result-summary">Đang tải bộ câu hỏi…</span><strong id="result-count"></strong></div>
   <section id="results" aria-live="polite"></section>
   <footer>Đáp án được lấy từ các file JSON trong repository. Thêm một file <code>.json</code> cùng thư mục rồi commit lên GitHub để bộ đề tự xuất hiện trong dropdown.</footer>
+  </div>
 </main>
 
 <script>
 (() => {
-  const state = { questions: [], query: '', filter: 'all', sets: [], selectedSet: 'all' };
+  const state = { questions: [], practiceQuestions: [], query: '', filter: 'all', sets: [], selectedSet: 'all', mode: 'search', quiz: null };
   const $ = (selector) => document.querySelector(selector);
   const results = $('#results');
   const search = $('#search');
@@ -186,6 +275,156 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     const answer = question.answers.join(', ');
     const options = question.options.map((option) => `<li class="option ${option.correct ? 'correct' : ''}"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}</span></li>`).join('');
     return `<details class="card"><summary><span class="number">${String(question.number).padStart(3, '0')}</span><span><span class="question-title">${escapeHTML(question.title)}</span><span class="meta"><span class="tag">ID ${escapeHTML(question.id)}</span><span class="tag">${typeLabel(question.type)}</span><span class="answer-preview">Đáp án: ${escapeHTML(answer)}</span></span></span></summary><div class="detail"><p class="prompt">${escapeHTML(question.prompt)}</p><ul class="options">${options}</ul><div class="answer-box"><span class="answer-label">Đáp án đúng</span><span class="answer-value">${escapeHTML(answer)}</span></div></div></details>`;
+  }
+
+  // ----- Practice mode -----
+
+  const quizShell = $('#quiz-shell');
+  const shuffled = (array) => array.map((item) => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+
+  function memoHint(question) {
+    const letters = question.answers.join(', ');
+    const correct = question.options.filter((option) => option.correct).map((option) => option.text);
+    const words = correct.join(' ').split(/\s+/).filter((word) => word.length > 3 && !/^(the|and|for|that|with|from|this|when|which|into|your|each|must|should|would|could|their|them|than|then|only|also|have|has|are|was|not|but|all|can|its|it's|use|using|used|via|per|by|to|of|in|on|a|an|or|as|is|it|be)$/i.test(word));
+    const keywords = [...new Set(words.map((word) => word.replace(/[^A-Za-zÀ-ỹ0-9'-]/g, '')).filter(Boolean))].slice(0, 5);
+    return keywords.length ? keywords.map((word) => word.toUpperCase()).join(' · ') : escapeHTML(letters);
+  }
+
+  function startPractice() {
+    const source = $('#practice-set').value;
+    const sizeChoice = $('#practice-size').value;
+    const pool = (source === 'all' ? state.practiceQuestions : state.practiceQuestions.filter((question) => (question.__source || '') === source))
+      .filter((question) => question.options.length && (question.title || question.prompt));
+    if (!pool.length) return;
+    const picked = shuffled(pool).slice(0, sizeChoice === 'all' ? pool.length : Number(sizeChoice));
+    state.quiz = { items: picked, current: 0, responses: {}, revealed: {}, finished: false };
+    renderQuiz();
+    quizShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function quizItemHTML(item, index) {
+    const response = state.quiz.responses[index];
+    const revealed = state.quiz.revealed[index];
+    const hasResponse = item.type === 'table'
+      ? !!(response && Object.keys(response).length)
+      : Array.isArray(response) ? response.length > 0 : response != null;
+    const header = `<div class="quiz-topline"><span>Câu ${index + 1}/${state.quiz.items.length} · ID ${escapeHTML(item.id)} · ${typeLabel(item.type)}</span><span class="quiz-score">${revealed && item.type !== 'table' ? `Đáp án đúng: <strong>${escapeHTML(item.answers.join(', '))}</strong>` : ''}</span></div>`;
+    const promptHTML = `<h3>${escapeHTML(item.title || `Câu hỏi ${item.number}`)}</h3><p class="quiz-prompt">${escapeHTML(item.prompt || '')}</p>`;
+    let body = '';
+    if (item.type === 'table') {
+      const categories = [...new Set(item.answers)];
+      body = `<div class="table-practice">${item.options.map((option, optionIndex) => {
+        const value = response?.[optionIndex] ?? '';
+        const isRight = revealed && value === item.answers[optionIndex];
+        const wrongChoices = revealed && !isRight ? `<span class="tag" style="color:var(--good)">Đúng: ${escapeHTML(item.answers[optionIndex])}</span>` : '';
+        return `<div class="table-row ${revealed ? (isRight ? 'correct' : 'wrong') : ''}"><span>${escapeHTML(option.text)}</span><span style="display:grid;gap:6px"><select data-row="${optionIndex}" ${revealed ? 'disabled' : ''}><option value="">— chọn —</option>${categories.map((category) => `<option value="${escapeHTML(category)}" ${value === category ? 'selected' : ''}>${escapeHTML(category)}</option>`).join('')}</select>${wrongChoices}</span></div>`;
+      }).join('')}</div>`;
+    } else {
+      const isMultiple = item.type === 'multiple';
+      body = `<div class="quiz-options">${item.options.map((option, optionIndex) => {
+        const chosen = isMultiple ? (response || []).includes(optionIndex) : response === optionIndex;
+        const classes = ['quiz-option'];
+        if (chosen && !revealed) classes.push('selected');
+        if (revealed && option.correct) classes.push('correct');
+        if (revealed && chosen && !option.correct) classes.push('wrong');
+        return `<button class="${classes.join(' ')}" type="button" data-option="${optionIndex}" ${revealed ? 'disabled' : ''}><span class="quiz-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}</span></button>`;
+      }).join('')}</div>`;
+    }
+    const answerText = item.answers.join(item.type === 'table' ? ' · ' : ', ');
+    const hint = item.type === 'table' ? '' : ` — mẹo nhớ: <code>${memoHint(item)}</code>`;
+    const feedback = revealed ? `<div class="answer-feedback"><strong>${escapeHTML(answerText)}</strong>${hint}${hasResponse ? '' : ' · <em>bạn chưa chọn đáp án nào</em>'}</div>` : '';
+    const checkButton = !revealed && hasResponse ? `<div style="margin-top:14px"><button class="primary-button" type="button" data-action="check">Check answer</button></div>` : '';
+    return `<article class="quiz-card">${header}${promptHTML}${body}${feedback}${checkButton}</article>`;
+  }
+
+  function isCorrect(item, response) {
+    if (item.type === 'table') return !!response && item.options.every((_, rowIndex) => response[rowIndex] === item.answers[rowIndex]);
+    const correctIndices = item.options.map((option, optionIndex) => (option.correct ? optionIndex : -1)).filter((optionIndex) => optionIndex >= 0);
+    if (item.type === 'multiple') {
+      const chosen = [...(Array.isArray(response) ? response : [])].sort((a, b) => a - b);
+      return chosen.length === correctIndices.length && correctIndices.every((value, position) => chosen[position] === value);
+    }
+    return response != null && item.options[response]?.correct === true;
+  }
+
+  function summaryHTML() {
+    const quiz = state.quiz;
+    const total = quiz.items.length;
+    const correctCount = quiz.items.reduce((sum, item, itemIndex) => sum + (isCorrect(item, quiz.responses[itemIndex]) ? 1 : 0), 0);
+    const percent = total ? Math.round((correctCount / total) * 100) : 0;
+    const rows = quiz.items.map((item, itemIndex) => {
+      const ok = isCorrect(item, quiz.responses[itemIndex]);
+      return `<li class="summary-item ${ok ? 'correct' : 'wrong'}"><span>${itemIndex + 1}. ${escapeHTML(item.title || `Câu ${item.number}`)}</span><strong>${ok ? '✓' : '✗'}</strong></li>`;
+    }).join('');
+    return `<div class="quiz-summary"><h3>Kết quả luyện tập</h3><p>Đúng <span class="score-value">${correctCount}/${total}</span> câu · ${percent}%</p><ul class="summary-list">${rows}</ul></div>`;
+  }
+
+  function renderQuiz() {
+    const quiz = state.quiz;
+    if (!quiz) { quizShell.innerHTML = ''; return; }
+    const index = quiz.current;
+    const answeredCount = Object.keys(quiz.revealed).length;
+    const progress = Math.round((answeredCount / quiz.items.length) * 100);
+    const atLast = index === quiz.items.length - 1;
+    const allAnswered = quiz.items.every((_, itemIndex) => quiz.revealed[itemIndex]);
+    const finished = quiz.finished;
+    const summary = finished ? summaryHTML() : '';
+    const nav = `<div class="quiz-navigation"><button class="secondary-button" type="button" data-action="prev" ${index === 0 ? 'disabled' : ''}>← Quay lại</button><div class="nav-group"><button class="secondary-button" type="button" data-action="next" ${atLast ? 'disabled' : ''}>Câu tiếp →</button>${!finished && !allAnswered && !quiz.revealed[index] ? '<button class="secondary-button" type="button" data-action="skip-check">Bỏ qua &amp; xem đáp án</button>' : ''}</div>${finished ? '' : '<button class="primary-button" type="button" data-action="finish">Kết thúc</button>'}</div>`;
+    quizShell.innerHTML = `${summary}<div class="quiz-progress" role="progressbar" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100"><span style="width:${progress}%"></span></div><div class="quiz-topline" style="justify-content:space-between"><span>Đã check: ${answeredCount}/${quiz.items.length}</span><span>${finished ? 'Đã kết thúc' : atLast ? 'Câu cuối' : ''}</span></div>${quizItemHTML(quiz.items[index], index)}${nav}`;
+  }
+
+  function revealCurrent() { state.quiz.revealed[state.quiz.current] = true; renderQuiz(); }
+
+  function practiceClick(event) {
+    const target = event.target.closest('button, select');
+    if (!target || !state.quiz) return;
+    const quiz = state.quiz;
+    const index = quiz.current;
+    const item = quiz.items[index];
+    if (target.matches('select[data-row]')) {
+      const responses = quiz.responses[index] || {};
+      responses[target.dataset.row] = target.value;
+      quiz.responses[index] = responses;
+      if (event.type === 'change') renderQuiz();
+      return;
+    }
+    const action = target.dataset.action || (target.dataset.option != null ? 'option' : null);
+    if (action === 'option') {
+      const optionIndex = Number(target.dataset.option);
+      if (item.type === 'multiple') {
+        const chosen = new Set(quiz.responses[index] || []);
+        chosen.has(optionIndex) ? chosen.delete(optionIndex) : chosen.add(optionIndex);
+        quiz.responses[index] = [...chosen].sort((a, b) => a - b);
+      } else {
+        quiz.responses[index] = quiz.responses[index] === optionIndex ? undefined : optionIndex;
+      }
+      renderQuiz();
+    } else if (action === 'check') {
+      revealCurrent();
+    } else if (action === 'skip-check') {
+      revealCurrent();
+    } else if (action === 'prev') {
+      quiz.current = Math.max(0, index - 1); renderQuiz();
+    } else if (action === 'next') {
+      quiz.current = Math.min(quiz.items.length - 1, index + 1); renderQuiz();
+    } else if (action === 'finish') {
+      quiz.revealed = Object.fromEntries(quiz.items.map((_, itemIndex) => [itemIndex, true]));
+      quiz.finished = true;
+      renderQuiz();
+      quizShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    document.querySelectorAll('.mode-button').forEach((button) => {
+      const active = button.dataset.mode === mode;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-selected', String(active));
+    });
+    $('#search-view').hidden = mode !== 'search';
+    $('#practice-view').hidden = mode !== 'practice';
+    document.querySelectorAll('.search-only').forEach((element) => { element.style.display = mode === 'search' ? '' : 'none'; });
   }
 
   function render() {
@@ -223,9 +462,14 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const questions = await response.json();
       if (!Array.isArray(questions)) throw new Error('JSON không có dạng danh sách câu hỏi');
-      return questions;
+      const filename = decodeURIComponent(url.split('/').pop().split('?')[0]);
+      return questions.map((question) => ({ ...question, __source: filename }));
     }));
     return responses.flat();
+  }
+
+  function populatePracticeSelect() {
+    $('#practice-set').innerHTML = '<option value="all">All — toàn bộ câu hỏi</option>' + state.sets.map((file) => `<option value="${escapeHTML(file.name)}">${escapeHTML(setLabel(file.name))}</option>`).join('');
   }
 
   async function load() {
@@ -233,8 +477,9 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
       const files = await listQuestionSets();
       if (!files.length) throw new Error('Không tìm thấy file JSON nào');
       populateSetSelect(files);
-      const selectedFiles = state.selectedSet === 'all' ? files : files.filter((file) => file.name === state.selectedSet);
-      state.questions = await loadQuestions(selectedFiles.map((file) => file.download_url));
+      populatePracticeSelect();
+      state.practiceQuestions = await loadQuestions(files.map((file) => file.download_url));
+      state.questions = state.selectedSet === 'all' ? state.practiceQuestions : state.practiceQuestions.filter((question) => question.__source === state.selectedSet);
       $('#total-count').textContent = state.questions.length;
       render();
     } catch (error) {
@@ -275,6 +520,11 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     try { localStorage.setItem('ccarp-theme', next); } catch (_) {}
   });
   try { const saved = localStorage.getItem('ccarp-theme'); if (saved) document.documentElement.dataset.theme = saved; } catch (_) {}
+  document.querySelectorAll('.mode-button').forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode)));
+  $('#start-practice').addEventListener('click', startPractice);
+  quizShell.addEventListener('click', practiceClick);
+  quizShell.addEventListener('change', practiceClick);
+  setMode('search');
   load();
 })();
 </script>
