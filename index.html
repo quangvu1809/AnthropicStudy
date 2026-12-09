@@ -124,8 +124,12 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 .quiz-card h3 { margin: 0 0 9px; font: 600 18px/1.35 var(--display); }
 .quiz-prompt { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
 .quiz-options { display: grid; gap: 8px; }
-.quiz-option { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 10px; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; background: var(--surface); color: var(--ink); text-align: left; font-size: 13px; line-height: 1.45; }
-.quiz-option:hover, .quiz-option.selected { border-color: var(--accent); background: var(--accent-soft); }
+.quiz-option { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 10px; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 11px 34px 11px 12px; background: var(--surface); color: var(--ink); text-align: left; font-size: 13px; line-height: 1.45; }
+@media (hover: hover) {
+  .quiz-option:hover:not(:disabled):not(.selected) { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+}
+.quiz-option.selected { border-color: var(--accent); background: var(--accent-soft); }
+.quiz-option.selected::after { content: "✓"; position: absolute; top: 9px; right: 12px; color: var(--accent-strong); font-family: var(--mono); font-size: 13px; font-weight: 700; }
 .quiz-option.correct { border-color: var(--good); background: var(--good-soft); }
 .quiz-option.wrong { border-color: #bd5c5c; background: color-mix(in srgb, #bd5c5c 10%, var(--surface)); }
 .quiz-option:disabled { cursor: default; }
@@ -205,7 +209,8 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   .quiz-card { padding: 13px; }
   .quiz-card h3 { font-size: 15px; }
   .quiz-prompt { font-size: 12px; line-height: 1.45; }
-  .quiz-option { padding: 9px 10px; font-size: 11px; }
+  .quiz-option { padding: 9px 30px 9px 10px; font-size: 11px; }
+  .quiz-option.selected::after { top: 8px; right: 10px; font-size: 12px; }
   .table-row { grid-template-columns: 1fr; gap: 6px; font-size: 11px; }
   .quiz-navigation { align-items: stretch; flex-wrap: wrap; }
   .quiz-navigation .nav-group { display: contents; }
@@ -410,7 +415,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
         if (chosen && !revealed) classes.push('selected');
         if (revealed && option.correct) classes.push('correct');
         if (revealed && chosen && !option.correct) classes.push('wrong');
-        return `<button class="${classes.join(' ')}" type="button" data-option="${optionIndex}" ${revealed ? 'disabled' : ''}><span class="quiz-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}</span></button>`;
+        return `<button class="${classes.join(' ')}" type="button" aria-pressed="${chosen}" data-option="${optionIndex}" ${revealed ? 'disabled' : ''}><span class="quiz-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}</span></button>`;
       }).join('')}</div>`;
     }
     const answerText = item.answers.join(item.type === 'table' ? ' · ' : ', ');
