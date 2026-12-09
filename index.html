@@ -550,6 +550,8 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 
   function renderQuiz() {
     const quiz = state.quiz;
+    const quizInProgress = !!quiz && !quiz.finished;
+    document.querySelectorAll('.review-panel').forEach((panel) => { panel.hidden = quizInProgress; });
     if (!quiz) { quizShell.innerHTML = ''; return; }
     const index = quiz.current;
     const answeredCount = Object.keys(quiz.revealed).length;
