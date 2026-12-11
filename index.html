@@ -49,7 +49,7 @@ button, input { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .shell { width: min(1080px, 100%); margin: 0 auto; padding-block: 10px 48px; }
-.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; padding-block: 8px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 700; letter-spacing: -.03em; }
 .brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--bg); font-family: var(--mono); font-size: 13px; }
 .theme-toggle { border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; }
@@ -61,7 +61,7 @@ h1 { max-width: 650px; margin: 0; font: 700 clamp(2.2rem, 6vw, 4.8rem)/.94 var(-
 .stat { padding: 14px; border-left: 2px solid var(--accent); background: var(--surface); }
 .stat strong { display: block; font: 700 25px/1 var(--display); font-variant-numeric: tabular-nums; }
 .stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; }
-.controls { display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 1fr) auto; gap: 8px; align-items: center; padding-block: 8px 10px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); }
+.controls { display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 1fr) auto; gap: 8px; align-items: center; padding-block: 8px 10px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--topbar-height, 0px)); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); }
 .set-select-wrap { min-width: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 #set-select { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 32px 10px 12px; background: var(--surface); color: var(--ink); font-size: 13px; box-shadow: var(--shadow); }
@@ -116,7 +116,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 .primary-button, .secondary-button { border-radius: 7px; padding: 9px 13px; font-size: 12px; font-weight: 700; }
 .primary-button { border: 1px solid var(--accent); background: var(--accent); color: var(--bg); }
 .secondary-button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-.quiz-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.quiz-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--topbar-height, 0px) + 8px); }
 .quiz-shell > * { min-width: 0; }
 .quiz-topline, .quiz-navigation { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .quiz-topline { color: var(--muted); font-family: var(--mono); font-size: 11px; }
@@ -1063,9 +1063,16 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   });
   quizShell.addEventListener('click', practiceClick);
   quizShell.addEventListener('change', practiceClick);
+  const topbar = document.querySelector('.topbar');
+  const syncTopbarHeight = () => {
+    document.documentElement.style.setProperty('--topbar-height', `${topbar.offsetHeight}px`);
+  };
+  syncTopbarHeight();
+  if (window.ResizeObserver) new ResizeObserver(syncTopbarHeight).observe(topbar);
+  else window.addEventListener('resize', syncTopbarHeight);
   renderReview();
   setMode('search');
-  const boot = () => { load(); loadTipsDocs(); };
+  const boot = () => { syncTopbarHeight(); load(); loadTipsDocs(); };
   if (document.documentElement.dataset.authed === '1') boot();
   else window.addEventListener('ccarp:authed', boot, { once: true });
 })();
