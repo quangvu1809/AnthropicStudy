@@ -1,0 +1,572 @@
+[
+    {
+        "number":  51,
+        "id":  "117391",
+        "type":  "dropdown",
+        "kind":  "_Phân loại (dropdown)_",
+        "title":  "You are classifying chunking strategies by the corpus type each is best suited to: 'Lon...",
+        "prompt":  "You are classifying chunking strategies by the corpus type each is best suited to: 'Long Structured Documents', 'Heterogeneous Short Records', or 'Code or Hierarchical Specifications'.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Function-level or section-level chunking for code modules",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Code or Hierarchical Specifications"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "Tree-aware chunking that follows code or specification hierarchy",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Code or Hierarchical Specifications"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Per-record chunking where each record is one chunk",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Heterogeneous Short Records"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Semantic chunking along clause or paragraph boundaries",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Long Structured Documents"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "Fixed-size chunking with overlap for short records of similar length",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Heterogeneous Short Records"
+                        },
+                        {
+                            "letter":  "F",
+                            "text":  "Hierarchical chunking that mirrors document section structure",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Long Structured Documents"
+                        }
+                    ],
+        "answers":  [
+                        "A:Code or Hierarchical Specifications",
+                        "B:Code or Hierarchical Specifications",
+                        "C:Heterogeneous Short Records",
+                        "D:Long Structured Documents",
+                        "E:Heterogeneous Short Records",
+                        "F:Long Structured Documents"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Không có mẹo; mỗi lựa chọn dùng đúng 2 lần",
+                    "dap_an_theo_meo":  [
+
+                                        ],
+                    "tu_khoa_de":  [
+                                       "Long",
+                                       "Heterogeneous",
+                                       "Code"
+                                   ],
+                    "cau_tuong_tu":  [
+                                         91
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->F: Code, Code, Heterogeneous, Long, Heterogeneous, Long. Giống câu #91 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  60,
+        "id":  "117348",
+        "type":  "dropdown",
+        "kind":  "_Phân loại (dropdown)_",
+        "title":  "You are classifying token-management tactics by where in the request lifecycle each tac...",
+        "prompt":  "You are classifying token-management tactics by where in the request lifecycle each tactic applies.\n\nFor each of the tactics, select where in the request lifecycle each tactic applies: \"Input Preparation\", \"Prompt Construction\", or \"Output Handling\".",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Persist the validated output for downstream consumption and audit.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Output Handling"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "Order the prompt sections so cacheable content sits before per-request content.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Prompt Construction"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Summarize prior conversation history when full history is no longer needed.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Input Preparation"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Validate the model's structured output against the expected schema.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Output Handling"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "Move stable repeated content into a cacheable prefix at the head of the prompt.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Prompt Construction"
+                        },
+                        {
+                            "letter":  "F",
+                            "text":  "Trim retrieved passages to spans relevant to the user's question.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Input Preparation"
+                        }
+                    ],
+        "answers":  [
+                        "A:Output Handling",
+                        "B:Prompt Construction",
+                        "C:Input Preparation",
+                        "D:Output Handling",
+                        "E:Prompt Construction",
+                        "F:Input Preparation"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Không có mẹo; mỗi lựa chọn dùng đúng 2 lần",
+                    "dap_an_theo_meo":  [
+
+                                        ],
+                    "tu_khoa_de":  [
+                                       "Input",
+                                       "Prompt",
+                                       "Output"
+                                   ],
+                    "cau_tuong_tu":  [
+                                         71
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->F: Output, Prompt, Input, Output, Prompt, Input. Giống câu #71 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  71,
+        "id":  "3498",
+        "type":  "dropdown",
+        "kind":  "_Phân loại (dropdown)_",
+        "title":  "At Alderbrook Travel, a support assistant answers booking questions over long chats and...",
+        "prompt":  "At Alderbrook Travel, a support assistant answers booking questions over long chats and pulls help articles for each request. You are sorting its token-saving steps by the stage where each step belongs. For each of the tactics, select where in the request lifecycle each tactic applies: 'Input Preparation', 'Prompt Construction', or 'Output Handling'.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Store the checked answer where later teams and auditors can reuse it.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Output Handling"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "Arrange the prompt blocks so reusable material comes before material that changes with each request.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Prompt Construction"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Condense earlier chat turns once the full transcript is no longer required.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Input Preparation"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Check the model's JSON answer against the required field layout before using it.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Output Handling"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "Place repeated stable material in a reusable prefix at the start of the prompt.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Prompt Construction"
+                        },
+                        {
+                            "letter":  "F",
+                            "text":  "Cut retrieved help articles down to the passages that answer the current question.",
+                            "choices":  [
+                                            "Input Preparation",
+                                            "Prompt Construction",
+                                            "Output Handling"
+                                        ],
+                            "correct":  "Input Preparation"
+                        }
+                    ],
+        "answers":  [
+                        "A:Output Handling",
+                        "B:Prompt Construction",
+                        "C:Input Preparation",
+                        "D:Output Handling",
+                        "E:Prompt Construction",
+                        "F:Input Preparation"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Không có mẹo; mỗi lựa chọn dùng đúng 2 lần",
+                    "dap_an_theo_meo":  [
+
+                                        ],
+                    "tu_khoa_de":  [
+                                       "Input",
+                                       "Prompt",
+                                       "Output"
+                                   ],
+                    "cau_tuong_tu":  [
+                                         60
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->F: Output, Prompt, Input, Output, Prompt, Input. Giống câu #60 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  79,
+        "id":  "3476",
+        "type":  "dropdown",
+        "kind":  "_Phân loại (dropdown)_",
+        "title":  "At Harborview Insurance Group, you are sequencing the decomposed components of a claims...",
+        "prompt":  "At Harborview Insurance Group, you are sequencing the decomposed components of a claims-form processing pipeline. Each component must be placed in the layer where it runs. For each of the decomposed components, select the execution layer it belongs to: 'Pre-Processing', 'Model Stage', or 'Post-Processing'.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Claude-based classification of the claim type",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Model Stage"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "saving validated claim records into the system of record",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Post-Processing"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "schema validation of the extracted claim fields",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Post-Processing"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Claude-based extraction of structured fields from the claim form",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Model Stage"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "removing personal identifiers from extracted text before the model is called",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Pre-Processing"
+                        },
+                        {
+                            "letter":  "F",
+                            "text":  "optical character recognition on scanned images of claim forms",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Pre-Processing"
+                        }
+                    ],
+        "answers":  [
+                        "A:Model Stage",
+                        "B:Post-Processing",
+                        "C:Post-Processing",
+                        "D:Model Stage",
+                        "E:Pre-Processing",
+                        "F:Pre-Processing"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Không có mẹo; mỗi lựa chọn dùng đúng 2 lần",
+                    "dap_an_theo_meo":  [
+
+                                        ],
+                    "tu_khoa_de":  [
+                                       "Pre-Processing",
+                                       "Model",
+                                       "Post-Processing"
+                                   ],
+                    "cau_tuong_tu":  [
+                                         197
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->F: Model, Post-Processing, Post-Processing, Model, Pre-Processing, Pre-Processing. Giống câu #197 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  91,
+        "id":  "3541",
+        "type":  "dropdown",
+        "kind":  "_Phân loại (dropdown)_",
+        "title":  "At Northwind Freight, a search team is building retrieval over driver handbooks, short...",
+        "prompt":  "At Northwind Freight, a search team is building retrieval over driver handbooks, short shipment notes and dispatch software. You are classifying chunking strategies by the corpus type each is best suited to: 'Long Structured Documents', 'Heterogeneous Short Records', or 'Code or Hierarchical Specifications'. For each strategy, select the corpus type it fits best.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Splitting a software library at function boundaries so each function becomes a chunk.",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Code or Hierarchical Specifications"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "Chunking that follows the nested outline of a technical specification or code tree.",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Code or Hierarchical Specifications"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Making each customer support ticket a single chunk.",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Heterogeneous Short Records"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Splitting long contracts at natural clause and paragraph breaks.",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Long Structured Documents"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "Cutting short product listings of roughly equal length into fixed-size pieces with overlap.",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Heterogeneous Short Records"
+                        },
+                        {
+                            "letter":  "F",
+                            "text":  "Chunking a 200-page manual to match its chapter and section headings.",
+                            "choices":  [
+                                            "Long Structured Documents",
+                                            "Heterogeneous Short Records",
+                                            "Code or Hierarchical Specifications"
+                                        ],
+                            "correct":  "Long Structured Documents"
+                        }
+                    ],
+        "answers":  [
+                        "A:Code or Hierarchical Specifications",
+                        "B:Code or Hierarchical Specifications",
+                        "C:Heterogeneous Short Records",
+                        "D:Long Structured Documents",
+                        "E:Heterogeneous Short Records",
+                        "F:Long Structured Documents"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Không có mẹo; mỗi lựa chọn dùng đúng 2 lần",
+                    "dap_an_theo_meo":  [
+
+                                        ],
+                    "tu_khoa_de":  [
+                                       "Long",
+                                       "Heterogeneous",
+                                       "Code"
+                                   ],
+                    "cau_tuong_tu":  [
+                                         51
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->F: Code, Code, Heterogeneous, Long, Heterogeneous, Long. Giống câu #51 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  197,
+        "id":  "117326",
+        "type":  "dropdown",
+        "kind":  "_Phân loại (dropdown)_",
+        "title":  "You are sequencing decomposed components in an invoice-processing pipeline.",
+        "prompt":  "You are sequencing decomposed components in an invoice-processing pipeline.\n\nFor each of the decomposed components, select the execution layer it belongs to: \"Pre-Processing\", \"Model Stage\", or \"Post-Processing\".",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Claude-based classification of invoice type",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Model Stage"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "persistence of validated records to the system of record",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Post-Processing"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "schema validation of the extracted fields",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Post-Processing"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Claude-based extraction of structured invoice fields",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Model Stage"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "PII redaction on extracted text prior to model invocation",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Pre-Processing"
+                        },
+                        {
+                            "letter":  "F",
+                            "text":  "optical character recognition on scanned invoice images",
+                            "choices":  [
+                                            "Pre-Processing",
+                                            "Model Stage",
+                                            "Post-Processing"
+                                        ],
+                            "correct":  "Pre-Processing"
+                        }
+                    ],
+        "answers":  [
+                        "A:Model Stage",
+                        "B:Post-Processing",
+                        "C:Post-Processing",
+                        "D:Model Stage",
+                        "E:Pre-Processing",
+                        "F:Pre-Processing"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Không có mẹo; mỗi lựa chọn dùng đúng 2 lần",
+                    "dap_an_theo_meo":  [
+
+                                        ],
+                    "tu_khoa_de":  [
+                                       "Pre-Processing",
+                                       "Model",
+                                       "Post-Processing"
+                                   ],
+                    "cau_tuong_tu":  [
+                                         79
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->F: Model, Post-Processing, Post-Processing, Model, Pre-Processing, Pre-Processing. Giống câu #79 (cùng đáp án)."
+                }
+    }
+]

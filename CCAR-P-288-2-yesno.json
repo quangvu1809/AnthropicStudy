@@ -1,0 +1,1012 @@
+[
+    {
+        "number":  1,
+        "id":  "117341",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "You are evaluating model-selection claims used by a peer team.",
+        "prompt":  "You are evaluating model-selection claims used by a peer team.\n\nFor each statement, select yes if the statement is generally true. Otherwise, select no.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Heavier-reasoning models typically consume more of the rate limit and run more slowly than lighter models on the same input.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "A representative-sample evaluation on the target workload is the right basis for confirming a model selection.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "The most capable model is always the right choice regardless of the workload profile.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Tiered routing can serve routine traffic with a lighter model while reserving a heavier model for traffic that needs its capability.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "Selecting a model based on which version was most recently announced is the right basis for production decisions.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:Yes",
+                        "C:No",
+                        "D:Yes",
+                        "E:No"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  true,
+                    "phai_hoc_thuoc":  false,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:Yes",
+                                            "B:Yes",
+                                            "C:No",
+                                            "D:Yes",
+                                            "E:No"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "model-selection",
+                                       "peer",
+                                       "evaluating",
+                                       "claims"
+                                   ],
+                    "ngoai_le":  [
+
+                                 ],
+                    "cau_tuong_tu":  [
+                                         233
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->E: Y-Y-N-Y-N. Mẹo đúng cả câu. Giống câu #233 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  28,
+        "id":  "3480",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "A hotel group is choosing retrieval methods for an assistant that answers staff questio...",
+        "prompt":  "A hotel group is choosing retrieval methods for an assistant that answers staff questions from maintenance manuals, booking records, and supplier catalogues. A vendor has made the claims below about which method fits each kind of material. For each claim, select yes if the statement is generally accurate. Otherwise, select no.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Dense vector search is a good match for finding manual passages that express the same meaning in different words.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "Sparse keyword search is more dependable than dense search alone for exact part numbers, error codes, and rare names.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Structured queries suit booking-record questions that filter by date and property, then total or average the results.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Hybrid retrieval behaves exactly like dense-only retrieval, so adding keyword search changes nothing about what is recalled.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "Pulling a random sample of records each time is a reliable way to ground production answers for hotel staff.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:Yes",
+                        "C:Yes",
+                        "D:No",
+                        "E:No"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:Yes",
+                                            "B:Yes",
+                                            "C:Yes",
+                                            "D:No",
+                                            "E:Yes"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "catalogues",
+                                       "methods",
+                                       "choosing",
+                                       "manuals"
+                                   ],
+                    "ngoai_le":  [
+                                     "E là No (pulling, ground)"
+                                 ],
+                    "cau_tuong_tu":  [
+                                         30
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->E: Y-Y-Y-N-N. Ngoại lệ so với mẹo: E là No (pulling, ground). Giống câu #30 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  30,
+        "id":  "117330",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "You are evaluating retrieval-strategy claims used by a peer team.",
+        "prompt":  "You are evaluating retrieval-strategy claims used by a peer team.\n\nFor each claim, select yes if the statement is generally accurate. Otherwise, select no.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Dense vector retrieval is well suited to recovering paraphrased intent against unstructured text.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "Sparse term-matching retrieval recovers exact terms (such as identifiers and rare tokens) more reliably than dense alone.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Structured query retrieval is the right fit for filter-and-aggregate workloads against a relational store with schema and indexes.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Hybrid retrieval is identical to dense-only retrieval and shares the same recall characteristics.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "Random sampling of a data store is a sound retrieval strategy for production Q&A.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:Yes",
+                        "C:Yes",
+                        "D:No",
+                        "E:No"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:Yes",
+                                            "B:Yes",
+                                            "C:Yes",
+                                            "D:No",
+                                            "E:Yes"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "retrieval-strategy",
+                                       "peer",
+                                       "accurate",
+                                       "evaluating"
+                                   ],
+                    "ngoai_le":  [
+                                     "E là No (sound, strategy)"
+                                 ],
+                    "cau_tuong_tu":  [
+                                         28
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->E: Y-Y-Y-N-N. Ngoại lệ so với mẹo: E là No (sound, strategy). Giống câu #28 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  64,
+        "id":  "3539",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "At Harborview Logistics, a 260-person freight company, you are reviewing a peer design...",
+        "prompt":  "At Harborview Logistics, a 260-person freight company, you are reviewing a peer design document for a Claude assistant that classifies shipment exceptions and extracts delivery details. The document makes several claims about prompting practice. For each claim, select yes if the claim reflects sound practice. Otherwise, select no.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Starting with zero-shot prompting is reasonable for a fixed-category classification task when the prompt lists each category and explains what it means",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "Including a few examples that use the exact output field names helps keep formatting stable on extraction tasks",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Chain-of-thought reasoning should be turned on for every task, however simple or complex the task is",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "A prompt that nudges the model toward one answer is best corrected by asking for a balanced comparison against stated criteria",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "Once a prompt has been validated on one model version, differences in later model versions can be safely ignored",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:Yes",
+                        "C:No",
+                        "D:Yes",
+                        "E:No"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:Yes",
+                                            "B:Yes",
+                                            "C:No",
+                                            "D:Yes",
+                                            "E:Yes"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "prompting",
+                                       "extracts",
+                                       "peer",
+                                       "classifies"
+                                   ],
+                    "ngoai_le":  [
+                                     "E là No (safely, ignored)"
+                                 ],
+                    "cau_tuong_tu":  [
+                                         200
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->E: Y-Y-N-Y-N. Ngoại lệ so với mẹo: E là No (safely, ignored). Giống câu #200 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  73,
+        "id":  "3474",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "At Aldergrove Facilities Services, a maintenance assistant is limited to preparing work...",
+        "prompt":  "At Aldergrove Facilities Services, a maintenance assistant is limited to preparing work orders for a supervisor to review. You are auditing the tools configured on the assistant to enforce least privilege. For each tool currently configured on the agent, select yes if the tool should remain after a least-privilege audit. Otherwise, select no if it should be removed.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "a read-only parts catalog lookup that returns supplier names and part numbers",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "an email sending tool that sends work orders to outside vendors directly",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "a draft creation tool that saves new work-order drafts into the supervisor review queue",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "a production database administration tool with no connection to facilities work",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "a read-only policy library tool that returns the facilities rules that apply to a job",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:No",
+                        "C:Yes",
+                        "D:No",
+                        "E:Yes"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:No",
+                                            "B:Yes",
+                                            "C:Yes",
+                                            "D:Yes",
+                                            "E:No"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "facilities",
+                                       "limited",
+                                       "least-privilege",
+                                       "configured"
+                                   ],
+                    "ngoai_le":  [
+                                     "A là Yes (parts, numbers)",
+                                     "B là No (vendors, orders)",
+                                     "D là No (administration, facilities)",
+                                     "E là Yes (facilities, library)"
+                                 ],
+                    "cau_tuong_tu":  [
+                                         130
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->E: Y-N-Y-N-Y. Ngoại lệ so với mẹo: A là Yes (parts, numbers); B là No (vendors, orders); D là No (administration, facilities); E là Yes (facilities, library). Giống câu #130 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  103,
+        "id":  "3497",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "You are reviewing a peer's end-to-end design for a Claude-based mortgage underwriting p...",
+        "prompt":  "You are reviewing a peer's end-to-end design for a Claude-based mortgage underwriting platform expected to scale to 8000 concurrent applicants. For each statement, indicate yes if the statement reflects a sound architectural practice. Otherwise, select no.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Identity and permission checks run before document retrieval, so retrieved records can be filtered for each applicant.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "An asynchronous queue buffers sudden surges between application intake and the model invocation layer.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Interest and fee calculations are written directly into the system prompt instead of deterministic code.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Conversation logs retain full national identity numbers without masking to preserve the strongest signal for tuning.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:Yes",
+                        "C:No",
+                        "D:No"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:Yes",
+                                            "B:Yes",
+                                            "C:Yes",
+                                            "D:Yes"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "end-to-end",
+                                       "concurrent",
+                                       "scale",
+                                       "applicants"
+                                   ],
+                    "ngoai_le":  [
+                                     "C là No (calculations, interest)",
+                                     "D là No (strongest, national)"
+                                 ],
+                    "cau_tuong_tu":  [
+                                         181
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->D: Y-Y-N-N. Ngoại lệ so với mẹo: C là No (calculations, interest); D là No (strongest, national). Giống câu #181 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  130,
+        "id":  "117324",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "You are auditing a procurement-assistant agent whose defined responsibility is to draft...",
+        "prompt":  "You are auditing a procurement-assistant agent whose defined responsibility is to draft purchase requests for review.\n\nFor each tool currently configured on the agent, select yes if the tool should remain after a least-privilege audit. Otherwise, select no if it should be removed.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "a read-only catalog lookup tool that returns vendor and SKU information",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "an inbox-send tool that emails purchase requests to vendors directly",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "a draft-write tool that creates purchase-request drafts in the review queue",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "a production-database admin tool unrelated to procurement",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "A read-only policy-document tool that returns the relevant procurement policies",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:No",
+                        "C:Yes",
+                        "D:No",
+                        "E:Yes"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:No",
+                                            "B:Yes",
+                                            "C:Yes",
+                                            "D:Yes",
+                                            "E:No"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "procurement-assistant",
+                                       "responsibility",
+                                       "least-privilege",
+                                       "configured"
+                                   ],
+                    "ngoai_le":  [
+                                     "A là Yes (lookup, read-only)",
+                                     "B là No (inbox-send, purchase)",
+                                     "D là No (production-database, admin)",
+                                     "E là Yes (policy-document, policies)"
+                                 ],
+                    "cau_tuong_tu":  [
+                                         73
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->E: Y-N-Y-N-Y. Ngoại lệ so với mẹo: A là Yes (lookup, read-only); B là No (inbox-send, purchase); D là No (production-database, admin); E là Yes (policy-document, policies). Giống câu #73 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  181,
+        "id":  "117347",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "You are reviewing a peer's end-to-end design for a Claude-based platform expected to sc...",
+        "prompt":  "You are reviewing a peer's end-to-end design for a Claude-based platform expected to scale to thousands of concurrent users.\n\nFor each statement, indicate yes if the statement reflects a sound architectural practice. Otherwise, select no.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Authentication and authorization run before retrieval so retrieval can filter by identity.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "An asynchronous queue absorbs bursty traffic between intake and the model invocation layer.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Tax computation is encoded directly in the system prompt rather than in code.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Conversation logs include unredacted government identifiers to maximize signal for tuning.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:Yes",
+                        "C:No",
+                        "D:No"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:Yes",
+                                            "B:Yes",
+                                            "C:Yes",
+                                            "D:Yes"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "thousands",
+                                       "end-to-end",
+                                       "concurrent",
+                                       "scale"
+                                   ],
+                    "ngoai_le":  [
+                                     "C là No (computation, encoded)",
+                                     "D là No (unredacted, government)"
+                                 ],
+                    "cau_tuong_tu":  [
+                                         103
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->D: Y-Y-N-N. Ngoại lệ so với mẹo: C là No (computation, encoded); D là No (unredacted, government). Giống câu #103 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  200,
+        "id":  "117389",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "You are evaluating prompting claims in a peer's design document.",
+        "prompt":  "You are evaluating prompting claims in a peer's design document. For each claim, select yes if the claim reflects sound practice. Otherwise, select no.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Zero-shot is appropriate as a starting point for closed-set classification when categories and descriptions are provided in the prompt",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "Adding a few-shot example set with exact field names anchors output formatting on extraction tasks",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Chain-of-thought should be the default on every task regardless of complexity",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Leading-question framing is best mitigated by asking for an even-handed comparison with stated criteria",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "Behavioral differences across model versions can be ignored once a prompt has been validated on one version",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:Yes",
+                        "C:No",
+                        "D:Yes",
+                        "E:No"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:Yes",
+                                            "B:Yes",
+                                            "C:No",
+                                            "D:Yes",
+                                            "E:Yes"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "prompting",
+                                       "reflects",
+                                       "practice",
+                                       "peer's"
+                                   ],
+                    "ngoai_le":  [
+                                     "E là No (behavioral, ignored)"
+                                 ],
+                    "cau_tuong_tu":  [
+                                         64
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->E: Y-Y-N-Y-N. Ngoại lệ so với mẹo: E là No (behavioral, ignored). Giống câu #64 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  232,
+        "id":  "117313",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "You are a solution architect evaluating candidate use cases for a Claude-based program.",
+        "prompt":  "You are a solution architect evaluating candidate use cases for a Claude-based program.\n\nFor each scenario, select yes if Claude is appropriate as the primary solution at the architectural level. Otherwise, select no.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "drafting first-pass investigative reports from semi-structured incident logs for analyst review",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "computing real-time fraud scores at sub-50-millisecond latency on a streaming pipeline",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "long-context contract review with structured clause extraction and deviation flagging",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "replacing a vector index for semantic retrieval over a multi-million-document corpus",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:No",
+                        "C:Yes",
+                        "D:No"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:Yes",
+                                            "B:Yes",
+                                            "C:Yes",
+                                            "D:Yes"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "program",
+                                       "primary",
+                                       "scenario",
+                                       "level"
+                                   ],
+                    "ngoai_le":  [
+                                     "B là No (sub-50-millisecond, real-time)",
+                                     "D là No (multi-million-document, replacing)"
+                                 ],
+                    "cau_tuong_tu":  [
+                                         282
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->D: Y-N-Y-N. Ngoại lệ so với mẹo: B là No (sub-50-millisecond, real-time); D là No (multi-million-document, replacing). Giống câu #282 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  233,
+        "id":  "3491",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "You are reviewing model-selection claims made by a peer team at Copperfield Legal, a 24...",
+        "prompt":  "You are reviewing model-selection claims made by a peer team at Copperfield Legal, a 240-person law firm that routes routine document summaries and complex contract analysis to different Claude models. For each statement, select yes if the statement is generally true. Otherwise, select no.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Heavier-reasoning models usually consume more of the rate limit and run more slowly than lighter models on the same input.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "Testing candidate models on a representative sample of the target workload is the right basis for confirming a model selection.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "The most capable model is always the right choice, regardless of the workload profile.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Tiered routing can send routine traffic to a lighter model while reserving a heavier model for traffic that needs its capability.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "E",
+                            "text":  "Choosing a model because its version was the most recently announced is the right basis for production decisions.",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:Yes",
+                        "C:No",
+                        "D:Yes",
+                        "E:No"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  true,
+                    "phai_hoc_thuoc":  false,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:Yes",
+                                            "B:Yes",
+                                            "C:No",
+                                            "D:Yes",
+                                            "E:No"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "model-selection",
+                                       "copperfield",
+                                       "contract",
+                                       "routes"
+                                   ],
+                    "ngoai_le":  [
+
+                                 ],
+                    "cau_tuong_tu":  [
+                                         1
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->E: Y-Y-N-Y-N. Mẹo đúng cả câu. Giống câu #1 (cùng đáp án)."
+                }
+    },
+    {
+        "number":  282,
+        "id":  "3463",
+        "type":  "yesno",
+        "kind":  "_Yes/No từng mệnh đề_",
+        "title":  "You are a solution architect reviewing candidate uses for a Claude-based programme at a...",
+        "prompt":  "You are a solution architect reviewing candidate uses for a Claude-based programme at a regional insurer. For each scenario, select yes if Claude is appropriate as the primary solution at the architectural level. Otherwise, select no.",
+        "options":  [
+                        {
+                            "letter":  "A",
+                            "text":  "Preparing first-draft summaries of warehouse safety incident records for supervisor review",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "B",
+                            "text":  "Scoring card payments for fraud in under 40 milliseconds on a live transaction stream",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        },
+                        {
+                            "letter":  "C",
+                            "text":  "Reviewing lengthy supplier agreements to extract key clauses and flag unusual terms",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "Yes"
+                        },
+                        {
+                            "letter":  "D",
+                            "text":  "Replacing a dedicated search index for semantic lookup across three million archived manuals",
+                            "choices":  [
+                                            "Yes",
+                                            "No"
+                                        ],
+                            "correct":  "No"
+                        }
+                    ],
+        "answers":  [
+                        "A:Yes",
+                        "B:No",
+                        "C:Yes",
+                        "D:No"
+                    ],
+        "meo":  {
+                    "ap_dung_meo":  false,
+                    "phai_hoc_thuoc":  true,
+                    "meo":  "Mặc định Yes; mệnh đề có always/never/only/regardless/all/every/any/guarantee/eliminate/most recently -> No",
+                    "dap_an_theo_meo":  [
+                                            "A:Yes",
+                                            "B:Yes",
+                                            "C:Yes",
+                                            "D:Yes"
+                                        ],
+                    "tu_khoa_de":  [
+                                       "programme",
+                                       "primary",
+                                       "scenario",
+                                       "level"
+                                   ],
+                    "ngoai_le":  [
+                                     "B là No (card, stream)",
+                                     "D là No (archived, manuals)"
+                                 ],
+                    "cau_tuong_tu":  [
+                                         232
+                                     ],
+                    "cach_nho":  "Thuộc dãy A->D: Y-N-Y-N. Ngoại lệ so với mẹo: B là No (card, stream); D là No (archived, manuals). Giống câu #232 (cùng đáp án)."
+                }
+    }
+]
