@@ -83,6 +83,7 @@ h1 { max-width: 650px; margin: 0; font: 700 clamp(2.2rem, 6vw, 4.8rem)/.94 var(-
 .card[open] summary::after { transform: rotate(90deg); color: var(--accent); }
 .number { color: var(--accent-strong); font-family: var(--mono); font-size: 12px; font-weight: 500; line-height: 1.5; }
 .question-title { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.45; text-wrap: pretty; }
+.question-prompt { font-weight: 700; white-space: pre-wrap; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .tag { display: inline-flex; border-radius: 4px; padding: 3px 7px; background: var(--surface-raised); color: var(--muted); font-family: var(--mono); font-size: 10px; }
 .answer-preview { color: var(--good); font-size: 12px; font-weight: 600; }
@@ -92,6 +93,7 @@ h1 { max-width: 650px; margin: 0; font: 700 clamp(2.2rem, 6vw, 4.8rem)/.94 var(-
 .option { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .option.correct { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); background: var(--good-soft); color: var(--ink); }
 .option-letter { color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 500; }
+.option-answer { display: inline-block; margin-left: 8px; color: var(--good); font-family: var(--mono); font-size: 11px; font-weight: 600; }
 .correct .option-letter { color: var(--good); font-weight: 700; }
 .answer-box { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
 .answer-label { color: var(--muted); font-size: 12px; }
@@ -122,6 +124,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 .quiz-progress span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .2s ease; }
 .quiz-card { padding: 18px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
 .quiz-card h3 { margin: 0 0 9px; font: 600 18px/1.35 var(--display); }
+.quiz-card h3.quiz-question { margin: 0 0 16px; font-weight: 700; white-space: pre-wrap; }
 .quiz-prompt { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
 .quiz-options { display: grid; gap: 8px; }
 .quiz-option { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 10px; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 11px 34px 11px 12px; background: var(--surface); color: var(--ink); text-align: left; font-size: 13px; line-height: 1.45; }
@@ -135,10 +138,15 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 .quiz-option:disabled { cursor: default; }
 .quiz-letter { color: var(--accent-strong); font-family: var(--mono); font-weight: 700; }
 .table-practice { display: grid; gap: 8px; }
-.table-row { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; line-height: 1.45; }
+.table-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; line-height: 1.45; }
 .table-row.correct { border-color: var(--good); background: var(--good-soft); }
 .table-row.wrong { border-color: #bd5c5c; background: color-mix(in srgb, #bd5c5c 10%, var(--surface)); }
-.table-row select { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 8px; background: var(--surface); color: var(--ink); font-size: 12px; }
+.row-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.row-choice { border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.35; text-align: left; }
+.row-choice.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; }
+.row-choice.correct { border-color: var(--good); background: var(--good-soft); color: var(--ink); font-weight: 700; }
+.row-choice.wrong { border-color: #bd5c5c; background: color-mix(in srgb, #bd5c5c 10%, var(--surface)); color: var(--ink); }
+.row-choice:disabled { cursor: default; }
 .answer-feedback { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--good); background: var(--good-soft); color: var(--ink); font-size: 12px; line-height: 1.55; }
 .answer-feedback strong { color: var(--good); }
 .quiz-navigation { padding-top: 2px; }
@@ -188,9 +196,9 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 
 @media (max-width: 700px) {
   .shell { padding-block: 6px 32px; }
-  .topbar { margin-bottom: 4px; }
+  .topbar { margin-bottom: 4px; flex-wrap: wrap; }
   .hero { display: none; }
-  .brand { font-size: 13px; }
+  .brand { font-size: 13px; white-space: nowrap; }
   .brand-mark { width: 25px; height: 25px; border-radius: 6px; font-size: 11px; }
   .theme-toggle { padding: 6px 9px; font-size: 11px; }
   .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 5px; padding-block: 5px 6px; }
@@ -239,7 +247,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   .history-row { grid-template-columns: minmax(0, 1fr) auto; }
   .history-when { grid-column: 1 / -1; }
   .brand-sub { display: none; }
-  .topbar-actions { gap: 6px; }
+  .topbar-actions { gap: 6px; flex-wrap: wrap; }
   .mode-switch { gap: 4px; padding: 3px; }
   .mode-button { padding: 6px 8px; font-size: 10px; }
   .theme-toggle { padding: 6px 8px; font-size: 10px; }
@@ -293,7 +301,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
       <button class="filter active" data-filter="all" type="button">Tất cả</button>
       <button class="filter" data-filter="single" type="button">Chọn 1</button>
       <button class="filter" data-filter="multiple" type="button">Chọn nhiều</button>
-      <button class="filter" data-filter="table" type="button">Bảng</button>
+      <button class="filter" data-filter="row" type="button">Phân loại / Y-N</button>
     </div>
   </section>
 
@@ -395,12 +403,23 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   const WRONG_REVIEW_LIMIT = 20;
 
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
-  const typeLabel = (type) => ({ single: 'Chọn 1', multiple: 'Chọn nhiều', table: 'Bảng' }[type] || type);
+  const ROW_TYPES = new Set(['table', 'dropdown', 'yesno']);
+  const isRowType = (item) => ROW_TYPES.has(item.type);
+  const rowChoices = (item, rowIndex) => {
+    const option = item.options[rowIndex];
+    return Array.isArray(option.choices) && option.choices.length ? option.choices : [...new Set(item.answers)];
+  };
+  const rowAnswer = (item, rowIndex) => {
+    const option = item.options[rowIndex];
+    return typeof option.correct === 'string' ? option.correct : item.answers[rowIndex];
+  };
+  const questionText = (item) => item.prompt || item.title || `Câu hỏi ${item.number}`;
+  const typeLabel = (type) => ({ single: 'Chọn 1', multiple: 'Chọn nhiều', table: 'Phân loại', dropdown: 'Phân loại', yesno: 'Yes/No' }[type] || type);
   const normalize = (value) => value.toLocaleLowerCase('vi').normalize('NFD').replace(/[̀-ͯ]/g, '');
   const readStore = (key, fallback) => { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (_) { return fallback; } };
   const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
   const questionKey = (question) => `${question.__source || ''}::${question.id}`;
-  const hasResponse = (item, response) => item.type === 'table'
+  const hasResponse = (item, response) => isRowType(item)
     ? !!(response && Object.keys(response).length)
     : Array.isArray(response) ? response.length > 0 : response != null;
 
@@ -409,10 +428,17 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   state.history = Array.isArray(storedHistory) ? storedHistory : [];
   state.wrong = storedWrong && typeof storedWrong === 'object' && !Array.isArray(storedWrong) ? storedWrong : {};
 
+  function optionHTML(question, option, rowIndex) {
+    if (isRowType(question)) {
+      return `<li class="option"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}<span class="option-answer">${escapeHTML(rowAnswer(question, rowIndex))}</span></span></li>`;
+    }
+    return `<li class="option ${option.correct ? 'correct' : ''}"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}</span></li>`;
+  }
+
   function card(question) {
     const answer = question.answers.join(', ');
-    const options = question.options.map((option) => `<li class="option ${option.correct ? 'correct' : ''}"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}</span></li>`).join('');
-    return `<details class="card"><summary><span class="number">${String(question.number).padStart(3, '0')}</span><span><span class="question-title">${escapeHTML(question.title)}</span><span class="meta"><span class="tag">ID ${escapeHTML(question.id)}</span><span class="tag">${typeLabel(question.type)}</span><span class="answer-preview">Đáp án: ${escapeHTML(answer)}</span></span></span></summary><div class="detail"><p class="prompt">${escapeHTML(question.prompt)}</p><ul class="options">${options}</ul><div class="answer-box"><span class="answer-label">Đáp án đúng</span><span class="answer-value">${escapeHTML(answer)}</span></div></div></details>`;
+    const options = question.options.map((option, rowIndex) => optionHTML(question, option, rowIndex)).join('');
+    return `<details class="card"><summary><span class="number">${String(question.number).padStart(3, '0')}</span><span><span class="question-title question-prompt">${escapeHTML(questionText(question))}</span><span class="meta"><span class="tag">ID ${escapeHTML(question.id)}</span><span class="tag">${typeLabel(question.type)}</span><span class="answer-preview">Đáp án: ${escapeHTML(answer)}</span></span></span></summary><div class="detail"><ul class="options">${options}</ul><div class="answer-box"><span class="answer-label">Đáp án đúng</span><span class="answer-value">${escapeHTML(answer)}</span></div></div></details>`;
   }
 
   // ----- Practice mode -----
@@ -475,15 +501,22 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     const revealed = state.quiz.revealed[index];
     const answered = hasResponse(item, response);
     const header = `<div class="quiz-topline"><span>Câu ${index + 1}/${state.quiz.items.length} · ID ${escapeHTML(item.id)} · ${typeLabel(item.type)}</span><span class="quiz-score">${revealed && item.type !== 'table' ? `Đáp án đúng: <strong>${escapeHTML(item.answers.join(', '))}</strong>` : ''}</span></div>`;
-    const promptHTML = `<h3>${escapeHTML(item.title || `Câu hỏi ${item.number}`)}</h3><p class="quiz-prompt">${escapeHTML(item.prompt || '')}</p>`;
+    const promptHTML = `<h3 class="quiz-question">${escapeHTML(questionText(item))}</h3>`;
     let body = '';
-    if (item.type === 'table') {
-      const categories = [...new Set(item.answers)];
+    if (isRowType(item)) {
       body = `<div class="table-practice">${item.options.map((option, optionIndex) => {
         const value = response?.[optionIndex] ?? '';
-        const isRight = revealed && value === item.answers[optionIndex];
-        const wrongChoices = revealed && !isRight ? `<span class="tag" style="color:var(--good)">Đúng: ${escapeHTML(item.answers[optionIndex])}</span>` : '';
-        return `<div class="table-row ${revealed ? (isRight ? 'correct' : 'wrong') : ''}"><span>${escapeHTML(option.text)}</span><span style="display:grid;gap:6px"><select data-row="${optionIndex}" ${revealed ? 'disabled' : ''}><option value="">— chọn —</option>${categories.map((category) => `<option value="${escapeHTML(category)}" ${value === category ? 'selected' : ''}>${escapeHTML(category)}</option>`).join('')}</select>${wrongChoices}</span></div>`;
+        const correctValue = rowAnswer(item, optionIndex);
+        const isRight = revealed && value === correctValue;
+        const choices = rowChoices(item, optionIndex).map((choice) => {
+          const chosen = value === choice;
+          const classes = ['row-choice'];
+          if (chosen && !revealed) classes.push('selected');
+          if (revealed && choice === correctValue) classes.push('correct');
+          if (revealed && chosen && choice !== correctValue) classes.push('wrong');
+          return `<button class="${classes.join(' ')}" type="button" data-row="${optionIndex}" data-value="${escapeHTML(choice)}" aria-pressed="${chosen}" ${revealed ? 'disabled' : ''}>${escapeHTML(choice)}</button>`;
+        }).join('');
+        return `<div class="table-row ${revealed ? (isRight ? 'correct' : 'wrong') : ''}"><span>${escapeHTML(option.letter)}. ${escapeHTML(option.text)}</span><div class="row-choices">${choices}</div></div>`;
       }).join('')}</div>`;
     } else {
       const isMultiple = item.type === 'multiple';
@@ -496,15 +529,15 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
         return `<button class="${classes.join(' ')}" type="button" aria-pressed="${chosen}" data-option="${optionIndex}" ${revealed ? 'disabled' : ''}><span class="quiz-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}</span></button>`;
       }).join('')}</div>`;
     }
-    const answerText = item.answers.join(item.type === 'table' ? ' · ' : ', ');
-    const hint = item.type === 'table' ? '' : ` — mẹo nhớ: <code>${memoHint(item)}</code>`;
+    const answerText = item.answers.join(isRowType(item) ? ' · ' : ', ');
+    const hint = isRowType(item) ? '' : ` — mẹo nhớ: <code>${memoHint(item)}</code>`;
     const feedback = revealed ? `<div class="answer-feedback"><strong>${escapeHTML(answerText)}</strong>${hint}${answered ? '' : ' · <em>bạn chưa chọn đáp án nào</em>'}</div>` : '';
     const checkButton = !revealed && answered ? `<div style="margin-top:14px"><button class="primary-button" type="button" data-action="check">Check answer</button></div>` : '';
     return `<article class="quiz-card">${header}${promptHTML}${body}${feedback}${checkButton}</article>`;
   }
 
   function isCorrect(item, response) {
-    if (item.type === 'table') return !!response && item.options.every((_, rowIndex) => response[rowIndex] === item.answers[rowIndex]);
+    if (isRowType(item)) return !!response && item.options.every((_, rowIndex) => response[rowIndex] === rowAnswer(item, rowIndex));
     const correctIndices = item.options.map((option, optionIndex) => (option.correct ? optionIndex : -1)).filter((optionIndex) => optionIndex >= 0);
     if (item.type === 'multiple') {
       const chosen = [...(Array.isArray(response) ? response : [])].sort((a, b) => a - b);
@@ -520,7 +553,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     const percent = total ? Math.round((correctCount / total) * 100) : 0;
     const rows = quiz.items.map((item, itemIndex) => {
       const ok = isCorrect(item, quiz.responses[itemIndex]);
-      return `<li class="summary-item ${ok ? 'correct' : 'wrong'}"><span>${itemIndex + 1}. ${escapeHTML(item.title || `Câu ${item.number}`)}</span><strong>${ok ? '✓' : '✗'}</strong></li>`;
+      return `<li class="summary-item ${ok ? 'correct' : 'wrong'}"><span>${itemIndex + 1}. ${escapeHTML(questionText(item))}</span><strong>${ok ? '✓' : '✗'}</strong></li>`;
     }).join('');
     return `<div class="quiz-summary"><h3>Kết quả luyện tập</h3><p>Đúng <span class="score-value">${correctCount}/${total}</span> câu · ${percent}%</p><ul class="summary-list">${rows}</ul></div>`;
   }
@@ -657,6 +690,13 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
       if (event.type === 'change') renderQuiz();
       return;
     }
+    if (target.matches('button[data-row]')) {
+      const responses = quiz.responses[index] || {};
+      responses[target.dataset.row] = target.dataset.value;
+      quiz.responses[index] = responses;
+      renderQuiz();
+      return;
+    }
     const action = target.dataset.action || (target.dataset.option != null ? 'option' : null);
     if (action === 'option') {
       const optionIndex = Number(target.dataset.option);
@@ -700,7 +740,8 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   function render() {
     const query = normalize(state.query.trim());
     const filtered = state.questions.filter((question) => {
-      const matchesType = state.filter === 'all' || question.type === state.filter;
+      const matchesType = state.filter === 'all'
+        || (state.filter === 'row' ? isRowType(question) : question.type === state.filter);
       const haystack = normalize([question.number, question.id, question.title, question.prompt, question.options.map((o) => o.text).join(' '), question.answers.join(' ')].join(' '));
       return matchesType && (!query || haystack.includes(query));
     });
