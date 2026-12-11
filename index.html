@@ -186,6 +186,26 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 .history-score { color: var(--good); font-family: var(--mono); font-weight: 600; }
 .empty-inline { padding: 16px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: 12px; text-align: center; }
 
+/* Tips tab */
+.tips-content { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); font-size: 14px; line-height: 1.65; }
+.tips-content > :first-child { margin-top: 0; }
+.tips-content > :last-child { margin-bottom: 0; }
+.tips-content h1 { margin: 0 0 14px; font: 700 26px/1.2 var(--display); letter-spacing: -.04em; }
+.tips-content h2 { margin: 28px 0 12px; font: 700 21px/1.25 var(--display); letter-spacing: -.03em; }
+.tips-content h3 { margin: 22px 0 10px; font: 600 17px/1.3 var(--display); }
+.tips-content h4, .tips-content h5, .tips-content h6 { margin: 18px 0 8px; font-size: 15px; }
+.tips-content p { margin: 10px 0; }
+.tips-content ul, .tips-content ol { margin: 10px 0; padding-left: 22px; }
+.tips-content li { margin: 4px 0; }
+.tips-content code { border-radius: 4px; padding: 1px 5px; background: var(--surface-raised); color: var(--accent-strong); font-family: var(--mono); font-size: .9em; }
+.tips-content a { color: var(--accent-strong); }
+.tips-content hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line); }
+.md-table-wrap { margin: 14px 0; overflow-x: auto; }
+.md-table-wrap table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.5; }
+.md-table-wrap th, .md-table-wrap td { padding: 7px 9px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.md-table-wrap th { background: var(--surface-raised); font-weight: 700; white-space: nowrap; }
+.md-table-wrap td { min-width: 90px; }
+
 /* Login gate */
 .auth-gate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: var(--bg); }
 .auth-gate[hidden] { display: none; }
@@ -247,6 +267,11 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   .summary-list { max-height: 240px; }
   .summary-item { font-size: 11px; }
   .review-panel { padding: 14px; }
+  .tips-content { padding: 14px; font-size: 12px; line-height: 1.55; }
+  .tips-content h1 { font-size: 20px; }
+  .tips-content h2 { font-size: 17px; }
+  .tips-content h3 { font-size: 14px; }
+  .md-table-wrap table { font-size: 11px; }
   .review-heading { display: block; }
   .review-heading button { width: 100%; margin-top: 10px; }
   .history-row { grid-template-columns: minmax(0, 1fr) auto; }
@@ -277,7 +302,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 <main class="shell" id="app" hidden>
   <header class="topbar">
     <a class="brand" href="."><span class="brand-mark">Q</span><span>CCAR-P <span class="brand-sub">/ study desk</span></span></a>
-    <div class="topbar-actions"><div class="mode-switch" role="tablist" aria-label="Chọn chế độ"><button class="mode-button active" data-mode="search" type="button" role="tab" aria-selected="true">Live Search</button><button class="mode-button" data-mode="practice" type="button" role="tab" aria-selected="false">Luyện đề</button></div><button class="theme-toggle auth-logout" id="logout" type="button">Đăng xuất</button><button class="theme-toggle" id="theme-toggle" type="button">Đổi giao diện</button></div>
+    <div class="topbar-actions"><div class="mode-switch" role="tablist" aria-label="Chọn chế độ"><button class="mode-button active" data-mode="search" type="button" role="tab" aria-selected="true">Live Search</button><button class="mode-button" data-mode="practice" type="button" role="tab" aria-selected="false">Luyện đề</button><button class="mode-button" data-mode="tips" type="button" role="tab" aria-selected="false">Tips</button></div><button class="theme-toggle auth-logout" id="logout" type="button">Đăng xuất</button><button class="theme-toggle" id="theme-toggle" type="button">Đổi giao diện</button></div>
   </header>
 
   <section class="hero" aria-labelledby="page-title">
@@ -331,6 +356,17 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
       <div class="review-heading"><div><h2 id="history-title">Lịch sử luyện tập</h2><p>Lưu trên trình duyệt này · 30 lượt gần nhất.</p></div><button class="secondary-button" id="clear-history" type="button">Xoá lịch sử</button></div>
       <div class="history-list" id="history-list"></div>
     </section>
+  </div>
+
+  <div id="tips-view" hidden>
+    <section class="practice-panel" aria-labelledby="tips-title">
+      <div class="practice-heading"><div><h2 id="tips-title">Tips tổng hợp</h2><p>Chọn một file tips trong thư mục <code>Tips</code> để xem chi tiết.</p></div></div>
+      <div class="quiz-setup">
+        <label class="quiz-field">Chọn tips<select id="tips-select"><option value="">Đang tải…</option></select></label>
+      </div>
+      <p class="quiz-note" id="tips-note">Đang tải danh sách tips…</p>
+    </section>
+    <article class="tips-content" id="tips-content" aria-live="polite"></article>
   </div>
 
   <div id="search-view">
@@ -395,7 +431,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 
 <script>
 (() => {
-  const state = { questions: [], practiceQuestions: [], query: '', filter: 'all', sets: [], selectedSet: 'all', mode: 'search', quiz: null, history: [], wrong: {}, tips: new Map() };
+  const state = { questions: [], practiceQuestions: [], query: '', filter: 'all', sets: [], selectedSet: 'all', mode: 'search', quiz: null, history: [], wrong: {}, tips: new Map(), tipDocs: [] };
   const $ = (selector) => document.querySelector(selector);
   const results = $('#results');
   const search = $('#search');
@@ -742,6 +778,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     });
     $('#search-view').hidden = mode !== 'search';
     $('#practice-view').hidden = mode !== 'practice';
+    $('#tips-view').hidden = mode !== 'tips';
     document.querySelectorAll('.search-only').forEach((element) => { element.style.display = mode === 'search' ? '' : 'none'; });
   }
 
@@ -786,6 +823,136 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
       }
     }));
     return new Map(maps.flat());
+  }
+
+  // ----- Tips tab -----
+
+  const TIPS_DIR_URL = 'https://api.github.com/repos/quangvu1809/AnthropicStudy/contents/Tips';
+
+  function inlineMarkdown(text) {
+    let html = escapeHTML(text);
+    html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+    html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    return html;
+  }
+
+  function splitTableRow(line) {
+    let row = line.trim();
+    if (row.startsWith('|')) row = row.slice(1);
+    if (row.endsWith('|')) row = row.slice(0, -1);
+    return row.split('|').map((cell) => cell.trim());
+  }
+
+  const isTableSeparator = (line) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line);
+  const isBlockStart = (line) => /^(#{1,6})\s+/.test(line) || /^\s*(?:---|\*\*\*|___)\s*$/.test(line) || /^\s*\d+\.\s+/.test(line) || /^\s*[-*+]\s+/.test(line);
+
+  function renderMarkdown(markdown) {
+    const lines = String(markdown).replace(/\r\n?/g, '\n').split('\n');
+    const html = [];
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (!line.trim()) { i += 1; continue; }
+
+      if (/^\s*(?:---|\*\*\*|___)\s*$/.test(line)) { html.push('<hr>'); i += 1; continue; }
+
+      const heading = line.match(/^(#{1,6})\s+(.*)$/);
+      if (heading) {
+        html.push(`<h${heading[1].length}>${inlineMarkdown(heading[2].trim())}</h${heading[1].length}>`);
+        i += 1;
+        continue;
+      }
+
+      if (line.includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+        const header = splitTableRow(line);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].trim() && lines[i].includes('|')) {
+          rows.push(splitTableRow(lines[i]));
+          i += 1;
+        }
+        const head = header.map((cell) => `<th>${inlineMarkdown(cell)}</th>`).join('');
+        const body = rows.map((row) => `<tr>${row.map((cell) => `<td>${inlineMarkdown(cell)}</td>`).join('')}</tr>`).join('');
+        html.push(`<div class="md-table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`);
+        continue;
+      }
+
+      const ordered = /^\s*\d+\.\s+/.test(line);
+      if (ordered || /^\s*[-*+]\s+/.test(line)) {
+        const itemPattern = ordered ? /^\s*\d+\.\s+(.*)$/ : /^\s*[-*+]\s+(.*)$/;
+        const items = [];
+        while (i < lines.length) {
+          const match = lines[i].match(itemPattern);
+          if (!match) break;
+          items.push(`<li>${inlineMarkdown(match[1])}</li>`);
+          i += 1;
+        }
+        html.push(ordered ? `<ol>${items.join('')}</ol>` : `<ul>${items.join('')}</ul>`);
+        continue;
+      }
+
+      const paragraph = [];
+      while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i])) {
+        if (lines[i].includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) break;
+        paragraph.push(lines[i].trim());
+        i += 1;
+      }
+      if (!paragraph.length) { i += 1; continue; }
+      html.push(`<p>${inlineMarkdown(paragraph.join(' '))}</p>`);
+    }
+    return html.join('\n');
+  }
+
+  const tipDocLabel = (filename) => filename.replace(/\.md$/i, '');
+
+  async function listTipsDocs() {
+    const response = await fetch(TIPS_DIR_URL, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const files = await response.json();
+    if (!Array.isArray(files)) throw new Error('Thư mục Tips không hợp lệ');
+    return files
+      .filter((file) => file.type === 'file' && /\.md$/i.test(file.name))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  }
+
+  async function showTipDoc(file) {
+    const note = $('#tips-note');
+    const content = $('#tips-content');
+    if (!file) return;
+    note.textContent = `Đang tải ${file.name}…`;
+    content.innerHTML = '';
+    try {
+      const response = await fetch(file.download_url);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const text = await response.text();
+      content.innerHTML = renderMarkdown(text);
+      note.textContent = `${tipDocLabel(file.name)} · ${text.split('\n').length} dòng`;
+    } catch (error) {
+      note.textContent = 'Không tải được nội dung tips.';
+      content.innerHTML = `<div class="load-error"><strong>Chưa tải được file tips.</strong><br>${escapeHTML(error.message)}</div>`;
+    }
+  }
+
+  async function loadTipsDocs() {
+    const select = $('#tips-select');
+    try {
+      const files = await listTipsDocs();
+      state.tipDocs = files;
+      if (!files.length) {
+        select.innerHTML = '<option value="">Chưa có file tips</option>';
+        $('#tips-note').textContent = 'Thư mục Tips chưa có file .md nào.';
+        return;
+      }
+      select.innerHTML = files.map((file) => `<option value="${escapeHTML(file.name)}">${escapeHTML(tipDocLabel(file.name))}</option>`).join('');
+      select.value = files[0].name;
+      await showTipDoc(files[0]);
+    } catch (error) {
+      select.innerHTML = '<option value="">Không tải được</option>';
+      $('#tips-note').textContent = 'Không tải được danh sách tips.';
+      $('#tips-content').innerHTML = `<div class="load-error"><strong>Chưa tải được thư mục Tips.</strong><br>${escapeHTML(error.message)}</div>`;
+    }
   }
 
   function setLabel(filename) { return filename.replace(/\.json$/i, ''); }
@@ -872,6 +1039,9 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   });
   try { const saved = localStorage.getItem('ccarp-theme'); if (saved) document.documentElement.dataset.theme = saved; } catch (_) {}
   document.querySelectorAll('.mode-button').forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode)));
+  $('#tips-select').addEventListener('change', (event) => {
+    showTipDoc(state.tipDocs.find((file) => file.name === event.target.value));
+  });
   $('#start-practice').addEventListener('click', startPractice);
   $('#practice-set').addEventListener('change', setRangeDefaults);
   $('#practice-from').addEventListener('input', updatePracticeNote);
@@ -895,7 +1065,8 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   quizShell.addEventListener('change', practiceClick);
   renderReview();
   setMode('search');
-  if (document.documentElement.dataset.authed === '1') load();
-  else window.addEventListener('ccarp:authed', () => load(), { once: true });
+  const boot = () => { load(); loadTipsDocs(); };
+  if (document.documentElement.dataset.authed === '1') boot();
+  else window.addEventListener('ccarp:authed', boot, { once: true });
 })();
 </script>
