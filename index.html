@@ -120,6 +120,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 .quiz-shell > * { min-width: 0; }
 .quiz-topline, .quiz-navigation { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .quiz-topline { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.quiz-card .quiz-topline { margin-bottom: 10px; }
 .quiz-progress { height: 5px; margin: 8px 0 4px; overflow: hidden; border-radius: 999px; background: var(--surface-raised); }
 .quiz-progress span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .2s ease; }
 .quiz-card { padding: 18px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
@@ -149,6 +150,10 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 .row-choice:disabled { cursor: default; }
 .answer-feedback { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--good); background: var(--good-soft); color: var(--ink); font-size: 12px; line-height: 1.55; }
 .answer-feedback strong { color: var(--good); }
+.answer-tip { margin-top: 10px; padding-top: 10px; border-top: 1px dashed color-mix(in srgb, var(--good) 35%, var(--line)); }
+.answer-tip-label { display: inline-block; margin-bottom: 6px; padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--accent-strong); font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.answer-tip-text { margin: 0; color: var(--ink); font-size: 13px; line-height: 1.55; }
+.answer-tip-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .quiz-navigation { padding-top: 2px; }
 .quiz-navigation .nav-group { display: flex; gap: 7px; }
 .quiz-navigation button:disabled { opacity: .45; cursor: default; }
@@ -390,7 +395,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 
 <script>
 (() => {
-  const state = { questions: [], practiceQuestions: [], query: '', filter: 'all', sets: [], selectedSet: 'all', mode: 'search', quiz: null, history: [], wrong: {} };
+  const state = { questions: [], practiceQuestions: [], query: '', filter: 'all', sets: [], selectedSet: 'all', mode: 'search', quiz: null, history: [], wrong: {}, tips: new Map() };
   const $ = (selector) => document.querySelector(selector);
   const results = $('#results');
   const search = $('#search');
@@ -500,7 +505,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     const response = state.quiz.responses[index];
     const revealed = state.quiz.revealed[index];
     const answered = hasResponse(item, response);
-    const header = `<div class="quiz-topline"><span>Câu ${index + 1}/${state.quiz.items.length} · ID ${escapeHTML(item.id)} · ${typeLabel(item.type)}</span><span class="quiz-score">${revealed && item.type !== 'table' ? `Đáp án đúng: <strong>${escapeHTML(item.answers.join(', '))}</strong>` : ''}</span></div>`;
+    const header = `<div class="quiz-topline"><span>Câu ${index + 1}/${state.quiz.items.length} · ID ${escapeHTML(item.id)} · ${typeLabel(item.type)}</span></div>`;
     const promptHTML = `<h3 class="quiz-question">${escapeHTML(questionText(item))}</h3>`;
     let body = '';
     if (isRowType(item)) {
@@ -530,8 +535,11 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
       }).join('')}</div>`;
     }
     const answerText = item.answers.join(isRowType(item) ? ' · ' : ', ');
-    const hint = isRowType(item) ? '' : ` — mẹo nhớ: <code>${memoHint(item)}</code>`;
-    const feedback = revealed ? `<div class="answer-feedback"><strong>${escapeHTML(answerText)}</strong>${hint}${answered ? '' : ' · <em>bạn chưa chọn đáp án nào</em>'}</div>` : '';
+    const tip = state.tips.get(questionKey(item));
+    const hint = (tip || isRowType(item)) ? '' : ` — mẹo nhớ: <code>${memoHint(item)}</code>`;
+    const tipLabel = tip ? (tip.ap_dung_meo ? 'Áp dụng mẹo' : tip.phai_hoc_thuoc ? 'Cần học thuộc' : 'Mẹo làm bài') : '';
+    const tipHTML = tip ? `<div class="answer-tip"><span class="answer-tip-label">${tipLabel}</span><p class="answer-tip-text">${escapeHTML(tip.meo)}</p>${tip.cach_nho ? `<p class="answer-tip-note">${escapeHTML(tip.cach_nho)}</p>` : ''}</div>` : '';
+    const feedback = revealed ? `<div class="answer-feedback"><strong>${escapeHTML(answerText)}</strong>${hint}${answered ? '' : ' · <em>bạn chưa chọn đáp án nào</em>'}${tipHTML}</div>` : '';
     const checkButton = !revealed && answered ? `<div style="margin-top:14px"><button class="primary-button" type="button" data-action="check">Check answer</button></div>` : '';
     return `<article class="quiz-card">${header}${promptHTML}${body}${feedback}${checkButton}</article>`;
   }
@@ -751,12 +759,33 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     clear.style.display = state.query ? 'block' : 'none';
   }
 
-  async function listQuestionSets() {
+  const TIPS_PATTERN = /-tips\.json$/i;
+  const isTipsFile = (file) => TIPS_PATTERN.test(file.name);
+
+  async function listJsonFiles() {
     const url = 'https://api.github.com/repos/quangvu1809/AnthropicStudy/contents/';
     const response = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
     if (!response.ok) throw new Error(`Không thể đọc danh sách bộ đề (HTTP ${response.status})`);
     const files = await response.json();
     return files.filter((file) => file.type === 'file' && file.name.toLowerCase().endsWith('.json')).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  }
+
+  async function loadTips(tipFiles) {
+    const maps = await Promise.all(tipFiles.map(async (file) => {
+      try {
+        const response = await fetch(file.download_url);
+        if (!response.ok) return [];
+        const entries = await response.json();
+        if (!Array.isArray(entries)) return [];
+        const source = file.name.replace(TIPS_PATTERN, '.json');
+        return entries
+          .filter((entry) => entry && entry.id != null && entry.meo && typeof entry.meo === 'object')
+          .map((entry) => [`${source}::${entry.id}`, entry.meo]);
+      } catch (_) {
+        return [];
+      }
+    }));
+    return new Map(maps.flat());
   }
 
   function setLabel(filename) { return filename.replace(/\.json$/i, ''); }
@@ -785,11 +814,18 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 
   async function load() {
     try {
-      const files = await listQuestionSets();
+      const allFiles = await listJsonFiles();
+      const tipFiles = allFiles.filter(isTipsFile);
+      const files = allFiles.filter((file) => !isTipsFile(file));
       if (!files.length) throw new Error('Không tìm thấy file JSON nào');
       populateSetSelect(files);
       populatePracticeSelect();
-      state.practiceQuestions = await loadQuestions(files.map((file) => file.download_url));
+      const [questions, tips] = await Promise.all([
+        loadQuestions(files.map((file) => file.download_url)),
+        loadTips(tipFiles),
+      ]);
+      state.tips = tips;
+      state.practiceQuestions = questions;
       state.questions = state.selectedSet === 'all' ? state.practiceQuestions : state.practiceQuestions.filter((question) => question.__source === state.selectedSet);
       $('#total-count').textContent = state.questions.length;
       render();
