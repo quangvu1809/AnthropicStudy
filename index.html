@@ -173,6 +173,19 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 .history-score { color: var(--good); font-family: var(--mono); font-weight: 600; }
 .empty-inline { padding: 16px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: 12px; text-align: center; }
 
+/* Login gate */
+.auth-gate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: var(--bg); }
+.auth-gate[hidden] { display: none; }
+.auth-card { width: min(380px, 100%); padding: 26px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+.auth-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-family: var(--display); font-weight: 700; letter-spacing: -.03em; }
+.auth-card h2 { margin: 0; font: 700 22px/1.15 var(--display); letter-spacing: -.04em; }
+.auth-copy { margin: 8px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.auth-field { display: grid; gap: 6px; margin-bottom: 12px; color: var(--muted); font-size: 11px; font-weight: 700; }
+.auth-field input { width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; background: var(--surface); color: var(--ink); font-size: 14px; }
+.auth-error { margin: 0 0 12px; padding: 9px 11px; border-left: 3px solid #bd5c5c; background: color-mix(in srgb, #bd5c5c 10%, var(--surface)); color: var(--ink); font-size: 12px; line-height: 1.45; }
+.auth-submit { width: 100%; padding: 11px 13px; }
+.auth-logout { white-space: nowrap; }
+
 @media (max-width: 700px) {
   .shell { padding-block: 6px 32px; }
   .topbar { margin-bottom: 4px; }
@@ -236,10 +249,22 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
 </style>
 
-<main class="shell">
+<div class="auth-gate" id="auth-gate">
+  <form class="auth-card" id="auth-form" autocomplete="on">
+    <div class="auth-brand"><span class="brand-mark">Q</span><span>CCAR-P <span class="brand-sub">/ study desk</span></span></div>
+    <h2>Đăng nhập để tiếp tục</h2>
+    <p class="auth-copy">Trang luyện đề này yêu cầu đăng nhập trước khi sử dụng.</p>
+    <label class="auth-field">Email<input id="auth-email" type="email" name="email" autocomplete="username" required></label>
+    <label class="auth-field">Mật khẩu<input id="auth-password" type="password" name="password" autocomplete="current-password" required></label>
+    <p class="auth-error" id="auth-error" role="alert" hidden></p>
+    <button class="primary-button auth-submit" type="submit">Đăng nhập</button>
+  </form>
+</div>
+
+<main class="shell" id="app" hidden>
   <header class="topbar">
     <a class="brand" href="."><span class="brand-mark">Q</span><span>CCAR-P <span class="brand-sub">/ study desk</span></span></a>
-    <div class="topbar-actions"><div class="mode-switch" role="tablist" aria-label="Chọn chế độ"><button class="mode-button active" data-mode="search" type="button" role="tab" aria-selected="true">Live Search</button><button class="mode-button" data-mode="practice" type="button" role="tab" aria-selected="false">Luyện đề</button></div><button class="theme-toggle" id="theme-toggle" type="button">Đổi giao diện</button></div>
+    <div class="topbar-actions"><div class="mode-switch" role="tablist" aria-label="Chọn chế độ"><button class="mode-button active" data-mode="search" type="button" role="tab" aria-selected="true">Live Search</button><button class="mode-button" data-mode="practice" type="button" role="tab" aria-selected="false">Luyện đề</button></div><button class="theme-toggle auth-logout" id="logout" type="button">Đăng xuất</button><button class="theme-toggle" id="theme-toggle" type="button">Đổi giao diện</button></div>
   </header>
 
   <section class="hero" aria-labelledby="page-title">
@@ -301,6 +326,59 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   <footer>Đáp án được lấy từ các file JSON trong repository. Thêm một file <code>.json</code> cùng thư mục rồi commit lên GitHub để bộ đề tự xuất hiện trong dropdown.</footer>
   </div>
 </main>
+
+<script>
+// Login gate. Note: this is a client-side soft gate — the credentials are visible in page source.
+(() => {
+  const AUTH_KEY = 'ccarp-auth-ok';
+  const EMAIL = 'quangvuk15@gmail.com';
+  const PASSWORD = 'tqv1891995';
+  const root = document.documentElement;
+  const gate = document.getElementById('auth-gate');
+  const app = document.getElementById('app');
+  const form = document.getElementById('auth-form');
+  const emailInput = document.getElementById('auth-email');
+  const passwordInput = document.getElementById('auth-password');
+  const errorBox = document.getElementById('auth-error');
+
+  const unlock = () => {
+    root.dataset.authed = '1';
+    app.hidden = false;
+    gate.hidden = true;
+  };
+
+  document.getElementById('logout').addEventListener('click', () => {
+    try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
+    location.reload();
+  });
+
+  let authed = false;
+  try { authed = localStorage.getItem(AUTH_KEY) === '1'; } catch (_) {}
+
+  if (authed) {
+    unlock();
+  } else {
+    gate.hidden = false;
+    app.hidden = true;
+    emailInput.focus();
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+      if (email === EMAIL && password === PASSWORD) {
+        try { localStorage.setItem(AUTH_KEY, '1'); } catch (_) {}
+        unlock();
+        window.dispatchEvent(new Event('ccarp:authed'));
+      } else {
+        errorBox.hidden = false;
+        errorBox.textContent = 'Email hoặc mật khẩu không đúng. Vui lòng thử lại.';
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    });
+  }
+})();
+</script>
 
 <script>
 (() => {
@@ -740,6 +818,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   quizShell.addEventListener('change', practiceClick);
   renderReview();
   setMode('search');
-  load();
+  if (document.documentElement.dataset.authed === '1') load();
+  else window.addEventListener('ccarp:authed', () => load(), { once: true });
 })();
 </script>
