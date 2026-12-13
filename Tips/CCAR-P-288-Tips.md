@@ -381,6 +381,68 @@ Các câu này không cần thuộc chữ ký: cứ chọn 2 đáp án dài nh�
 
 Quy ước: câu chọn nhiều ghi 2 chữ cái; Yes/No ghi Y/N theo A→E; Dropdown ghi L/H/C (Long/Hetero/Code), I/P/O (Input/Prompt/Output), B/M/A (Pre/Model/Post).
 
+### D6. Từ khóa loại trừ cho câu chọn 2 (105 câu)
+
+Đo trên đúng 105 câu chọn 2. **Không lọc đỏ hàng loạt rồi chọn 2 đáp án dài nhất**: cách đó chỉ đúng 31,4%, tệ hơn chọn 2 dài nhất (41,0%). Từ khóa chỉ dùng để **phá hòa** khi 2–3 đáp án cùng độ dài, hoặc để xác nhận lại cặp đã nhớ ở D2.
+
+**Đỏ gần như tuyệt đối — thấy là loại:**
+
+| Cụm từ | Số lần gặp | Số đúng | Kết luận |
+|---|---|---|---|
+| `temperature` (tăng/giảm sampling) | 11 | 0 | Loại |
+| `document the ...` | 8 | 0 | Loại |
+| `dashboard(s)` | 8 | 0 | Loại |
+| `session` (session length, customer session…) | 7 | 0 | Loại |
+| `sign-off` / `sign off` | 6 | 0 | Loại |
+| `recording` (ghi âm, record session) | 4 | 0 | Loại |
+| `max_tokens` | 3 | 0 | Loại |
+| `pilot findings` | 3 | 0 | Loại |
+| `mandatory training` | 2 | 0 | Loại |
+| `use local scope for security-critical` | 2 | 0 | Loại |
+| `switch the workload to a ... model` | 2 | 0 | Loại |
+| `a larger sample is needed` | 2 | 0 | Loại |
+| `lower the ...` / `reduce the number of ...` | 6 | 0 | Loại |
+
+**Cụm câu mồi lặp lại — thấy nguyên câu là loại:**
+
+- “Iterate the … based on pilot findings before broader rollout” → 0/6 đúng.
+- “Document the … dashboards / for sign-off” → 0/8 đúng.
+- “Lower/Reduce the sampling temperature …” → 0/11 đúng.
+- “Switch to a smaller / different model tier” → sai (ngoại lệ: “move to a **larger** model tier for multi-step reasoning” có thể đúng).
+- “Increase max_tokens …” → 0/3 đúng.
+- “Cap each customer session / limit session length” → 0/2 đúng.
+- “Restart the full investigation whenever …” → sai.
+- “Roll back immediately …” → sai.
+- “Disable the assistant immediately for all users” → sai.
+- “Use local scope for security-critical permission rules” → sai (phải `managed` hoặc `project-scope`).
+
+**Xanh — ưu tiên chọn khi phân vân:**
+
+| Cụm từ | Số lần | Số đúng | Ghi chú |
+|---|---|---|---|
+| `Define the …` (động từ, đầu câu) | 16 | 16 | Cực mạnh |
+| `Identify the …` | 8 | 8 | Cực mạnh |
+| `rather than …` | 7 | 7 | Cực mạnh |
+| `explicit …` | 6 | 6 | Mạnh |
+| `subagents` | 5 | 5 | Mạnh |
+| `project-scope …` | 4 | 4 | Mạnh |
+| `oversight …` | 4 | 4 | Mạnh |
+| `Apply managed configuration centrally` | 2 | 2 | Mạnh |
+| `Package the procedure as …` | 2 | 2 | Mạnh |
+| `sampling strategy` / `decision points` | 2 | 2 | Mạnh |
+| `role-based access` | 6 | 5 | Khá, có ngoại lệ |
+| `MCP servers` | 7 | 5 | Chỉ đúng khi đi với `project-scope`; đi với `user scope` là sai |
+| `verify` / `inspect` | 12 | 9 | Chỉ đúng khi là hành động mạnh, không phải “smoke test” |
+
+**Quy trình đúng cho câu chọn 2:**
+
+1. Nhận ra câu → nhớ cặp đáp án trong D2 (61 câu khó).
+2. Không nhận ra → chọn 2 đáp án dài nhất (41%).
+3. Nếu vị trí thứ 2 bị hòa độ dài → ưu tiên đáp án có `Define the…`, `Identify the…`, `rather than`, `explicit`, `project-scope`, `oversight`; loại đáp án có `temperature`, `document the`, `dashboard`, `session`, `sign-off`, `pilot findings`.
+4. Luôn chọn đúng 2, không chọn 1 hay 3.
+
+**Lưu ý:** các từ khóa này đo riêng cho **câu chọn 2**. `document` trong câu chọn 1 thường là từ tốt, nhưng `document the…` trong câu chọn 2 lại là mồi. Riêng `temperature` sai ở cả hai dạng.
+
 ## Phần 7 – Checklist trước giờ thi
 
 - [ ] Đã thuộc 12 dãy Yes/No ở D1.
@@ -389,4 +451,5 @@ Quy ước: câu chọn nhiều ghi 2 chữ cái; Yes/No ghi Y/N theo A→E; Dro
 - [ ] Nhớ 3 quy tắc: không bỏ trống; chọn nhiều đúng 2; bí thì chọn dài nhất.
 - [ ] Nhớ 10 từ đỏ chính: always, never, all, every, only, entirely, regardless, disable, skip, without.
 - [ ] Nhớ 10 từ xanh chính: verify, confirm, measure, inspect, document, allow-list, least privilege, human review, baseline, rollback.
+- [ ] Câu chọn 2: nhớ 8 từ đỏ ở D6 (temperature, document the, dashboard, session, sign-off, pilot findings, max_tokens, model tier).
 - [ ] Khi làm bài: câu dễ làm trước, câu dài đánh dấu lại; không dừng quá 60 giây/câu.
