@@ -4,11 +4,15 @@ Tài liệu này dành cho **đúng bộ 288 câu** trong `CCAR-P_288.json`. M�
 
 ## Phần 0 – Điểm kỳ vọng & 3 quy tắc sinh tử
 
-| Chuẩn bị | Điểm dự kiến |
-|---|---|
-| Chỉ dùng mẹo “chọn đáp án dài nhất” | ~55–60% |
-| Mẹo + thuộc 12 Yes/No + 6 Dropdown | ~65% |
-| Mẹo + thuộc 127 câu ở D2 + 18 câu đặc biệt | ~95–100% |
+| Chuẩn bị | Đúng cả câu | Ghi chú |
+|---|---|---|
+| Chỉ dùng mẹo + loại trừ (D6 + D7) | **158/288 = 54,9%** | Chọn 1: 68,5%; chọn 2: 42,9%; Yes/No: 0/12; Dropdown: 0/6 |
+| + thuộc D1 (12 Yes/No) và D3 (6 Dropdown) | **176/288 = 61,1%** | |
+| + thuộc D2 (127 câu khó) | **265/288 = 92,0%** | |
+| + thuộc D1 + D2 + D3 | **283/288 = 98,3%** | Còn 5 câu lẻ ở D8 |
+| + thuộc thêm 5 câu lẻ ở D8 | **288/288 = 100%** | Mức nên nhắm: ≥98% |
+
+Nếu đề **chấm điểm từng phần** (mỗi đáp án/mệnh đề đúng được điểm), chỉ dùng mẹo được **299/467 = 64,0%**.
 
 **3 quy tắc sinh tử:**
 1. **Không bỏ trống** câu nào.
@@ -110,18 +114,41 @@ Tài liệu này dành cho **đúng bộ 288 câu** trong `CCAR-P_288.json`. M�
 ### Câu Dropdown
 - Học 3 dãy ở D3. Mỗi giá trị đúng **2 lần** trong 6 dòng.
 
-## Phần 5 – Kế hoạch học 1 ngày
+## Phần 5 – Kế hoạch học 1 ngày (8 tiếng) để đạt ≥98%
 
-| Giờ | Việc | Cách làm |
+**Mục tiêu:** 283/288 trở lên. Mỗi khối thời gian đều có sản phẩm rõ ràng; không đọc lại thụ động.
+
+| Thời gian | Việc | Cách làm | Kết quả |
+|---|---|---|---|
+| 0:00–0:40 | Nạp quy luật + từ khóa | Đọc Phần 1–3; viết lại 10 quy luật và 20 từ đỏ/xanh chính | Nền tảng |
+| 0:40–1:40 | D1 – 12 câu Yes/No | Viết 12 dãy ra giấy → che → nhìn từ khóa đề, đọc dãy → chữa; lặp 3 vòng | +12 câu |
+| 1:40–2:10 | D3 – 6 câu Dropdown | Học 3 dãy duy nhất: L/H/C, I/P/O, B/M/A; mỗi giá trị đúng 2 lần | +6 câu |
+| 2:10–4:10 | D2 lượt 1 – câu 8–156 (63 câu) | Chia 31 + 32; mỗi nhóm: đọc 12 phút → che đáp án test 8 phút → chữa 5 phút | +63 câu |
+| 4:10–6:10 | D2 lượt 2 – câu 158–286 (64 câu) | Như trên; câu nào sai đánh ★ đỏ | +64 câu |
+| 6:10–6:40 | D8 + 143 câu mẹo | Học 5 câu D8; lướt D4 và D7 để nhớ mẹo | +5 câu |
+| 6:40–7:40 | Mock test 288 | Dùng D5, làm lần lượt; chấm; ghi câu sai vào sổ lỗi | Đo tiến độ |
+| 7:40–8:00 | Ôn lỗi + chốt | Chỉ ôn câu sai + D1 + D3 + D8; đi ngủ sớm | Chốt |
+
+**Quy tắc học để nhớ nhanh:**
+
+1. **Active recall:** che đáp án, tự nói chữ ký; không đọc lại.
+2. **3 vòng:** đọc → che → test; sau 30 phút test lại câu sai.
+3. **Sổ lỗi:** mỗi câu sai ghi `số câu + từ khóa đề + chữ ký`; chỉ ôn sổ lỗi.
+4. **Nhớ chữ ký, không nhớ chữ cái** (đề có thể xáo thứ tự lựa chọn).
+5. **Ngủ 7–8 tiếng:** ngủ giúp củng cố trí nhớ; thức khuya học thêm thường phản tác dụng.
+6. **Học 45 phút + nghỉ 10 phút;** khi nghỉ không xem điện thoại.
+
+**Nếu chỉ còn 3 giờ – kế hoạch nước rút (mục tiêu ~83%):**
+
+| Thời gian | Việc | Kết quả |
 |---|---|---|
-| 0–1h | Học Phần 1 + Phần 2 + Phần 3 | Đọc to 10 quy luật, tự nhắc lại 30 từ khóa |
-| 1–2h | Thuộc D1 + D3 | Che cột đáp án, viết lại dãy Y/N và 3 dãy dropdown |
-| 2–5h | Học D2 (127 câu) | Chia 6 lượt ~21 câu; che cột Đáp án, nhìn từ khóa đề, chọn chữ ký; đánh dấu câu sai |
-| 5–6h | Luyện 161 câu còn lại | Chỉ dùng mẹo “dài nhất / 2 dài nhất”; làm 5 giây/câu |
-| 6–7h | Tự test toàn bộ 288 | Dùng D5 để chấm; ghi lại câu sai |
-| 7–8h | Ôn nước rút | Chỉ ôn câu sai + D1 + D3 + các câu ★ ở D2 |
+| 0:00–0:20 | Học D1 (12 Yes/No) | +12 câu |
+| 0:20–0:35 | Học D3 (6 Dropdown) | +6 câu |
+| 0:35–2:15 | Học 61 câu chọn 2 khó trong D2 | +59 câu so với mẹo |
+| 2:15–2:30 | Học 5 câu D8 + quy tắc D6/D7 | +5 câu |
+| 2:30–3:00 | Mock 60 câu ngẫu nhiên + ôn lỗi | Chốt |
 
-**Cách tự test hiệu quả:** che cột **Đáp án đúng**, chỉ nhìn **Từ khóa đề**, tự nói ra chữ ký. Nếu sai, đánh dấu ★ đỏ và làm lại sau 30 phút. Không đọc lại cả bảng — chỉ ôn câu sai.
+**Thứ tự ưu tiên nếu thời gian eo hẹp:** D1 → D3 → 61 câu chọn 2 khó → 5 câu D8 → 66 câu chọn 1 khó. Lý do: chọn 2 khó chiếm 21% đề mà mẹo chỉ đúng 3%; Yes/No và Dropdown nhỏ nhưng gần như chắc chắn mất điểm nếu không thuộc.
 
 ## Phần 6 – Bảng tra
 
@@ -443,13 +470,79 @@ Quy ước: câu chọn nhiều ghi 2 chữ cái; Yes/No ghi Y/N theo A→E; Dro
 
 **Lưu ý:** các từ khóa này đo riêng cho **câu chọn 2**. `document` trong câu chọn 1 thường là từ tốt, nhưng `document the…` trong câu chọn 2 lại là mồi. Riêng `temperature` sai ở cả hai dạng.
 
+### D7. Cụm đỏ trong đáp án dài nhất (câu chọn 1)
+
+Đo trên 165 câu chọn 1: đáp án dài nhất đúng 92/165 (55,8%), sai 73/165 (44,2%). Nếu đáp án dài nhất chứa **cụm đỏ** bên dưới, nó chỉ đúng **4/39 (10,3%)** → gần như chắc chắn sai. Nếu không chứa cụm đỏ, nó đúng **88/126 (69,8%)**.
+
+**Quy tắc:** nếu đáp án dài nhất có cụm đỏ → bỏ nó, chọn **đáp án dài nhất trong các đáp án còn lại không có cụm đỏ**. Quy tắc này đạt **113/165 = 68,5%** (so với 55,8% nếu luôn chọn dài nhất); sửa được 25/73 câu sai, làm sai 4/92 câu đang đúng.
+
+| Cụm từ | Dài nhất sai | Dài nhất đúng | Độ chính xác khi kết luận “sai” |
+|---|---|---|---|
+| `alone` | 3 | 0 | 100% |
+| `regardless` | 3 | 0 | 100% |
+| `entirely` | 2 | 0 | 100% |
+| `disable` | 2 | 0 | 100% |
+| `ad-hoc` | 2 | 0 | 100% |
+| `independently` | 2 | 0 | 100% |
+| `with no …` | 7 | 1 | 88% |
+| `every tool` / `for every` | 6 | 0 | 100% |
+| `every …` | 12 | 4 | 75% |
+| `without …` | 9 | 3 | 75% |
+| `personal …` | 5 | 2 | 71% |
+| `split the …` | 2 | 0 | 100% |
+| `no business associate` | 2 | 0 | 100% |
+| `source code alone` | 2 | 0 | 100% |
+| `separate model call` | 2 | 0 | 100% |
+
+**Cụm câu mồi điển hình — thấy là loại:**
+
+- “… alone with no …” / “with no integrating architecture overview…” / “without component-level diagrams, interface contracts…”
+- “personal Claude account” / “personal ~/.claude/settings.json” / “ad-hoc personal…”
+- “with no Business Associate Agreement” / “Zero Data Retention and no…”
+- “for every …” / “every tool” / “single session loads every tool”
+- “regardless of …” / “… entirely …”
+- “split the …” / “separate model call … every user turn” / “shrink/condense all tool descriptions”
+- “switch/route to a smaller model …” như giải pháp duy nhất
+- “source code alone”
+- “dashboard and log references only”
+- “five-year cost forecast”
+- “highest available capability”
+
+**Quy trình 3 bước khi làm câu chọn 1:**
+
+1. Nhìn đáp án **dài nhất**.
+2. Nếu nó có **cụm đỏ** → bỏ; chọn đáp án **dài nhất trong các đáp án còn lại không có cụm đỏ**.
+3. Nếu nó **không có cụm đỏ** → chọn luôn đáp án dài nhất.
+4. Nếu 2 đáp án dài bằng nhau → ưu tiên đáp án có từ xanh: `verify`, `confirm`, `measure`, `allow-list`, `scoped`, `baseline`, `human review`, `oversight`.
+
+**Cảnh báo:**
+
+- **Đừng loại chỉ vì có chữ `no`**: có đáp án đúng chứa “no live external-system calls” (câu 153). Chỉ dùng cụm cụ thể như `with no`, `no escalation`, `no Business Associate Agreement`.
+- `without` chỉ đúng 75%, không tuyệt đối.
+- Ở **câu chọn 1**, các từ `document`, `verify`, `measure`, `inspect` là **từ xanh**, đừng loại.
+- Quy tắc này chỉ đạt ~68,5%; 48/73 câu sai còn lại vẫn phải học trong D2 để chắc ăn.
+
+### D8. 5 câu lẻ cần nhớ thêm (để đạt 100%)
+
+5 câu này không nằm trong D2 nhưng mẹo mới vẫn chọn sai. Học cùng lúc với D2.
+
+| Câu | Dạng | Từ khóa đề | Đáp án đúng (chữ ký) |
+|---|---|---|---|
+| 12 | Chọn 1 | precedence, managed, command-line, scopes | **C** — Managed > command-line arguments > local > project > user |
+| 114 | Chọn 1 | rail, disruption, retrieval, latency | **C** — Trim retrieval to the top passages… + cache the stable instruction block |
+| 124 | Chọn 1 | medical device, reusable capability, procedural | **D** — The capability is procedural guidance… no live external system connection |
+| 264 | Chọn 1 | precedence, managed, CLI, shared project | **C** — Managed settings > command-line flags > local project settings > shared project settings > user settings |
+| 183 | Chọn 2 | feedback, multi-stakeholder, alignment | **D + E** — Set a regular cadence… + Reconcile divergent stakeholder positions… |
+
 ## Phần 7 – Checklist trước giờ thi
 
 - [ ] Đã thuộc 12 dãy Yes/No ở D1.
 - [ ] Đã thuộc 6 dãy Dropdown ở D3.
-- [ ] Đã ôn 127 câu ở D2 ít nhất 2 lượt; các câu sai đã đánh dấu.
+- [ ] Đã ôn 127 câu ở D2 + 5 câu lẻ ở D8 (tổng 132 câu) ít nhất 2 lượt; các câu sai đã đánh dấu.
+- [ ] Đã làm mock test 288 câu bằng D5 và ghi lại các câu sai.
 - [ ] Nhớ 3 quy tắc: không bỏ trống; chọn nhiều đúng 2; bí thì chọn dài nhất.
 - [ ] Nhớ 10 từ đỏ chính: always, never, all, every, only, entirely, regardless, disable, skip, without.
 - [ ] Nhớ 10 từ xanh chính: verify, confirm, measure, inspect, document, allow-list, least privilege, human review, baseline, rollback.
 - [ ] Câu chọn 2: nhớ 8 từ đỏ ở D6 (temperature, document the, dashboard, session, sign-off, pilot findings, max_tokens, model tier).
+- [ ] Câu chọn 1: nhớ cụm đỏ ở D7 (alone, with no, without, regardless, entirely, disable, personal, every tool, source code alone).
 - [ ] Khi làm bài: câu dễ làm trước, câu dài đánh dấu lại; không dừng quá 60 giây/câu.
