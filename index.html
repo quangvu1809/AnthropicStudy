@@ -20,6 +20,8 @@
   --accent-soft: #dff3f4;
   --good: #16724b;
   --good-soft: #e4f5ec;
+  --bad: #b94a4a;
+  --bad-soft: #fdecec;
   --shadow: 0 12px 32px rgba(28, 49, 66, .08);
   --radius: 8px;
   --display: "Space Grotesk", sans-serif;
@@ -31,12 +33,14 @@
   :root:not([data-theme="light"]) {
     --bg: #10181e; --surface: #18242b; --surface-raised: #1e2c34; --ink: #e8f0f3; --muted: #a6b7bf;
     --line: #344650; --accent: #63d4d1; --accent-strong: #8ce7e3; --accent-soft: #173e43; --good: #6cdaa5; --good-soft: #173c2d;
+    --bad: #f0a0a0; --bad-soft: #3a1f1f;
     --shadow: 0 14px 34px rgba(0,0,0,.22); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #10181e; --surface: #18242b; --surface-raised: #1e2c34; --ink: #e8f0f3; --muted: #a6b7bf;
   --line: #344650; --accent: #63d4d1; --accent-strong: #8ce7e3; --accent-soft: #173e43; --good: #6cdaa5; --good-soft: #173c2d;
+  --bad: #f0a0a0; --bad-soft: #3a1f1f;
   --shadow: 0 14px 34px rgba(0,0,0,.22); color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -154,6 +158,10 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 .answer-tip-label { display: inline-block; margin-bottom: 6px; padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--accent-strong); font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .answer-tip-text { margin: 0; color: var(--ink); font-size: 13px; line-height: 1.55; }
 .answer-tip-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.kw-green { border-radius: 3px; padding: 0 2px; background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); font-weight: 700; }
+.kw-red { border-radius: 3px; padding: 0 2px; background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); font-weight: 600; text-decoration: line-through; text-decoration-thickness: 1px; }
+.tip-legend { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+.tip-legend .kw-green, .tip-legend .kw-red { text-decoration: none; }
 .quiz-navigation { padding-top: 2px; }
 .quiz-navigation .nav-group { display: flex; gap: 7px; }
 .quiz-navigation button:disabled { opacity: .45; cursor: default; }
@@ -444,6 +452,21 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   const WRONG_REVIEW_LIMIT = 20;
 
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+  const escapeRE = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function highlightHTML(text, highlights) {
+    const escaped = escapeHTML(text);
+    if (!Array.isArray(highlights) || !highlights.length) return escaped;
+    const items = highlights
+      .filter((item) => item && item.text)
+      .map((item) => ({ text: escapeHTML(item.text), type: item.type === 'red' ? 'red' : 'green' }))
+      .sort((a, b) => b.text.length - a.text.length);
+    if (!items.length) return escaped;
+    const types = new Map();
+    items.forEach((item) => { if (!types.has(item.text.toLowerCase())) types.set(item.text.toLowerCase(), item.type); });
+    const pattern = [...types.keys()].map(escapeRE).join('|');
+    if (!pattern) return escaped;
+    return escaped.replace(new RegExp(`(${pattern})`, 'gi'), (match) => `<span class="kw-${types.get(match.toLowerCase()) || 'green'}">${match}</span>`);
+  }
   const ROW_TYPES = new Set(['table', 'dropdown', 'yesno']);
   const isRowType = (item) => ROW_TYPES.has(item.type);
   const rowChoices = (item, rowIndex) => {
@@ -471,9 +494,9 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 
   function optionHTML(question, option, rowIndex) {
     if (isRowType(question)) {
-      return `<li class="option"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}<span class="option-answer">${escapeHTML(rowAnswer(question, rowIndex))}</span></span></li>`;
+      return `<li class="option"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${highlightHTML(option.text, option.hl)}<span class="option-answer">${escapeHTML(rowAnswer(question, rowIndex))}</span></span></li>`;
     }
-    return `<li class="option ${option.correct ? 'correct' : ''}"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}</span></li>`;
+    return `<li class="option ${option.correct ? 'correct' : ''}"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${highlightHTML(option.text, option.hl)}</span></li>`;
   }
 
   function card(question) {
@@ -557,7 +580,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
           if (revealed && chosen && choice !== correctValue) classes.push('wrong');
           return `<button class="${classes.join(' ')}" type="button" data-row="${optionIndex}" data-value="${escapeHTML(choice)}" aria-pressed="${chosen}" ${revealed ? 'disabled' : ''}>${escapeHTML(choice)}</button>`;
         }).join('');
-        return `<div class="table-row ${revealed ? (isRight ? 'correct' : 'wrong') : ''}"><span>${escapeHTML(option.letter)}. ${escapeHTML(option.text)}</span><div class="row-choices">${choices}</div></div>`;
+        return `<div class="table-row ${revealed ? (isRight ? 'correct' : 'wrong') : ''}"><span>${escapeHTML(option.letter)}. ${revealed ? highlightHTML(option.text, option.hl) : escapeHTML(option.text)}</span><div class="row-choices">${choices}</div></div>`;
       }).join('')}</div>`;
     } else {
       const isMultiple = item.type === 'multiple';
@@ -567,14 +590,27 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
         if (chosen && !revealed) classes.push('selected');
         if (revealed && option.correct) classes.push('correct');
         if (revealed && chosen && !option.correct) classes.push('wrong');
-        return `<button class="${classes.join(' ')}" type="button" aria-pressed="${chosen}" data-option="${optionIndex}" ${revealed ? 'disabled' : ''}><span class="quiz-letter">${escapeHTML(option.letter)}</span><span>${escapeHTML(option.text)}</span></button>`;
+        return `<button class="${classes.join(' ')}" type="button" aria-pressed="${chosen}" data-option="${optionIndex}" ${revealed ? 'disabled' : ''}><span class="quiz-letter">${escapeHTML(option.letter)}</span><span>${revealed ? highlightHTML(option.text, option.hl) : escapeHTML(option.text)}</span></button>`;
       }).join('')}</div>`;
     }
     const answerText = item.answers.join(isRowType(item) ? ' · ' : ', ');
     const tip = state.tips.get(questionKey(item));
-    const hint = (tip || isRowType(item)) ? '' : ` — mẹo nhớ: <code>${memoHint(item)}</code>`;
-    const tipLabel = tip ? (tip.ap_dung_meo ? 'Áp dụng mẹo' : tip.phai_hoc_thuoc ? 'Cần học thuộc' : 'Mẹo làm bài') : '';
-    const tipHTML = tip ? `<div class="answer-tip"><span class="answer-tip-label">${tipLabel}</span><p class="answer-tip-text">${escapeHTML(tip.meo)}</p>${tip.cach_nho ? `<p class="answer-tip-note">${escapeHTML(tip.cach_nho)}</p>` : ''}</div>` : '';
+    const tipData = item.tip || (tip && tip.tip) || null;
+    const hint = (tipData || tip || isRowType(item)) ? '' : ` — mẹo nhớ: <code>${memoHint(item)}</code>`;
+    let tipHTML = '';
+    if (tipData) {
+      const parts = [];
+      if (tipData.chon) parts.push(`<p class="answer-tip-text"><strong>Chiến lược:</strong> ${escapeHTML(tipData.chon)}</p>`);
+      if (tipData.ly_do) parts.push(`<p class="answer-tip-note"><strong>Vì sao chọn:</strong> ${escapeHTML(tipData.ly_do)}</p>`);
+      if (tipData.khong_chon_dai_nhat) parts.push(`<p class="answer-tip-note"><strong>Vì sao không chọn đáp án dài nhất:</strong> ${escapeHTML(tipData.khong_chon_dai_nhat)}</p>`);
+      if (Array.isArray(tipData.tu_khoa_xanh) && tipData.tu_khoa_xanh.length) parts.push(`<p class="answer-tip-note"><strong>Từ khóa xanh:</strong> ${tipData.tu_khoa_xanh.map((word) => `<span class="kw-green">${escapeHTML(word)}</span>`).join(', ')}</p>`);
+      if (Array.isArray(tipData.tu_khoa_do) && tipData.tu_khoa_do.length) parts.push(`<p class="answer-tip-note"><strong>Từ khóa đỏ:</strong> ${tipData.tu_khoa_do.map((word) => `<span class="kw-red">${escapeHTML(word)}</span>`).join(', ')}</p>`);
+      parts.push('<p class="tip-legend">Xanh = từ khóa nên chọn · Đỏ = từ khóa nên loại</p>');
+      tipHTML = `<div class="answer-tip"><span class="answer-tip-label">Mẹo · ${escapeHTML(tipData.nhan || typeLabel(item.type))}</span>${parts.join('')}</div>`;
+    } else if (tip) {
+      const tipLabel = tip.ap_dung_meo ? 'Áp dụng mẹo' : tip.phai_hoc_thuoc ? 'Cần học thuộc' : 'Mẹo làm bài';
+      tipHTML = `<div class="answer-tip"><span class="answer-tip-label">${tipLabel}</span><p class="answer-tip-text">${escapeHTML(tip.meo)}</p>${tip.cach_nho ? `<p class="answer-tip-note">${escapeHTML(tip.cach_nho)}</p>` : ''}</div>`;
+    }
     const feedback = revealed ? `<div class="answer-feedback"><strong>${escapeHTML(answerText)}</strong>${hint}${answered ? '' : ' · <em>bạn chưa chọn đáp án nào</em>'}${tipHTML}</div>` : '';
     const checkButton = !revealed && answered ? `<div style="margin-top:14px"><button class="primary-button" type="button" data-action="check">Check answer</button></div>` : '';
     return `<article class="quiz-card">${header}${promptHTML}${body}${feedback}${checkButton}</article>`;

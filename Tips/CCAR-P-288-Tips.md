@@ -94,6 +94,8 @@ Nếu đề **chấm điểm từng phần** (mỗi đáp án/mệnh đề đún
 
 ## Phần 4 – Quy trình làm bài 5 giây
 
+**Trong app:** bấm **Check answer** để xem chiến lược, lý do chọn, lý do không chọn đáp án dài nhất, và từ khóa xanh/đỏ; các đáp án cũng được tô xanh/đỏ tương ứng.
+
 ### Câu chọn 1
 1. Gạch các đáp án có **từ đỏ** ở Phần 2.
 2. Trong các đáp án còn lại, chọn đáp án có **2–3 hành động cụ thể + từ xanh** (verify, measure, allow-list, human review…).
