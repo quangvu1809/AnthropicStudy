@@ -380,7 +380,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   <div id="search-view">
   <div class="results-line"><span id="result-summary">Đang tải bộ câu hỏi…</span><strong id="result-count"></strong></div>
   <section id="results" aria-live="polite"></section>
-  <footer>Đáp án được lấy từ các file JSON trong repository. Thêm một file <code>.json</code> cùng thư mục rồi commit lên GitHub để bộ đề tự xuất hiện trong dropdown.</footer>
+  <footer>Đáp án được lấy từ các file JSON trong repository. Thêm một file <code>.json</code> vào thư mục <code>json</code> rồi commit lên GitHub để bộ đề tự xuất hiện trong dropdown.</footer>
   </div>
 </main>
 
@@ -836,7 +836,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   const isTipsFile = (file) => TIPS_PATTERN.test(file.name);
 
   async function listJsonFiles() {
-    const url = 'https://api.github.com/repos/quangvu1809/AnthropicStudy/contents/';
+    const url = 'https://api.github.com/repos/quangvu1809/AnthropicStudy/contents/json';
     const response = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
     if (!response.ok) throw new Error(`Không thể đọc danh sách bộ đề (HTTP ${response.status})`);
     const files = await response.json();
