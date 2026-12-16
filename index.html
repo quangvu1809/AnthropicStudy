@@ -86,6 +86,7 @@ h1 { max-width: 650px; margin: 0; font: 700 clamp(2.2rem, 6vw, 4.8rem)/.94 var(-
 .card summary::after { content: "↗"; color: var(--muted); font-family: var(--mono); font-size: 13px; transition: transform .18s ease; }
 .card[open] summary::after { transform: rotate(90deg); color: var(--accent); }
 .number { color: var(--accent-strong); font-family: var(--mono); font-size: 12px; font-weight: 500; line-height: 1.5; }
+mark.search-hit { border-radius: 3px; padding: 0 2px; background: #ffe27a; color: #17212b; font-weight: 700; }
 .question-title { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.45; text-wrap: pretty; }
 .question-prompt { font-weight: 700; white-space: pre-wrap; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
@@ -505,6 +506,40 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     if (!pattern) return escaped;
     return escaped.replace(new RegExp(`(${pattern})`, 'gi'), (match) => `<span class="kw-${types.get(match.toLowerCase()) || 'green'}">${match}</span>`);
   }
+  // Map normalized (lowercase, no diacritics) indices back to the original string so
+  // search matches stay highlighted even when the query omits Vietnamese accents.
+  function normalizeWithMap(text) {
+    const source = String(text ?? '');
+    let norm = '';
+    const map = [];
+    for (let index = 0; index < source.length; index += 1) {
+      const piece = normalize(source[index]);
+      for (let offset = 0; offset < piece.length; offset += 1) { norm += piece[offset]; map.push(index); }
+    }
+    return { norm, map };
+  }
+  function highlightSearchHTML(text, query, highlights) {
+    const source = String(text ?? '');
+    const needle = normalize(String(query ?? '').trim());
+    if (!needle) return highlightHTML(source, highlights);
+    const { norm, map } = normalizeWithMap(source);
+    const ranges = [];
+    let at = norm.indexOf(needle);
+    while (at !== -1) {
+      ranges.push([map[at], map[at + needle.length - 1] + 1]);
+      at = norm.indexOf(needle, at + needle.length);
+    }
+    if (!ranges.length) return highlightHTML(source, highlights);
+    let html = '';
+    let cursor = 0;
+    ranges.forEach(([start, end]) => {
+      if (start > cursor) html += highlightHTML(source.slice(cursor, start), highlights);
+      html += `<mark class="search-hit">${highlightHTML(source.slice(start, end), highlights)}</mark>`;
+      cursor = end;
+    });
+    if (cursor < source.length) html += highlightHTML(source.slice(cursor), highlights);
+    return html;
+  }
   const ROW_TYPES = new Set(['table', 'dropdown', 'yesno']);
   const isRowType = (item) => ROW_TYPES.has(item.type);
   const rowChoices = (item, rowIndex) => {
@@ -544,17 +579,17 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   };
   const enabledSets = () => state.sets.filter((file) => !state.disabledSets.has(file.name));
 
-  function optionHTML(question, option, rowIndex) {
+  function optionHTML(question, option, rowIndex, query) {
     if (isRowType(question)) {
-      return `<li class="option"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${highlightHTML(option.text, option.hl)}<span class="option-answer">${escapeHTML(rowAnswer(question, rowIndex))}</span></span></li>`;
+      return `<li class="option"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${highlightSearchHTML(option.text, query, option.hl)}<span class="option-answer">${escapeHTML(rowAnswer(question, rowIndex))}</span></span></li>`;
     }
-    return `<li class="option ${option.correct ? 'correct' : ''}"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${highlightHTML(option.text, option.hl)}</span></li>`;
+    return `<li class="option ${option.correct ? 'correct' : ''}"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${highlightSearchHTML(option.text, query, option.hl)}</span></li>`;
   }
 
-  function card(question) {
+  function card(question, query = '') {
     const answer = question.answers.join(', ');
-    const options = question.options.map((option, rowIndex) => optionHTML(question, option, rowIndex)).join('');
-    return `<details class="card"><summary><span class="number">${String(question.number).padStart(3, '0')}</span><span><span class="question-title question-prompt">${escapeHTML(questionText(question))}</span><span class="meta"><span class="tag">ID ${escapeHTML(question.id)}</span><span class="tag">${typeLabel(question.type)}</span><span class="answer-preview">Đáp án: ${escapeHTML(answer)}</span></span></span></summary><div class="detail"><ul class="options">${options}</ul><div class="answer-box"><span class="answer-label">Đáp án đúng</span><span class="answer-value">${escapeHTML(answer)}</span></div></div></details>`;
+    const options = question.options.map((option, rowIndex) => optionHTML(question, option, rowIndex, query)).join('');
+    return `<details class="card"><summary><span class="number">${String(question.number).padStart(3, '0')}</span><span><span class="question-title question-prompt">${highlightSearchHTML(questionText(question), query)}</span><span class="meta"><span class="tag">ID ${highlightSearchHTML(question.id, query)}</span><span class="tag">${typeLabel(question.type)}</span><span class="answer-preview">Đáp án: ${highlightSearchHTML(answer, query)}</span></span></span></summary><div class="detail"><ul class="options">${options}</ul><div class="answer-box"><span class="answer-label">Đáp án đúng</span><span class="answer-value">${highlightSearchHTML(answer, query)}</span></div></div></details>`;
   }
 
   // ----- Practice mode -----
@@ -882,7 +917,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     $('#result-summary').textContent = query || state.filter !== 'all' ? 'Kết quả phù hợp' : 'Tất cả câu hỏi';
     $('#result-count').textContent = `${filtered.length} / ${state.questions.length}`;
     results.innerHTML = filtered.length
-      ? filtered.map(card).join('')
+      ? filtered.map((question) => card(question, state.query)).join('')
       : state.questions.length
         ? '<div class="empty"><strong>Không tìm thấy câu phù hợp</strong>Thử từ khóa ngắn hơn hoặc bỏ bộ lọc hiện tại.</div>'
         : '<div class="empty"><strong>Chưa bật bộ đề nào</strong>Vào tab Bật / Tắt để bật lại các bộ đề cần học.</div>';
