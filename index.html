@@ -194,6 +194,25 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 .history-score { color: var(--good); font-family: var(--mono); font-weight: 600; }
 .empty-inline { padding: 16px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: 12px; text-align: center; }
 
+/* Manage tab */
+.manage-summary { margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.manage-block { margin-top: 18px; }
+.manage-block + .manage-block { padding-top: 16px; border-top: 1px dashed var(--line); }
+.manage-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.manage-head h3 { margin: 0; font: 600 16px/1.3 var(--display); }
+.manage-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.manage-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.manage-actions button { border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 700; }
+.manage-actions button:hover { border-color: var(--accent); color: var(--accent-strong); }
+.manage-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 7px; }
+.manage-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-raised); cursor: pointer; font-size: 13px; line-height: 1.35; }
+.manage-item:hover { border-color: var(--accent); }
+.manage-item input { flex: none; width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+.manage-item .manage-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.manage-item .manage-meta { flex: none; color: var(--muted); font-family: var(--mono); font-size: 10px; }
+.manage-item.off { opacity: .55; }
+.manage-item.off .manage-label { text-decoration: line-through; }
+
 /* Tips tab */
 .tips-content { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); font-size: 14px; line-height: 1.65; }
 .tips-content > :first-child { margin-top: 0; }
@@ -310,7 +329,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 <main class="shell" id="app" hidden>
   <header class="topbar">
     <a class="brand" href="."><span class="brand-mark">Q</span><span>CCAR-P <span class="brand-sub">/ study desk</span></span></a>
-    <div class="topbar-actions"><div class="mode-switch" role="tablist" aria-label="Chọn chế độ"><button class="mode-button active" data-mode="search" type="button" role="tab" aria-selected="true">Live Search</button><button class="mode-button" data-mode="practice" type="button" role="tab" aria-selected="false">Luyện đề</button><button class="mode-button" data-mode="tips" type="button" role="tab" aria-selected="false">Tips</button></div><button class="theme-toggle auth-logout" id="logout" type="button">Đăng xuất</button><button class="theme-toggle" id="theme-toggle" type="button">Đổi giao diện</button></div>
+    <div class="topbar-actions"><div class="mode-switch" role="tablist" aria-label="Chọn chế độ"><button class="mode-button active" data-mode="search" type="button" role="tab" aria-selected="true">Live Search</button><button class="mode-button" data-mode="practice" type="button" role="tab" aria-selected="false">Luyện đề</button><button class="mode-button" data-mode="tips" type="button" role="tab" aria-selected="false">Tips</button><button class="mode-button" data-mode="manage" type="button" role="tab" aria-selected="false">Bật / Tắt</button></div><button class="theme-toggle auth-logout" id="logout" type="button">Đăng xuất</button><button class="theme-toggle" id="theme-toggle" type="button">Đổi giao diện</button></div>
   </header>
 
   <section class="hero" aria-labelledby="page-title">
@@ -377,6 +396,25 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     <article class="tips-content" id="tips-content" aria-live="polite"></article>
   </div>
 
+  <div id="manage-view" hidden>
+    <section class="practice-panel" aria-labelledby="manage-title">
+      <div class="practice-heading"><div><h2 id="manage-title">Bật / Tắt bộ đề &amp; tips</h2><p>Tắt những bộ đề hoặc tips bạn không cần để tránh rối khi tìm kiếm và luyện đề. Lựa chọn được lưu trên trình duyệt này.</p></div></div>
+      <p class="manage-summary" id="manage-summary">Đang tải…</p>
+      <div class="manage-block">
+        <div class="manage-head"><div><h3>Bộ đề</h3><p>Bộ đề đang tắt sẽ không xuất hiện trong tìm kiếm, luyện đề và câu hay làm sai.</p></div><div class="manage-actions"><button type="button" data-manage-bulk="set" data-manage-on="1">Bật tất cả</button><button type="button" data-manage-bulk="set" data-manage-on="0">Tắt tất cả</button></div></div>
+        <div class="manage-list" id="manage-sets"></div>
+      </div>
+      <div class="manage-block">
+        <div class="manage-head"><div><h3>Tips theo câu hỏi</h3><p>Tips hiện trong phần chấm đáp án ở chế độ luyện đề.</p></div><div class="manage-actions"><button type="button" data-manage-bulk="tip" data-manage-on="1">Bật tất cả</button><button type="button" data-manage-bulk="tip" data-manage-on="0">Tắt tất cả</button></div></div>
+        <div class="manage-list" id="manage-tips"></div>
+      </div>
+      <div class="manage-block">
+        <div class="manage-head"><div><h3>Tài liệu Tips</h3><p>Các file markdown trong thư mục <code>Tips</code> ở tab Tips.</p></div><div class="manage-actions"><button type="button" data-manage-bulk="doc" data-manage-on="1">Bật tất cả</button><button type="button" data-manage-bulk="doc" data-manage-on="0">Tắt tất cả</button></div></div>
+        <div class="manage-list" id="manage-docs"></div>
+      </div>
+    </section>
+  </div>
+
   <div id="search-view">
   <div class="results-line"><span id="result-summary">Đang tải bộ câu hỏi…</span><strong id="result-count"></strong></div>
   <section id="results" aria-live="polite"></section>
@@ -439,7 +477,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 
 <script>
 (() => {
-  const state = { questions: [], practiceQuestions: [], query: '', filter: 'all', sets: [], selectedSet: 'all', mode: 'search', quiz: null, history: [], wrong: {}, tips: new Map(), tipDocs: [] };
+  const state = { questions: [], practiceQuestions: [], query: '', filter: 'all', sets: [], selectedSet: 'all', mode: 'search', quiz: null, history: [], wrong: {}, tips: new Map(), allTips: new Map(), tipFiles: [], tipDocs: [], disabledSets: new Set(), disabledTips: new Set(), disabledDocs: new Set() };
   const $ = (selector) => document.querySelector(selector);
   const results = $('#results');
   const search = $('#search');
@@ -492,6 +530,20 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   state.history = Array.isArray(storedHistory) ? storedHistory : [];
   state.wrong = storedWrong && typeof storedWrong === 'object' && !Array.isArray(storedWrong) ? storedWrong : {};
 
+  const DISABLED_SETS_KEY = 'ccarp-disabled-sets';
+  const DISABLED_TIPS_KEY = 'ccarp-disabled-tips';
+  const DISABLED_DOCS_KEY = 'ccarp-disabled-docs';
+  const toKeySet = (value) => new Set(Array.isArray(value) ? value.filter((item) => typeof item === 'string') : []);
+  state.disabledSets = toKeySet(readStore(DISABLED_SETS_KEY, []));
+  state.disabledTips = toKeySet(readStore(DISABLED_TIPS_KEY, []));
+  state.disabledDocs = toKeySet(readStore(DISABLED_DOCS_KEY, []));
+  const persistDisabled = () => {
+    writeStore(DISABLED_SETS_KEY, [...state.disabledSets]);
+    writeStore(DISABLED_TIPS_KEY, [...state.disabledTips]);
+    writeStore(DISABLED_DOCS_KEY, [...state.disabledDocs]);
+  };
+  const enabledSets = () => state.sets.filter((file) => !state.disabledSets.has(file.name));
+
   function optionHTML(question, option, rowIndex) {
     if (isRowType(question)) {
       return `<li class="option"><span class="option-letter">${escapeHTML(option.letter)}</span><span>${highlightHTML(option.text, option.hl)}<span class="option-answer">${escapeHTML(rowAnswer(question, rowIndex))}</span></span></li>`;
@@ -520,7 +572,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 
   function practicePool(source) {
     const pool = state.practiceQuestions.filter((question) =>
-      question.options.length && (question.title || question.prompt) && (source === 'all' || (question.__source || '') === source));
+      !state.disabledSets.has(question.__source || '') && question.options.length && (question.title || question.prompt) && (source === 'all' || (question.__source || '') === source));
     return source === 'all' ? pool : [...pool].sort((a, b) => a.number - b.number);
   }
 
@@ -682,7 +734,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   }
 
   function questionForKey(key) {
-    return state.practiceQuestions.find((question) => questionKey(question) === key);
+    return state.practiceQuestions.find((question) => questionKey(question) === key && !state.disabledSets.has(question.__source || ''));
   }
 
   function wrongQuestions(limit = WRONG_REVIEW_LIMIT) {
@@ -815,6 +867,7 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     $('#search-view').hidden = mode !== 'search';
     $('#practice-view').hidden = mode !== 'practice';
     $('#tips-view').hidden = mode !== 'tips';
+    $('#manage-view').hidden = mode !== 'manage';
     document.querySelectorAll('.search-only').forEach((element) => { element.style.display = mode === 'search' ? '' : 'none'; });
   }
 
@@ -828,7 +881,11 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
     });
     $('#result-summary').textContent = query || state.filter !== 'all' ? 'Kết quả phù hợp' : 'Tất cả câu hỏi';
     $('#result-count').textContent = `${filtered.length} / ${state.questions.length}`;
-    results.innerHTML = filtered.length ? filtered.map(card).join('') : '<div class="empty"><strong>Không tìm thấy câu phù hợp</strong>Thử từ khóa ngắn hơn hoặc bỏ bộ lọc hiện tại.</div>';
+    results.innerHTML = filtered.length
+      ? filtered.map(card).join('')
+      : state.questions.length
+        ? '<div class="empty"><strong>Không tìm thấy câu phù hợp</strong>Thử từ khóa ngắn hơn hoặc bỏ bộ lọc hiện tại.</div>'
+        : '<div class="empty"><strong>Chưa bật bộ đề nào</strong>Vào tab Bật / Tắt để bật lại các bộ đề cần học.</div>';
     clear.style.display = state.query ? 'block' : 'none';
   }
 
@@ -853,12 +910,20 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
         const source = file.name.replace(TIPS_PATTERN, '.json');
         return entries
           .filter((entry) => entry && entry.id != null && entry.meo && typeof entry.meo === 'object')
-          .map((entry) => [`${source}::${entry.id}`, entry.meo]);
+          .map((entry) => [`${source}::${entry.id}`, { tip: entry.meo, file: file.name }]);
       } catch (_) {
         return [];
       }
     }));
     return new Map(maps.flat());
+  }
+
+  function refreshTips() {
+    const active = new Map();
+    state.allTips.forEach((value, key) => {
+      if (!state.disabledTips.has(value.file)) active.set(key, value.tip);
+    });
+    state.tips = active;
   }
 
   // ----- Tips tab -----
@@ -974,11 +1039,20 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   async function loadTipsDocs() {
     const select = $('#tips-select');
     try {
-      const files = await listTipsDocs();
-      state.tipDocs = files;
-      if (!files.length) {
+      const allFiles = await listTipsDocs();
+      state.tipDocs = allFiles;
+      const files = allFiles.filter((file) => !state.disabledDocs.has(file.name));
+      renderManage();
+      if (!allFiles.length) {
         select.innerHTML = '<option value="">Chưa có file tips</option>';
         $('#tips-note').textContent = 'Thư mục Tips chưa có file .md nào.';
+        $('#tips-content').innerHTML = '';
+        return;
+      }
+      if (!files.length) {
+        select.innerHTML = '<option value="">Đang tắt tất cả tips</option>';
+        $('#tips-note').textContent = 'Bạn đã tắt tất cả tài liệu tips. Bật lại trong tab Bật / Tắt.';
+        $('#tips-content').innerHTML = '';
         return;
       }
       select.innerHTML = files.map((file) => `<option value="${escapeHTML(file.name)}">${escapeHTML(tipDocLabel(file.name))}</option>`).join('');
@@ -995,8 +1069,59 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
 
   function populateSetSelect(files) {
     state.sets = files;
-    setSelect.innerHTML = '<option value="all">All — tất cả bộ đề</option>' + files.map((file) => `<option value="${escapeHTML(file.name)}">${escapeHTML(setLabel(file.name))}</option>`).join('');
+    if (state.selectedSet !== 'all' && !enabledSets().some((file) => file.name === state.selectedSet)) state.selectedSet = 'all';
+    setSelect.innerHTML = '<option value="all">All — tất cả bộ đề đang bật</option>' + enabledSets().map((file) => `<option value="${escapeHTML(file.name)}">${escapeHTML(setLabel(file.name))}</option>`).join('');
     setSelect.value = state.selectedSet;
+  }
+
+  function refreshQuestions() {
+    const pool = state.practiceQuestions.filter((question) => !state.disabledSets.has(question.__source || ''));
+    state.questions = state.selectedSet === 'all' ? pool : pool.filter((question) => question.__source === state.selectedSet);
+    $('#total-count').textContent = state.questions.length;
+    render();
+  }
+
+  function manageItem(kind, name, label, meta, checked) {
+    return `<label class="manage-item ${checked ? '' : 'off'}"><input type="checkbox" data-manage-kind="${kind}" data-manage-name="${escapeHTML(name)}" ${checked ? 'checked' : ''}><span class="manage-label" title="${escapeHTML(label)}">${escapeHTML(label)}</span><span class="manage-meta">${escapeHTML(meta)}</span></label>`;
+  }
+
+  function renderManage() {
+    const setsBox = $('#manage-sets');
+    if (!setsBox) return;
+    setsBox.innerHTML = state.sets.length
+      ? state.sets.map((file) => {
+        const count = state.practiceQuestions.filter((question) => question.__source === file.name).length;
+        return manageItem('set', file.name, setLabel(file.name), `${count} câu`, !state.disabledSets.has(file.name));
+      }).join('')
+      : '<div class="empty-inline">Chưa có bộ đề nào.</div>';
+    const tipCounts = new Map();
+    state.allTips.forEach((value) => tipCounts.set(value.file, (tipCounts.get(value.file) || 0) + 1));
+    $('#manage-tips').innerHTML = state.tipFiles.length
+      ? state.tipFiles.map((file) => manageItem('tip', file.name, setLabel(file.name).replace(/-tips$/i, ''), `${tipCounts.get(file.name) || 0} tips`, !state.disabledTips.has(file.name))).join('')
+      : '<div class="empty-inline">Chưa có file tips JSON nào.</div>';
+    $('#manage-docs').innerHTML = state.tipDocs.length
+      ? state.tipDocs.map((file) => manageItem('doc', file.name, tipDocLabel(file.name), 'Markdown', !state.disabledDocs.has(file.name))).join('')
+      : '<div class="empty-inline">Chưa có tài liệu tips nào.</div>';
+    const onSets = enabledSets().length;
+    const onTips = state.tipFiles.filter((file) => !state.disabledTips.has(file.name)).length;
+    const onDocs = state.tipDocs.filter((file) => !state.disabledDocs.has(file.name)).length;
+    $('#manage-summary').textContent = `Đang bật ${onSets}/${state.sets.length} bộ đề · ${onTips}/${state.tipFiles.length} bộ tips theo câu · ${onDocs}/${state.tipDocs.length} tài liệu tips.`;
+  }
+
+  function applyManageChange(kind) {
+    if (kind === 'set') {
+      populateSetSelect(state.sets);
+      populatePracticeSelect();
+      refreshQuestions();
+      setRangeDefaults();
+      renderReview();
+      if (state.quiz) renderQuiz();
+    } else if (kind === 'tip') {
+      refreshTips();
+      if (state.quiz) renderQuiz();
+    } else if (kind === 'doc') {
+      loadTipsDocs();
+    }
   }
 
   async function loadQuestions(urls) {
@@ -1012,7 +1137,10 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   }
 
   function populatePracticeSelect() {
-    $('#practice-set').innerHTML = '<option value="all">All — toàn bộ câu hỏi</option>' + state.sets.map((file) => `<option value="${escapeHTML(file.name)}">${escapeHTML(setLabel(file.name))}</option>`).join('');
+    const previous = $('#practice-set').value;
+    $('#practice-set').innerHTML = '<option value="all">All — toàn bộ câu hỏi đang bật</option>' + enabledSets().map((file) => `<option value="${escapeHTML(file.name)}">${escapeHTML(setLabel(file.name))}</option>`).join('');
+    $('#practice-set').value = previous;
+    if (!$('#practice-set').value) $('#practice-set').value = 'all';
   }
 
   async function load() {
@@ -1021,40 +1149,32 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
       const tipFiles = allFiles.filter(isTipsFile);
       const files = allFiles.filter((file) => !isTipsFile(file));
       if (!files.length) throw new Error('Không tìm thấy file JSON nào');
+      state.tipFiles = tipFiles;
       populateSetSelect(files);
       populatePracticeSelect();
       const [questions, tips] = await Promise.all([
         loadQuestions(files.map((file) => file.download_url)),
         loadTips(tipFiles),
       ]);
-      state.tips = tips;
+      state.allTips = tips;
+      refreshTips();
       state.practiceQuestions = questions;
-      state.questions = state.selectedSet === 'all' ? state.practiceQuestions : state.practiceQuestions.filter((question) => question.__source === state.selectedSet);
-      $('#total-count').textContent = state.questions.length;
-      render();
+      refreshQuestions();
       setRangeDefaults();
       renderReview();
+      renderManage();
     } catch (error) {
       $('#result-summary').textContent = 'Không thể tải dữ liệu';
       results.innerHTML = `<div class="load-error"><strong>Chưa tải được danh sách bộ đề.</strong><br>${escapeHTML(error.message)}<br>Hãy mở trang qua GitHub Pages hoặc một web server để trình duyệt cho phép tải dữ liệu.</div>`;
       $('#practice-note').textContent = 'Không tải được bộ câu hỏi.';
+      $('#manage-summary').textContent = 'Không tải được dữ liệu bộ đề.';
       renderReview();
     }
   }
 
-  setSelect.addEventListener('change', async (event) => {
+  setSelect.addEventListener('change', (event) => {
     state.selectedSet = event.target.value;
-    setSelect.disabled = true;
-    $('#result-summary').textContent = 'Đang tải bộ câu hỏi…';
-    results.innerHTML = '';
-    try {
-      const files = state.selectedSet === 'all' ? state.sets : state.sets.filter((file) => file.name === state.selectedSet);
-      state.questions = await loadQuestions(files.map((file) => file.download_url));
-      $('#total-count').textContent = state.questions.length;
-      render();
-    } catch (error) {
-      results.innerHTML = `<div class="load-error"><strong>Chưa tải được bộ đề.</strong><br>${escapeHTML(error.message)}</div>`;
-    } finally { setSelect.disabled = false; }
+    refreshQuestions();
   });
 
   search.addEventListener('input', (event) => { state.query = event.target.value; render(); });
@@ -1077,6 +1197,31 @@ footer { margin-top: 34px; color: var(--muted); font-size: 12px; line-height: 1.
   document.querySelectorAll('.mode-button').forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode)));
   $('#tips-select').addEventListener('change', (event) => {
     showTipDoc(state.tipDocs.find((file) => file.name === event.target.value));
+  });
+  $('#manage-view').addEventListener('change', (event) => {
+    const input = event.target.closest('input[data-manage-kind]');
+    if (!input) return;
+    const kind = input.dataset.manageKind;
+    const target = kind === 'set' ? state.disabledSets : kind === 'tip' ? state.disabledTips : state.disabledDocs;
+    if (input.checked) target.delete(input.dataset.manageName);
+    else target.add(input.dataset.manageName);
+    persistDisabled();
+    applyManageChange(kind);
+    renderManage();
+  });
+  $('#manage-view').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-manage-bulk]');
+    if (!button) return;
+    const kind = button.dataset.manageBulk;
+    const turnOn = button.dataset.manageOn === '1';
+    const names = kind === 'set' ? state.sets.map((file) => file.name)
+      : kind === 'tip' ? state.tipFiles.map((file) => file.name)
+        : state.tipDocs.map((file) => file.name);
+    const target = kind === 'set' ? state.disabledSets : kind === 'tip' ? state.disabledTips : state.disabledDocs;
+    names.forEach((name) => { if (turnOn) target.delete(name); else target.add(name); });
+    persistDisabled();
+    applyManageChange(kind);
+    renderManage();
   });
   $('#start-practice').addEventListener('click', startPractice);
   $('#practice-set').addEventListener('change', setRangeDefaults);
