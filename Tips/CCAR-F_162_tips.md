@@ -1,7 +1,8 @@
 # CCAR-F (162 câu) – Mẹo chọn nhanh, loại nhanh & lộ trình học thuộc trong 1 ngày
 
 > Dành cho người không đọc được tiếng Anh: chỉ cần **nhìn từ khóa**, không cần hiểu cả câu.
-> Số liệu đo trên chính 162 câu của bộ đề này (file `CCARF_162.json` / `CCARF_162.md`).
+> Số liệu đo trên chính 162 câu của bộ đề này (`json/CCAR-F_162.json` / `markdown/CCAR-F_162.md`).
+> **Đã thống kê lại và đồng bộ (16/12/2026):** từ khóa xanh/đỏ trong `tip.tu_khoa_xanh` / `tip.tu_khoa_do`, `options[].hl` của `json/CCAR-F_162.json` và toàn bộ `meo` của `json/CCAR-F_162-tips.json` khớp nhau 100%.
 
 ## 0. Tổng quan bộ đề
 
@@ -55,6 +56,8 @@
 
 > Các từ chỉ xuất hiện 2–5 lần (completely, higher, larger…) có ít dữ liệu nên kém tin cậy hơn các từ xuất hiện nhiều (detailed, more…).
 
+**Bổ sung nhóm A (0% đúng, xuất hiện ≥7 lần):** uses (dùng), users (người dùng), between (ở giữa), language (ngôn ngữ), generation (sự tạo ra), common (chung/phổ biến), continue (tiếp tục), generated (được tạo), need (cần), passing (truyền), sessions (các phiên), tier (hạng), apply (áp dụng), correctly (đúng cách).
+
 ## 2. 🟠 Nhóm B – Nghi ngờ, gạch sau nhóm A (6–19% đúng)
 
 | Từ khóa | Nghĩa | Tổng | Đúng | Sai | Tỉ lệ đúng |
@@ -91,6 +94,8 @@
 | **confirmation** | xác nhận | 6 | 3 | 3 | 50% |
 | **separate** | tách riêng | 23 | 9 | 14 | 39% |
 
+**Bổ sung nhóm C (≥45% đúng, xuất hiện ≥5 lần):** expected (mong đợi, 4/5), transient (tạm thời, 4/5), verbatim (nguyên văn, 4/5), testing (kiểm thử, 5/8), messages (tin nhắn, 7/12), available (sẵn có, 6/11), details (chi tiết, 7/14), split (tách, 7/14), output (đầu ra, 10/20), key (khóa/chính, 5/10), summarize (tóm tắt, 4/8), action (hành động, 6/9), modules (mô-đun, 4/6), discovered (đã phát hiện, 4/6).
+
 ## 4. Quy trình làm 1 câu (khoảng 20 giây)
 
 1. **Bỏ qua đề**, nhìn thẳng vào 4 đáp án.
@@ -106,13 +111,19 @@
 - **Linh hoạt thay vì cứng nhắc**: đáp án kiểu "quy trình cố định", "áp dụng cho tất cả", "luôn luôn" thường sai.
 - **Đưa thông tin có cấu trúc**: lỗi trả về phải kèm loại lỗi, trạng thái và metadata, không chỉ một câu báo lỗi chung chung.
 
+### Đã đồng bộ từ khóa vào JSON (dùng để highlight khi luyện đề)
+- Tổng cộng: **462 từ khóa xanh** (chỉ nằm trong đáp án đúng) và **946 từ khóa đỏ** (chỉ nằm trong đáp án sai) trên 162 câu — trung bình 2,9 xanh và 5,8 đỏ mỗi câu.
+- Mỗi câu đều có `tip.tu_khoa_xanh`, `tip.tu_khoa_do` và `options[].hl` khớp nhau, nên khi bấm **Check answer** trong tab Luyện đề bạn thấy đúng các từ xanh/đỏ như bảng trên.
+- Đã rà soát theo thống kê: 24 câu được thay từ khóa xanh yếu (độ chính xác <35%) bằng từ mạnh hơn trong cùng đáp án đúng; 7 đáp án sai được thay từ đỏ trùng với nhóm C bằng từ đỏ rõ ràng hơn. Sau cập nhật, 100% từ đỏ có độ chính xác ≥45% đã được loại khỏi nhóm đỏ, và các từ xanh còn lại đều có lý do (tên lệnh/tên trường đặc trưng của đáp án đúng).
+- `json/CCAR-F_162-tips.json` dùng cùng bộ `meo.tu_khoa_chon`, `meo.tu_khoa_loai`, `meo.tu_khoa_de`, `meo.cach_nho` và `options[].hl` như `json/CCAR-F_162.json`.
+
 ---
 
 ## 5. 68 câu mẹo KHÔNG chọn đúng → bắt buộc học thuộc
 
 Mẹo ở mục 4 chọn đúng 94 câu. Các câu dưới đây mẹo chọn sai nên phải học thuộc:
 
-| Nhóm | Mẹo đúng | Phải học thuộc | Số thứ tự câu (trong `CCARF_162.md`) |
+| Nhóm | Mẹo đúng | Phải học thuộc | Số thứ tự câu (trong `markdown/CCAR-F_162.md`) |
 |---|---|---|---|
 | AR1 | 21/35 | 14 | 3, 4, 10, 41, 43, 49, 50, 54, 55, 56, 103, 106, 109, 129 |
 | AR2 | 9/17 | 8 | 87, 102, 104, 138, 148, 153, 154, 162 |
@@ -132,7 +143,7 @@ Mẹo ở mục 4 chọn đúng 94 câu. Các câu dưới đây mẹo chọn sa
 | Giờ | Việc cần làm | Mục tiêu |
 |---|---|---|
 | **07:30–08:00** | Đọc mục 1–4 của file này. Thuộc lòng nhóm A (18 từ) và 5 từ đầu của nhóm C (subsequent, input, structured, identify, replace). | Thuộc bảng từ khóa |
-| **08:00–09:30** | **Vòng 1 – 94 câu mẹo đúng**: lướt nhanh câu 1→162 trong `CCARF_162.md`, bỏ qua các câu ở mục 5. Với mỗi câu, áp mẹo rồi nhìn đáp án ✅ để thấy mẹo đúng. Mỗi câu khoảng 1 phút. | Tin vào mẹo, quen mặt đề |
+| **08:00–09:30** | **Vòng 1 – 94 câu mẹo đúng**: lướt nhanh câu 1→162 trong `markdown/CCAR-F_162.md`, bỏ qua các câu ở mục 5. Với mỗi câu, áp mẹo rồi nhìn đáp án ✅ để thấy mẹo đúng. Mỗi câu khoảng 1 phút. | Tin vào mẹo, quen mặt đề |
 | 09:30–09:45 | Nghỉ | |
 | **09:45–11:15** | **Vòng 2 – học thuộc AR1 + AR2 (22 câu)** ở mục 5. Mỗi câu đọc đề tiếng Việt, ghi vào giấy hoặc flashcard: *từ khóa đề → từ khóa đáp án đúng + chữ cái*. Mỗi câu khoảng 4 phút. | 22 thẻ nhớ |
 | 11:15–12:00 | Tự kiểm tra 22 câu vừa học: che đáp án, đọc từ khóa đề, nói ra đáp án. Đánh dấu ❌ các câu sai. | |
@@ -143,7 +154,7 @@ Mẹo ở mục 4 chọn đúng 94 câu. Các câu dưới đây mẹo chọn sa
 | **15:45–17:00** | **Vòng 2 – học thuộc AR5 (16 câu)**, cặp 76–79. | 16 thẻ, đủ 68 câu |
 | **17:00–18:00** | **Vòng 3 – ôn lại toàn bộ 68 thẻ**: che đáp án và tự trả lời. Câu sai thì cho vào xấp "khó". | |
 | 18:00–19:30 | Nghỉ, ăn tối | |
-| **19:30–20:30** | **Vòng 4 – làm cả 162 câu** theo thứ tự trong `CCARF_162.md`, che đáp án. Câu thuộc mục 5 thì trả lời theo trí nhớ, các câu còn lại dùng mẹo. Ghi lại số câu sai. | Đạt ≥ 85% |
+| **19:30–20:30** | **Vòng 4 – làm cả 162 câu** theo thứ tự trong `markdown/CCAR-F_162.md`, che đáp án. Câu thuộc mục 5 thì trả lời theo trí nhớ, các câu còn lại dùng mẹo. Ghi lại số câu sai. | Đạt ≥ 85% |
 | **20:30–21:30** | Học lại xấp "khó" và các câu sai ở vòng 4. Áp dụng lặp lại ngắt quãng: sai thì xem lại sau 10 phút, rồi sau 30 phút. | |
 | **21:30–22:00** | Lướt lại một lần các thẻ "khó" rồi **đi ngủ**. Ngủ giúp củng cố trí nhớ. | |
 | **Sáng hôm thi** | 30 phút: ôn bảng nhóm A/C và xấp thẻ "khó". | |
@@ -153,6 +164,6 @@ Mẹo ở mục 4 chọn đúng 94 câu. Các câu dưới đây mẹo chọn sa
 - **Nhớ hình dạng đáp án**: đáp án đúng thường dài, có từ *structured / include / metadata*, không có từ tuyệt đối.
 - **Học thành tiếng**: đọc to "đề có X → chọn Y" giúp nhớ nhanh hơn chỉ đọc thầm.
 - **Học cặp câu gần giống cùng lúc**: 17 cặp, học 1 nhớ 2.
-- Trong `CCARF_162.json`, trường `meo` của mỗi câu đã có sẵn `tu_khoa_de` (từ khóa đề) và `tu_khoa_chon` (từ chỉ có trong đáp án đúng). Có thể dùng làm thẻ nhớ.
+- Trong `json/CCAR-F_162.json`, trường `tip` và `meo` của mỗi câu đã có sẵn đủ cặp từ khóa để làm thẻ nhớ: **xanh** (`tip.tu_khoa_xanh` / `meo.tu_khoa_chon`) là từ trong đáp án đúng, **đỏ** (`tip.tu_khoa_do` / `meo.tu_khoa_loai`) là từ trong từng đáp án sai; `meo.tu_khoa_de` là từ khóa nhận diện đề. File `json/CCAR-F_162-tips.json` có đúng cùng nội dung. Cách học nhanh nhất: mở tab **Luyện đề**, làm câu, bấm **Check answer** và đọc ngay cụm từ xanh/đỏ được tô màu thay vì cố dịch cả câu.
 
 > ⚠️ Các tỉ lệ trên đo trên bộ 162 câu này. Đề thi thật có thể có câu mới, khi đó mẹo chỉ giúp tăng xác suất chọn đúng, không đảm bảo đúng.

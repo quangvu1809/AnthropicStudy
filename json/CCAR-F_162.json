@@ -133,7 +133,7 @@
         "D: components, mapping"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): subtasks, adapting, emerges. Đỏ (loại): layers, four, middleware-woven."
     }
   },
   {
@@ -265,12 +265,12 @@
         "load"
       ],
       "tu_khoa_loai": [
-        "B: replacement, edit's",
+        "B: replacement, Edit's",
         "C: uniqueness, extremely",
         "D: definition, heredoc"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'structural, docstrings, insertion, middle' -> chọn A (đáp án dài thứ 2), nhớ từ 'updated, location, load'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'structural, docstrings, insertion, middle' -> chọn A. Xanh (chọn): updated, location, load. Đỏ (loại): replacement, Edit's, uniqueness."
     }
   },
   {
@@ -409,7 +409,7 @@
       "cau_tuong_tu": [
         11
       ],
-      "cach_nho": "Học thuộc: đề có 'auth-deep-dive, codebases, monolith, knows' -> chọn A (đáp án dài thứ 3), nhớ từ 'auth-deep-dive, load, name'. Mẹo sẽ chọn sai: B. Giống câu #11 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'auth-deep-dive, codebases, monolith, knows' -> chọn A. Xanh (chọn): auth-deep-dive, load, name. Đỏ (loại): session-id, uuid, left. Giống câu #11."
     }
   },
   {
@@ -541,11 +541,11 @@
       ],
       "tu_khoa_loai": [
         "A: mentioning, remains",
-        "C: launch, initial",
-        "D: launch, prior"
+        "C: Launch, initial",
+        "D: Launch, prior"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'interrupted, documenting, engineer's, teammate' -> chọn B (đáp án dài thứ 3), nhớ từ 'functions, renamed, inform'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'interrupted, documenting, engineer's, teammate' -> chọn B. Xanh (chọn): functions, renamed, inform. Đỏ (loại): mentioning, remains, Launch."
     }
   },
   {
@@ -583,7 +583,7 @@
         "why": "The generic \"typical rendering patterns\" responses signal context degradation from a long, bloated session, so the fix is to compact the valuable rendering knowledge into a summary and hand it to a sub-agent with a fresh context for the physics task. This follows Anthropic's context-management best practice of summarization plus sub-agents with clean contexts, preserving the specific VulkanPipeline/FrameGraph findings that the integration task depends on, unlike A (loses knowledge), B (sub-agent lacks needed rendering context and synthesis happens in the degraded context), or D (continues in a degraded context).",
         "hl": [
           {
-            "text": "initial",
+            "text": "key",
             "type": "green"
           },
           {
@@ -591,7 +591,7 @@
             "type": "green"
           },
           {
-            "text": "summary",
+            "text": "spawn",
             "type": "green"
           }
         ]
@@ -641,9 +641,9 @@
       "ly_do": "Thấy agent trả lời chung chung ('typical patterns') sau phiên dài = context degradation → tóm tắt phát hiện chính rồi spawn subagent mới cho chủ đề kế tiếp, truyền summary vào context ban đầu.",
       "khong_chon_dai_nhat": "Đáp án dài nhất (C) sai vì chứa: synthesize, knowledge.",
       "tu_khoa_xanh": [
-        "initial",
+        "key",
         "Summarize",
-        "summary"
+        "spawn"
       ],
       "tu_khoa_do": [
         "reset",
@@ -672,9 +672,9 @@
         "integrates"
       ],
       "tu_khoa_chon": [
-        "initial",
-        "summarize",
-        "summary"
+        "key",
+        "Summarize",
+        "spawn"
       ],
       "tu_khoa_loai": [
         "A: reset, completely",
@@ -682,7 +682,7 @@
         "D: classes, referencing"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'synchronization, vulkanpipeline, framegraph, integrates' -> chọn B (đáp án dài thứ 3), nhớ từ 'initial, summarize, summary'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'synchronization, vulkanpipeline, framegraph, integrates' -> chọn B. Xanh (chọn): key, Summarize, spawn. Đỏ (loại): reset, completely, synthesize."
     }
   },
   {
@@ -707,7 +707,7 @@
             "type": "green"
           },
           {
-            "text": "names",
+            "text": "modules",
             "type": "green"
           },
           {
@@ -779,7 +779,7 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất (D) sai vì chứa: integration, navigate.",
       "tu_khoa_xanh": [
         "exposed",
-        "names",
+        "modules",
         "identify"
       ],
       "tu_khoa_do": [
@@ -810,7 +810,7 @@
       ],
       "tu_khoa_chon": [
         "exposed",
-        "names",
+        "modules",
         "identify"
       ],
       "tu_khoa_loai": [
@@ -819,7 +819,7 @@
         "D: integration, navigate"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'computeordertax, domain-specific, calculatetax, removing' -> chọn A (đáp án dài thứ 3), nhớ từ 'exposed, names, identify'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'computeordertax, domain-specific, calculatetax, removing' -> chọn A. Xanh (chọn): exposed, modules, identify. Đỏ (loại): function's, original, import."
     }
   },
   {
@@ -956,7 +956,7 @@
         "D: compressed, representations"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'explored, they've, starts, giving' -> chọn C (đáp án dài thứ 4), nhớ từ 'referencing, scratchpad, records'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'explored, they've, starts, giving' -> chọn C. Xanh (chọn): referencing, scratchpad, records. Đỏ (loại): uncontaminated, starts, higher-capacity."
     }
   },
   {
@@ -1093,7 +1093,7 @@
         "D: intent, processes"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'manipulation, examining, connected, commands' -> chọn C (đáp án dài thứ 2), nhớ từ 'manipulation, preferable, inputs'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'manipulation, examining, connected, commands' -> chọn C. Xanh (chọn): manipulation, preferable, inputs. Đỏ (loại): predictable, simpler, modifications."
     }
   },
   {
@@ -1131,7 +1131,7 @@
         "why": "When the agent is losing context after reading too many files, spawning a new subagent with a summary of the current findings is the optimal way to continue the investigation. The main agent coordinates while the subagent explores with clean context.",
         "hl": [
           {
-            "text": "providing",
+            "text": "Spawn",
             "type": "green"
           },
           {
@@ -1189,7 +1189,7 @@
       "ly_do": "Thấy agent suy giảm độ chính xác giữa chừng khi còn nhiều file chưa đọc → spawn subagent đọc phần còn lại, truyền summary phát hiện trước đó; không cố đọc tiếp trong cùng context.",
       "khong_chon_dai_nhat": "Đáp án dài nhất (C) sai vì chứa: reference, fresh.",
       "tu_khoa_xanh": [
-        "providing",
+        "Spawn",
         "discovered",
         "initial"
       ],
@@ -1220,19 +1220,19 @@
         "accurate"
       ],
       "tu_khoa_chon": [
-        "providing",
+        "Spawn",
         "discovered",
         "initial"
       ],
       "tu_khoa_loai": [
         "A: loaded, reducing",
         "C: reference, fresh",
-        "D: re-reading, close"
+        "D: re-reading, Close"
       ],
       "cau_tuong_tu": [
         62
       ],
-      "cach_nho": "Học thuộc: đề có 'discovered, forgetting, becoming, accurate' -> chọn B (đáp án dài thứ 2), nhớ từ 'providing, discovered, initial'. Mẹo sẽ chọn sai: C. Giống câu #62 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'discovered, forgetting, becoming, accurate' -> chọn B. Xanh (chọn): Spawn, discovered, initial. Đỏ (loại): loaded, reducing, reference. Giống câu #62."
     }
   },
   {
@@ -1371,7 +1371,7 @@
       "cau_tuong_tu": [
         127
       ],
-      "cach_nho": "Học thuộc: đề có 'microservice, in-place, explore, refactoring' -> chọn C (đáp án dài thứ 4), nhớ từ 'exploring, branches, fork'. Mẹo sẽ chọn sai: B. Giống câu #127 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'microservice, in-place, explore, refactoring' -> chọn C. Xanh (chọn): exploring, branches, fork. Đỏ (loại): establish, providing, recreating. Giống câu #127."
     }
   },
   {
@@ -1503,14 +1503,14 @@
         "strategy"
       ],
       "tu_khoa_loai": [
-        "B: session's, export",
+        "B: session's, Export",
         "C: developing, end-to-end",
         "D: beginning, re-read"
       ],
       "cau_tuong_tu": [
         3
       ],
-      "cach_nho": "Học thuộc: đề có 'trade-offs, end-to-end, strategies, capturing' -> chọn A (đáp án dài thứ 2), nhớ từ 'creating, fork, strategy'. Mẹo sẽ chọn sai: B. Giống câu #3 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'trade-offs, end-to-end, strategies, capturing' -> chọn A. Xanh (chọn): creating, fork, strategy. Đỏ (loại): session's, Export, developing. Giống câu #3."
     }
   },
   {
@@ -1647,7 +1647,7 @@
         "D: informing, without"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): re-analysis, inform, targeted. Đỏ (loại): previously, analyzed, stale."
     }
   },
   {
@@ -1784,7 +1784,7 @@
         "D: largest, reading"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): implementations, hierarchies, class. Đỏ (loại): building, understanding, invalidate."
     }
   },
   {
@@ -1921,7 +1921,7 @@
         "D: architectural, overview"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'joined, given, improvements, architecture' -> chọn C (đáp án dài thứ 2), nhớ từ 'authentication, incrementally, points'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'joined, given, improvements, architecture' -> chọn C. Xanh (chọn): authentication, incrementally, points. Đỏ (loại): login, filename, engineer."
     }
   },
   {
@@ -2048,7 +2048,7 @@
         "imports"
       ],
       "tu_khoa_chon": [
-        "builds",
+        "Builds",
         "cycle",
         "clearly"
       ],
@@ -2058,7 +2058,7 @@
         "D: dependency-related, specifying"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): Builds, cycle, clearly. Đỏ (loại): transitive, granular, functional."
     }
   },
   {
@@ -2187,15 +2187,15 @@
       "tu_khoa_chon": [
         "amended",
         "effective",
-        "redesign"
+        "Redesign"
       ],
       "tu_khoa_loai": [
         "A: amendment, superseded",
         "B: amendments, post-extraction",
-        "D: preprocess, removes"
+        "D: Preprocess, removes"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'amendments, indication, amendment, contract' -> chọn C (đáp án dài thứ 4), nhớ từ 'amended, effective, redesign'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'amendments, indication, amendment, contract' -> chọn C. Xanh (chọn): amended, effective, Redesign. Đỏ (loại): amendment, superseded, amendments."
     }
   },
   {
@@ -2258,7 +2258,7 @@
             "type": "green"
           },
           {
-            "text": "labeled",
+            "text": "thresholds",
             "type": "green"
           }
         ]
@@ -2293,7 +2293,7 @@
       "tu_khoa_xanh": [
         "field-level",
         "calibrate",
-        "labeled"
+        "thresholds"
       ],
       "tu_khoa_do": [
         "Randomly",
@@ -2324,15 +2324,15 @@
       "tu_khoa_chon": [
         "field-level",
         "calibrate",
-        "labeled"
+        "thresholds"
       ],
       "tu_khoa_loai": [
-        "A: randomly, track",
+        "A: Randomly, track",
         "B: anomalies, layouts",
         "D: marked, found"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): field-level, calibrate, thresholds. Đỏ (loại): Randomly, track, anomalies."
     }
   },
   {
@@ -2471,7 +2471,7 @@
       "cau_tuong_tu": [
         61
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc. Giống câu #61 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): calculated, validate, differ. Đỏ (loại): discrepancies, reconcile, adjusts. Giống câu #61."
     }
   },
   {
@@ -2608,7 +2608,7 @@
         "D: combined, call"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): receiving, enrichment, subsequent. Đỏ (loại): prioritizes, auto, placing."
     }
   },
   {
@@ -2740,12 +2740,12 @@
         "partial"
       ],
       "tu_khoa_loai": [
-        "B: increase, tokens",
-        "C: retrying, reprocess",
+        "B: Increase, tokens",
+        "C: retrying, Reprocess",
         "D: larger, entire"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'cost-effective, exceeded, completes, length' -> chọn A (đáp án dài thứ 2), nhớ từ 'chunking, pieces, partial'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'cost-effective, exceeded, completes, length' -> chọn A. Xanh (chọn): chunking, pieces, partial. Đỏ (loại): Increase, tokens, retrying."
     }
   },
   {
@@ -2882,7 +2882,7 @@
         "D: materials, force"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'specifications, well-defined, dimensions, e-commerce' -> chọn B (đáp án dài thứ 2), nhớ từ 'input-output, material, standardized'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'specifications, well-defined, dimensions, e-commerce' -> chọn B. Xanh (chọn): input-output, material, standardized. Đỏ (loại): inconsistent, capability, randomness."
     }
   },
   {
@@ -2954,11 +2954,11 @@
         "why": "Model hallucinating probable values ​​for fields are not present in the source due to lack of clear 'no information' instructions. Adding explicit instruction 'return null if the information is not directly in the source' directly solves the problem.",
         "hl": [
           {
-            "text": "stated",
+            "text": "directly",
             "type": "green"
           },
           {
-            "text": "null",
+            "text": "return",
             "type": "green"
           },
           {
@@ -2978,8 +2978,8 @@
       "ly_do": "Thấy model bịa giá trị cho field không có trong nguồn → schema cho phép null và chỉ dẫn trả null khi nguồn không nêu trực tiếp; loại ép điền giá trị hoặc tăng độ chi tiết.",
       "khong_chon_dai_nhat": "Đáp án dài nhất (A) sai vì chứa: non-nullable, verifiable.",
       "tu_khoa_xanh": [
-        "stated",
-        "null",
+        "directly",
+        "return",
         "field"
       ],
       "tu_khoa_do": [
@@ -3009,8 +3009,8 @@
         "plausible"
       ],
       "tu_khoa_chon": [
-        "stated",
-        "null",
+        "directly",
+        "return",
         "field"
       ],
       "tu_khoa_loai": [
@@ -3019,7 +3019,7 @@
         "C: exists, value"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'attendance, outputting, organizer, plausible' -> chọn D (đáp án dài thứ 3), nhớ từ 'stated, null, field'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'attendance, outputting, organizer, plausible' -> chọn D. Xanh (chọn): directly, return, field. Đỏ (loại): non-nullable, verifiable, instruction-following."
     }
   },
   {
@@ -3156,7 +3156,7 @@
         "D: re-sends, detects"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): structures, varied, locate. Đỏ (loại): regex-based, populating, incomplete."
     }
   },
   {
@@ -3293,7 +3293,7 @@
         "D: yyyy-mm-dd, datetime"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'retry-with-error-feedback, automatic, appended, resolves' -> chọn C (đáp án dài thứ 3), nhớ từ 'co-authors, external, exists'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'retry-with-error-feedback, automatic, appended, resolves' -> chọn C. Xanh (chọn): co-authors, external, exists. Đỏ (loại): locale-formatted, integers, flat."
     }
   },
   {
@@ -3422,7 +3422,7 @@
       "tu_khoa_chon": [
         "normalization",
         "strict",
-        "define"
+        "Define"
       ],
       "tu_khoa_loai": [
         "B: consistent, ensure",
@@ -3430,7 +3430,7 @@
         "D: attempts, multiple"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'restaurant, dietary, prices, icons' -> chọn A (đáp án dài thứ 4), nhớ từ 'normalization, strict, define'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'restaurant, dietary, prices, icons' -> chọn A. Xanh (chọn): normalization, strict, Define. Đỏ (loại): consistent, ensure, normalize."
     }
   },
   {
@@ -3564,10 +3564,10 @@
       "tu_khoa_loai": [
         "B: unexpected, closest",
         "C: free-form, normalization",
-        "D: continuously, monitoring"
+        "D: Continuously, monitoring"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'long-term, apartment, regularly, warehouse' -> chọn A (đáp án dài thứ 2), nhớ từ 'specifics, selected, detail'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'long-term, apartment, regularly, warehouse' -> chọn A. Xanh (chọn): specifics, selected, detail. Đỏ (loại): unexpected, closest, free-form."
     }
   },
   {
@@ -3704,7 +3704,7 @@
         "D: minimizing, automation"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): perform, consistently, aggregate. Đỏ (loại): two-week, pilot, meets."
     }
   },
   {
@@ -3825,7 +3825,7 @@
       "cau_tuong_tu": [
         134
       ],
-      "cach_nho": "Học thuộc: đề có 'up-to-24-hour, continuously, discount, batching' -> chọn D (đáp án dài thứ 3), nhớ từ ''. Mẹo sẽ chọn sai: A. Giống câu #134 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'up-to-24-hour, continuously, discount, batching' -> chọn D. Xanh (chọn): every 4 hours, batches. Đỏ (loại): batch, single, real-time. Giống câu #134."
     }
   },
   {
@@ -3959,10 +3959,10 @@
       "tu_khoa_loai": [
         "A: deduplicates, canonical",
         "B: named, maximum",
-        "D: enrich, quote"
+        "D: Enrich, quote"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): mention, phrase, granularity. Đỏ (loại): deduplicates, canonical, named."
     }
   },
   {
@@ -4099,7 +4099,7 @@
         "D: latency, consistent"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'architect, exception, minimize, archived' -> chọn B (đáp án dài thứ 2), nhớ từ 'savings, exception, standard'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'architect, exception, minimize, archived' -> chọn B. Xanh (chọn): savings, exception, standard. Đỏ (loại): expedited, hourly, delayed."
     }
   },
   {
@@ -4179,7 +4179,7 @@
             "type": "red"
           },
           {
-            "text": "Enhance",
+            "text": "detailed",
             "type": "red"
           }
         ]
@@ -4205,7 +4205,7 @@
         "pre-classify",
         "passing",
         "phrasings",
-        "Enhance"
+        "detailed"
       ],
       "dap_an": "B",
       "dai_nhat": "B",
@@ -4233,10 +4233,10 @@
       "tu_khoa_loai": [
         "A: modes, selection",
         "C: pre-classify, passing",
-        "D: phrasings, enhance"
+        "D: phrasings, detailed"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): purpose-specific, contracts, defined. Đỏ (loại): modes, selection, pre-classify."
     }
   },
   {
@@ -4368,12 +4368,12 @@
         "allowed"
       ],
       "tu_khoa_loai": [
-        "A: agentfunctions, prevents",
+        "A: AgentFunctions, prevents",
         "C: setting, truncated",
         "D: enough, limit"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'agentfunctions, invoking, restrictions, delegate' -> chọn B (đáp án dài thứ 2), nhớ từ 'actually, delegation, allowed'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'agentfunctions, invoking, restrictions, delegate' -> chọn B. Xanh (chọn): actually, delegation, allowed. Đỏ (loại): AgentFunctions, prevents, setting."
     }
   },
   {
@@ -4510,7 +4510,7 @@
         "D: authoritative, appendix"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'contradictory, researching, recognizing, differences' -> chọn C (đáp án dài thứ 3), nhớ từ 'publication, collection, dates'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'contradictory, researching, recognizing, differences' -> chọn C. Xanh (chọn): publication, collection, dates. Đỏ (loại): discards, metric, months."
     }
   },
   {
@@ -4646,7 +4646,7 @@
         "D: delegations, resuming"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): injects, known, location. Đỏ (loại): reload, persistent, resuming."
     }
   },
   {
@@ -4783,7 +4783,7 @@
         "D: cross-references, corroborated"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'calibrations, standardized, system-level, uncertainty' -> chọn B (đáp án dài thứ 3), nhớ từ 'characterizations, contested, separating'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'calibrations, standardized, system-level, uncertainty' -> chọn B. Xanh (chọn): characterizations, contested, separating. Đỏ (loại): uncertainty, calibration, sufficient."
     }
   },
   {
@@ -4920,7 +4920,7 @@
         "D: exploratory, classification"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): diversity, letting, breadth. Đỏ (loại): delegating, thoroughly, directives."
     }
   },
   {
@@ -5052,12 +5052,12 @@
         "appropriately"
       ],
       "tu_khoa_loai": [
-        "A: standardize, inline",
+        "A: Standardize, inline",
         "B: representation, intermediate",
         "D: evidence, claim"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'developments, comparisons, technology, everything' -> chọn C (đáp án dài thứ 2), nhớ từ 'render, news, appropriately'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'developments, comparisons, technology, everything' -> chọn C. Xanh (chọn): render, news, appropriately. Đỏ (loại): Standardize, inline, representation."
     }
   },
   {
@@ -5120,7 +5120,7 @@
             "type": "red"
           },
           {
-            "text": "discovered",
+            "text": "passing",
             "type": "red"
           }
         ]
@@ -5161,7 +5161,7 @@
         "writes",
         "reads",
         "invokes",
-        "discovered",
+        "passing",
         "event-driven",
         "communicate"
       ],
@@ -5190,11 +5190,11 @@
       ],
       "tu_khoa_loai": [
         "B: writes, reads",
-        "C: invokes, discovered",
+        "C: invokes, passing",
         "D: event-driven, communicate"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): receives, invoking, includes. Đỏ (loại): writes, reads, invokes."
     }
   },
   {
@@ -5257,7 +5257,7 @@
             "type": "green"
           },
           {
-            "text": "prompt",
+            "text": "agent's",
             "type": "green"
           }
         ]
@@ -5292,7 +5292,7 @@
       "tu_khoa_xanh": [
         "coordinator",
         "include",
-        "prompt"
+        "agent's"
       ],
       "tu_khoa_do": [
         "histories",
@@ -5323,7 +5323,7 @@
       "tu_khoa_chon": [
         "coordinator",
         "include",
-        "prompt"
+        "agent's"
       ],
       "tu_khoa_loai": [
         "A: histories, fetch",
@@ -5333,7 +5333,7 @@
       "cau_tuong_tu": [
         130
       ],
-      "cach_nho": "Học thuộc: đề có 'provided, invokes, responds, however' -> chọn C (đáp án dài thứ 4), nhớ từ 'coordinator, include, prompt'. Mẹo sẽ chọn sai: D. Giống câu #130 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'provided, invokes, responds, however' -> chọn C. Xanh (chọn): coordinator, include, agent's. Đỏ (loại): histories, fetch, share. Giống câu #130."
     }
   },
   {
@@ -5470,7 +5470,7 @@
         "D: citation-resolution, interactions"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'combining, support, attach, conclusions' -> chọn A (đáp án dài thứ 3), nhớ từ 'claim-source, combining, mappings'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'combining, support, attach, conclusions' -> chọn A. Xanh (chọn): claim-source, combining, mappings. Đỏ (loại): came, similarity, identifier."
     }
   },
   {
@@ -5603,11 +5603,11 @@
       ],
       "tu_khoa_loai": [
         "A: on-demand, reduced",
-        "B: granularities, pre-generate",
+        "B: granularities, Pre-generate",
         "D: transferring, repeatedly"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): straightforward, reserving, spawning. Đỏ (loại): on-demand, reduced, granularities."
     }
   },
   {
@@ -5744,7 +5744,7 @@
         "D: insert, citations"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'context-passing, coherent, balance, draft' -> chọn B (đáp án dài thứ 2), nhớ từ 'excerpts, along, index'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'context-passing, coherent, balance, draft' -> chọn B. Xanh (chọn): excerpts, along, index. Đỏ (loại): accumulated, agents, stages."
     }
   },
   {
@@ -5881,7 +5881,7 @@
         "D: encounters, many"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): precedents, subset, aggregate. Đỏ (loại): asynchronously, precedent, single-precedent."
     }
   },
   {
@@ -6014,13 +6014,13 @@
       ],
       "tu_khoa_loai": [
         "B: fast-track, bypasses",
-        "C: predict, train",
+        "C: predict, Train",
         "D: pattern-based, combination"
       ],
       "cau_tuong_tu": [
         64
       ],
-      "cach_nho": "Học thuộc: đề có 'distributing, uneven, distribution, applications' -> chọn A (đáp án dài thứ 2), nhớ từ 'characteristics, query's, selectively'. Mẹo sẽ chọn sai: D. Giống câu #64 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'distributing, uneven, distribution, applications' -> chọn A. Xanh (chọn): characteristics, query's, selectively. Đỏ (loại): fast-track, bypasses, predict. Giống câu #64."
     }
   },
   {
@@ -6153,12 +6153,12 @@
       "tu_khoa_loai": [
         "A: re-locate, generator",
         "B: citation, inline",
-        "D: skip, generator"
+        "D: Skip, generator"
       ],
       "cau_tuong_tu": [
         111
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc. Giống câu #111 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): numbers, separating, page. Đỏ (loại): re-locate, generator, citation. Giống câu #111."
     }
   },
   {
@@ -6183,7 +6183,7 @@
             "type": "green"
           },
           {
-            "text": "flag",
+            "text": "Return",
             "type": "green"
           },
           {
@@ -6255,7 +6255,7 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất chính là đáp án đúng.",
       "tu_khoa_xanh": [
         "isError",
-        "flag",
+        "Return",
         "content"
       ],
       "tu_khoa_do": [
@@ -6285,8 +6285,8 @@
         "temporary"
       ],
       "tu_khoa_chon": [
-        "iserror",
-        "flag",
+        "isError",
+        "Return",
         "content"
       ],
       "tu_khoa_loai": [
@@ -6295,7 +6295,7 @@
         "D: framework, catch"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): isError, Return, content. Đỏ (loại): indicating, success, confusing."
     }
   },
   {
@@ -6427,7 +6427,7 @@
         "C: diagnosis"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'transcript, occurred, gateway, charges' -> chọn D (đáp án dài thứ 2), nhớ từ 'recommended, cause, action'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'transcript, occurred, gateway, charges' -> chọn D. Xanh (chọn): recommended, cause, action. Đỏ (loại): transactions, complaint, transcript."
     }
   },
   {
@@ -6564,7 +6564,7 @@
         "C: order's, prose"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): return-relevant, purchase, removing. Đỏ (loại): modifying, lookups, continues."
     }
   },
   {
@@ -6585,7 +6585,7 @@
         "why": "Escalation is too early here because the scenario is asking for a better system behavior, not a handoff as the primary fix.",
         "hl": [
           {
-            "text": "Immediately",
+            "text": "escalate_to_human",
             "type": "green"
           },
           {
@@ -6660,7 +6660,7 @@
       "ly_do": "Thấy khách yêu cầu rõ ràng gặp người thật → escalate ngay kèm ngữ cảnh, không cố điều tra hay thuyết phục thử giải quyết trước.",
       "khong_chon_dai_nhat": "Đáp án dài nhất (B) sai vì chứa: Briefly, repeats.",
       "tu_khoa_xanh": [
-        "Immediately",
+        "escalate_to_human",
         "history",
         "conversation"
       ],
@@ -6691,17 +6691,17 @@
         "nothing"
       ],
       "tu_khoa_chon": [
-        "immediately",
+        "escalate_to_human",
         "history",
         "conversation"
       ],
       "tu_khoa_loai": [
-        "B: briefly, repeats",
-        "C: acknowledge, frustration",
+        "B: Briefly, repeats",
+        "C: Acknowledge, frustration",
         "D: account, gather"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'frustrating, explained, resolved, nothing' -> chọn A (đáp án dài thứ 4), nhớ từ 'immediately, history, conversation'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'frustrating, explained, resolved, nothing' -> chọn A. Xanh (chọn): escalate_to_human, history, conversation. Đỏ (loại): Briefly, repeats, Acknowledge."
     }
   },
   {
@@ -6838,7 +6838,7 @@
         "D: exclamation, repeated"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'intervention, genuinely, proposes, triggering' -> chọn A (đáp án dài thứ 4), nhớ từ 'progress, meaningful, policy'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'intervention, genuinely, proposes, triggering' -> chọn A. Xanh (chọn): progress, meaningful, policy. Đỏ (loại): consecutive, involving, judgment."
     }
   },
   {
@@ -6914,7 +6914,7 @@
         "why": "Escalation is too early here because the scenario is asking for a better system behavior, not a handoff as the primary fix.",
         "hl": [
           {
-            "text": "Persist",
+            "text": "call",
             "type": "red"
           },
           {
@@ -6943,7 +6943,7 @@
         "rejects",
         "customer's",
         "passing",
-        "Persist",
+        "call",
         "database"
       ],
       "dap_an": "B",
@@ -6965,19 +6965,19 @@
         "pricing"
       ],
       "tu_khoa_chon": [
-        "compile",
+        "Compile",
         "info",
         "handoff"
       ],
       "tu_khoa_loai": [
         "A: anyway, rejects",
         "C: customer's, passing",
-        "D: persist, database"
+        "D: call, database"
       ],
       "cau_tuong_tu": [
         139
       ],
-      "cach_nho": "Học thuộc: đề có 'promotional, mid-process, involves, pricing' -> chọn B (đáp án dài thứ 2), nhớ từ 'compile, info, handoff'. Mẹo sẽ chọn sai: D. Giống câu #139 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'promotional, mid-process, involves, pricing' -> chọn B. Xanh (chọn): Compile, info, handoff. Đỏ (loại): anyway, rejects, customer's. Giống câu #139."
     }
   },
   {
@@ -7002,7 +7002,7 @@
             "type": "red"
           },
           {
-            "text": "cannot",
+            "text": "since",
             "type": "red"
           }
         ]
@@ -7079,7 +7079,7 @@
       ],
       "tu_khoa_do": [
         "completed",
-        "cannot",
+        "since",
         "successfully",
         "open",
         "necessary",
@@ -7109,14 +7109,14 @@
         "eligibility"
       ],
       "tu_khoa_loai": [
-        "A: completed, cannot",
+        "A: completed, since",
         "B: successfully, open",
         "C: necessary, close"
       ],
       "cau_tuong_tu": [
         140
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc. Giống câu #140 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): immediate, billing, eligibility. Đỏ (loại): completed, since, successfully. Giống câu #140."
     }
   },
   {
@@ -7253,7 +7253,7 @@
         "D: non-retryable, distinguish"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'concluding, wasting, plain, retries' -> chọn C (đáp án dài thứ 2), nhớ từ 'customer-friendly, explanation, false'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'concluding, wasting, plain, retries' -> chọn C. Xanh (chọn): customer-friendly, explanation, false. Đỏ (loại): successful, exponential, deciding."
     }
   },
   {
@@ -7390,7 +7390,7 @@
         "D: order's, orchestration"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): added, take, reasons. Đỏ (loại): planned, sequence, pre-configured."
     }
   },
   {
@@ -7518,7 +7518,7 @@
       ],
       "tu_khoa_chon": [
         "resolvable",
-        "acknowledge",
+        "Acknowledge",
         "frustration"
       ],
       "tu_khoa_loai": [
@@ -7527,7 +7527,7 @@
         "D: honor, customer's"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'straightforward, immediate, eligible, someone' -> chọn C (đáp án dài thứ 3), nhớ từ 'resolvable, acknowledge, frustration'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'straightforward, immediate, eligible, someone' -> chọn C. Xanh (chọn): resolvable, Acknowledge, frustration. Đỏ (loại): underlying, it's, worked."
     }
   },
   {
@@ -7659,12 +7659,12 @@
         "invoke"
       ],
       "tu_khoa_loai": [
-        "B: strengthen, emphatic",
+        "B: Strengthen, emphatic",
         "C: please, exceeded",
         "D: various, amounts"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'automatically, discretion, high-value, achieve' -> chọn A (đáp án dài thứ 3), nhớ từ 'intercept, block, invoke'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'automatically, discretion, high-value, achieve' -> chọn A. Xanh (chọn): intercept, block, invoke. Đỏ (loại): Strengthen, emphatic, please."
     }
   },
   {
@@ -7801,7 +7801,7 @@
         "D: narrative, active"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'subscription, approaching, maintains, inquiry' -> chọn A (đáp án dài thứ 3), nhớ từ 'statuses, amounts, persist'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'subscription, approaching, maintains, inquiry' -> chọn A. Xanh (chọn): statuses, amounts, persist. Đỏ (loại): re-fetch, demand, retains."
     }
   },
   {
@@ -7938,7 +7938,7 @@
         "C: retention, limited"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'verification, passwords, resetting, exchange' -> chọn D (đáp án dài thứ 4), nhớ từ 'passed, isn't, subsequent'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'verification, passwords, resetting, exchange' -> chọn D. Xanh (chọn): passed, isn't, subsequent. Đỏ (loại): lacks, remember, successful."
     }
   },
   {
@@ -8075,7 +8075,7 @@
         "D: rule, eligibility"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): customer-friendly, explanation, false. Đỏ (loại): non-retryable, distinguish, technical."
     }
   },
   {
@@ -8100,7 +8100,7 @@
             "type": "green"
           },
           {
-            "text": "inject",
+            "text": "structured",
             "type": "green"
           },
           {
@@ -8172,7 +8172,7 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất chính là đáp án đúng.",
       "tu_khoa_xanh": [
         "interaction",
-        "inject",
+        "structured",
         "steps"
       ],
       "tu_khoa_do": [
@@ -8203,7 +8203,7 @@
       ],
       "tu_khoa_chon": [
         "interaction",
-        "inject",
+        "structured",
         "steps"
       ],
       "tu_khoa_loai": [
@@ -8212,7 +8212,7 @@
         "D: restate, necessary"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): interaction, structured, steps. Đỏ (loại): resolving, instructs, freshness."
     }
   },
   {
@@ -8351,7 +8351,7 @@
       "cau_tuong_tu": [
         18
       ],
-      "cach_nho": "Học thuộc: đề có 'subtotals, mistakes, systems, mismatched' -> chọn D (đáp án dài thứ 3), nhớ từ 'calculated, sums, differ'. Mẹo sẽ chọn sai: A. Giống câu #18 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'subtotals, mistakes, systems, mismatched' -> chọn D. Xanh (chọn): calculated, sums, differ. Đỏ (loại): mathematically, encouraging, proportionally. Giống câu #18."
     }
   },
   {
@@ -8490,7 +8490,7 @@
       "cau_tuong_tu": [
         9
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc. Giống câu #9 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): coordinates, investigate, high-level. Đỏ (loại): persists, resets, continuing. Giống câu #9."
     }
   },
   {
@@ -8617,17 +8617,17 @@
         "occurs"
       ],
       "tu_khoa_chon": [
-        "allowedtools",
+        "allowedTools",
         "delegation",
         "reason"
       ],
       "tu_khoa_loai": [
-        "A: claudeagentoptions, isolation",
-        "B: agentdefinitions, invoked",
+        "A: ClaudeAgentOptions, isolation",
+        "B: AgentDefinitions, invoked",
         "C: setting, truncated"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'agentdefinitions, delegation, reasons, occurs' -> chọn D (đáp án dài thứ 3), nhớ từ 'allowedtools, delegation, reason'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'agentdefinitions, delegation, reasons, occurs' -> chọn D. Xanh (chọn): allowedTools, delegation, reason. Đỏ (loại): ClaudeAgentOptions, isolation, AgentDefinitions."
     }
   },
   {
@@ -8766,7 +8766,7 @@
       "cau_tuong_tu": [
         44
       ],
-      "cach_nho": "Học thuộc: đề có 'fact-checking, comparative, agreement, benefits' -> chọn A (đáp án dài thứ 4), nhớ từ 'assessment, decide, invoke'. Mẹo sẽ chọn sai: D. Giống câu #44 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'fact-checking, comparative, agreement, benefits' -> chọn A. Xanh (chọn): assessment, decide, invoke. Đỏ (loại): periodically, retraining, thoroughness. Giống câu #44."
     }
   },
   {
@@ -8893,8 +8893,8 @@
         "inappropriate"
       ],
       "tu_khoa_chon": [
-        "errorcategory",
-        "isretryable",
+        "errorCategory",
+        "isRetryable",
         "caused"
       ],
       "tu_khoa_loai": [
@@ -8905,7 +8905,7 @@
       "cau_tuong_tu": [
         93
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc. Giống câu #93 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): errorCategory, isRetryable, caused. Đỏ (loại): recommended, determine, interpret. Giống câu #93."
     }
   },
   {
@@ -9042,7 +9042,7 @@
         "D: gapinformed, re-invoke"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): re-invokes, triggers, sufficient. Đỏ (loại): attach, insufficient, decomposes."
     }
   },
   {
@@ -9171,7 +9171,7 @@
       "tu_khoa_chon": [
         "discoverable",
         "interfaces",
-        "integrate"
+        "Integrate"
       ],
       "tu_khoa_loai": [
         "A: rest, curl",
@@ -9179,7 +9179,7 @@
         "D: accesses, repository"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): discoverable, interfaces, Integrate. Đỏ (loại): rest, curl, wrapping."
     }
   },
   {
@@ -9316,7 +9316,7 @@
         "D: attempting, architecture"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'orderprocessing, affecting, pointing, haven't' -> chọn A (đáp án dài thứ 3), nhớ từ 'stack, examine, cause'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'orderprocessing, affecting, pointing, haven't' -> chọn A. Xanh (chọn): stack, examine, cause. Đỏ (loại): causes, fixes, solution."
     }
   },
   {
@@ -9453,7 +9453,7 @@
         "D: richer, assess"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'substantially, manageable, appreciate, commenting' -> chọn A (đáp án dài thứ 3), nhớ từ 'stage, goal, finding'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'substantially, manageable, appreciate, commenting' -> chọn A. Xanh (chọn): stage, goal, finding. Đỏ (loại): dereferences, conditions, historically."
     }
   },
   {
@@ -9586,11 +9586,11 @@
       ],
       "tu_khoa_loai": [
         "A: wait, calling",
-        "B: annotate, forwarding",
+        "B: Annotate, forwarding",
         "D: occurred, identical"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): single-use, previewed, preview. Đỏ (loại): wait, calling, Annotate."
     }
   },
   {
@@ -9727,7 +9727,7 @@
         "C: recalculating, corrects"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'validation--for, schemas, manual, occur' -> chọn D (đáp án dài thứ 3), nhớ từ 'correction, falls, follow-up'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'validation--for, schemas, manual, occur' -> chọn D. Xanh (chọn): correction, falls, follow-up. Đỏ (loại): initially, stricter, fallis."
     }
   },
   {
@@ -9854,17 +9854,17 @@
         "conforms"
       ],
       "tu_khoa_chon": [
-        "define",
+        "Define",
         "input",
         "parameters"
       ],
       "tu_khoa_loai": [
-        "A: parse, claude's",
-        "B: pre-fill, brace",
+        "A: parse, Claude's",
+        "B: Pre-fill, brace",
         "D: re-prompt, exactly"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'invitations, conformant, attendees, conforms' -> chọn C (đáp án dài thứ 4), nhớ từ 'define, input, parameters'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'invitations, conformant, attendees, conforms' -> chọn C. Xanh (chọn): Define, input, parameters. Đỏ (loại): parse, Claude's, Pre-fill."
     }
   },
   {
@@ -10001,7 +10001,7 @@
         "C: degradation, farther"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): end-of-document, degrading, approaches. Đỏ (loại): exceeding, independent, distributes."
     }
   },
   {
@@ -10132,7 +10132,7 @@
         "D: auto, requiring"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'receipts, tailored, advance, parsing' -> chọn B (đáp án dài thứ 4), nhớ từ 'defined, tools'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'receipts, tailored, advance, parsing' -> chọn B. Xanh (chọn): defined, tools. Đỏ (loại): preliminary, forced, unified-schema."
     }
   },
   {
@@ -10259,17 +10259,17 @@
         "modification"
       ],
       "tu_khoa_chon": [
-        "send",
+        "Send",
         "follow-up",
         "asking"
       ],
       "tu_khoa_loai": [
         "A: variability, temperature",
         "C: secondary, reprocess",
-        "D: pre-process, problematic"
+        "D: Pre-process, problematic"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'pydantic, recover, float, modification' -> chọn B (đáp án dài thứ 3), nhớ từ 'send, follow-up, asking'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'pydantic, recover, float, modification' -> chọn B. Xanh (chọn): Send, follow-up, asking. Đỏ (loại): variability, temperature, secondary."
     }
   },
   {
@@ -10408,7 +10408,7 @@
       "cau_tuong_tu": [
         79
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc. Giống câu #79 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): progressive, recurring, replaced. Đỏ (loại): significant, throughout, rolling. Giống câu #79."
     }
   },
   {
@@ -10547,7 +10547,7 @@
       "cau_tuong_tu": [
         99
       ],
-      "cach_nho": "Học thuộc: đề có 'reflect, genres, enjoy, jazz' -> chọn A (đáp án dài thứ 4), nhớ từ 'application, isn't, array'. Mẹo sẽ chọn sai: C. Giống câu #99 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'reflect, genres, enjoy, jazz' -> chọn A. Xanh (chọn): application, isn't, array. Đỏ (loại): exceeded, length, connection. Giống câu #99."
     }
   },
   {
@@ -10589,7 +10589,7 @@
             "type": "red"
           },
           {
-            "text": "persist",
+            "text": "don't",
             "type": "red"
           }
         ]
@@ -10646,7 +10646,7 @@
         "naturally",
         "weakens",
         "establish",
-        "persist",
+        "don't",
         "assistant's",
         "influence"
       ],
@@ -10674,11 +10674,11 @@
       ],
       "tu_khoa_loai": [
         "A: naturally, weakens",
-        "B: establish, persist",
+        "B: establish, don't",
         "D: assistant's, influence"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'alternatives, renovation, contractor, defining' -> chọn C (đáp án dài thứ 4), nhớ từ 'sent, request'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'alternatives, renovation, contractor, defining' -> chọn C. Xanh (chọn): sent, request. Đỏ (loại): naturally, weakens, establish."
     }
   },
   {
@@ -10817,7 +10817,7 @@
       "cau_tuong_tu": [
         76
       ],
-      "cach_nho": "Học thuộc: đề có 'awareness, sliding, topics, pairs' -> chọn D (đáp án dài thứ 3), nhớ từ 'hybrid, sliding, older'. Mẹo sẽ chọn sai: C. Giống câu #76 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'awareness, sliding, topics, pairs' -> chọn D. Xanh (chọn): hybrid, sliding, older. Đỏ (loại): truncation, pairs, prepending. Giống câu #76."
     }
   },
   {
@@ -10950,11 +10950,11 @@
       ],
       "tu_khoa_loai": [
         "A: continuity, passing",
-        "C: move, behavioral",
+        "C: Move, behavioral",
         "D: post-response, regenerates"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): breakpoints, especially, reinforce. Đỏ (loại): continuity, passing, Move."
     }
   },
   {
@@ -11013,7 +11013,7 @@
             "type": "red"
           },
           {
-            "text": "order",
+            "text": "assistant",
             "type": "red"
           }
         ]
@@ -11030,7 +11030,7 @@
             "type": "green"
           },
           {
-            "text": "current",
+            "text": "status",
             "type": "green"
           },
           {
@@ -11051,7 +11051,7 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất (A) sai vì chứa: unsolicited, synthetic.",
       "tu_khoa_xanh": [
         "shipping",
-        "current",
+        "status",
         "system"
       ],
       "tu_khoa_do": [
@@ -11060,7 +11060,7 @@
         "prefix",
         "calling",
         "every",
-        "order"
+        "assistant"
       ],
       "dap_an": "D",
       "dai_nhat": "A",
@@ -11082,16 +11082,16 @@
       ],
       "tu_khoa_chon": [
         "shipping",
-        "current",
+        "status",
         "system"
       ],
       "tu_khoa_loai": [
         "A: unsolicited, synthetic",
         "B: prefix, calling",
-        "C: every, order"
+        "C: every, assistant"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'incorporate, actively, chatting, tracking' -> chọn D (đáp án dài thứ 4), nhớ từ 'shipping, current, system'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'incorporate, actively, chatting, tracking' -> chọn D. Xanh (chọn): shipping, status, system. Đỏ (loại): unsolicited, synthetic, prefix."
     }
   },
   {
@@ -11219,7 +11219,7 @@
       ],
       "tu_khoa_chon": [
         "affirmations",
-        "certainly",
+        "Certainly",
         "begin"
       ],
       "tu_khoa_loai": [
@@ -11230,7 +11230,7 @@
       "cau_tuong_tu": [
         83
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc. Giống câu #83 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): affirmations, Certainly, begin. Đỏ (loại): beginnings, greeting, partial. Giống câu #83."
     }
   },
   {
@@ -11369,7 +11369,7 @@
       "cau_tuong_tu": [
         82
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc. Giống câu #82 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): irreversible, inviting, bookings. Đỏ (loại): considering, compound, collects. Giống câu #82."
     }
   },
   {
@@ -11506,7 +11506,7 @@
         "D: proficiency-adaptation, clearly-marked"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): differences, vocabulary, concrete. Đỏ (loại): reminder, condensed, regenerating."
     }
   },
   {
@@ -11643,7 +11643,7 @@
         "C: comparison, appendices"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): stratified, percentage, reviewing. Đỏ (loại): re-extracts, produce, volume."
     }
   },
   {
@@ -11780,7 +11780,7 @@
         "C: re-injects, suggests"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): precision-dependent, statistics, methods. Đỏ (loại): summarizing, permanently, higher-fidelity."
     }
   },
   {
@@ -11917,7 +11917,7 @@
         "D: breaking, guide's"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): affected, implementing, library. Đỏ (loại): transformations, encapsulating, appears."
     }
   },
   {
@@ -12054,7 +12054,7 @@
         "D: together, specifications"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): columns, column, breaks. Đỏ (loại): formatted, technical, specifying."
     }
   },
   {
@@ -12100,7 +12100,7 @@
             "type": "green"
           },
           {
-            "text": "references",
+            "text": "modules",
             "type": "green"
           }
         ]
@@ -12152,7 +12152,7 @@
       "tu_khoa_xanh": [
         "concrete",
         "giving",
-        "references"
+        "modules"
       ],
       "tu_khoa_do": [
         "logging",
@@ -12181,7 +12181,7 @@
       "tu_khoa_chon": [
         "concrete",
         "giving",
-        "references"
+        "modules"
       ],
       "tu_khoa_loai": [
         "A: logging, transaction",
@@ -12189,7 +12189,7 @@
         "D: logging, transaction"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'well-documented, project-level, transactions, integration' -> chọn B (đáp án dài thứ 4), nhớ từ 'concrete, giving, references'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'well-documented, project-level, transactions, integration' -> chọn B. Xanh (chọn): concrete, giving, modules. Đỏ (loại): logging, transaction, establishing."
     }
   },
   {
@@ -12326,7 +12326,7 @@
         "D: security-rules, packages"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): maintainer's, domain, knowledge. Đỏ (loại): frontmatter, directory, shared-standards."
     }
   },
   {
@@ -12453,7 +12453,7 @@
         "uploaded"
       ],
       "tu_khoa_chon": [
-        "define",
+        "Define",
         "structure",
         "input"
       ],
@@ -12463,7 +12463,7 @@
         "D: malformed, objects"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'predefined, education, candidate, uploaded' -> chọn A (đáp án dài thứ 2), nhớ từ 'define, structure, input'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'predefined, education, candidate, uploaded' -> chọn A. Xanh (chọn): Define, structure, input. Đỏ (loại): extracting, asking, template."
     }
   },
   {
@@ -12600,7 +12600,7 @@
         "D: recommendation, intercepts"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): error-type-specific, infrastructure, found-try. Đỏ (loại): transparently, surfaced, condition."
     }
   },
   {
@@ -12739,7 +12739,7 @@
       "cau_tuong_tu": [
         65
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc. Giống câu #65 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): retriable, caused, reason. Đỏ (loại): interpret, appropriate, exhausted. Giống câu #65."
     }
   },
   {
@@ -12876,7 +12876,7 @@
         "C: interleave, followed"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'overcomplicating, corresponding, branch-level, comments' -> chọn D (đáp án dài thứ 3), nhớ từ 'identifying, uncovered, comment'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'overcomplicating, corresponding, branch-level, comments' -> chọn D. Xanh (chọn): identifying, uncovered, comment. Đỏ (loại): cross-reference, multi-pass, corresponding."
     }
   },
   {
@@ -13013,7 +13013,7 @@
         "D: occur, ensuring"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'enrichment, cited, happens, tell' -> chọn A (đáp án dài thứ 3), nhớ từ 'receiving, subsequent, extracted'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'enrichment, cited, happens, tell' -> chọn A. Xanh (chọn): receiving, subsequent, extracted. Đỏ (loại): prioritizing, combined, earlier-listed."
     }
   },
   {
@@ -13142,7 +13142,7 @@
       "tu_khoa_chon": [
         "turn-limited",
         "cross-file",
-        "redesign"
+        "Redesign"
       ],
       "tu_khoa_loai": [
         "B: dependents, included",
@@ -13150,7 +13150,7 @@
         "D: chain-of-thought, step-by-step"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'asynchronously, function's, cross-file, involving' -> chọn A (đáp án dài thứ 2), nhớ từ 'turn-limited, cross-file, redesign'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'asynchronously, function's, cross-file, involving' -> chọn A. Xanh (chọn): turn-limited, cross-file, Redesign. Đỏ (loại): dependents, included, static."
     }
   },
   {
@@ -13287,7 +13287,7 @@
         "C: temporarily, service"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): five, times, exponential. Đỏ (loại): succeeded, flights, letting."
     }
   },
   {
@@ -13424,7 +13424,7 @@
         "C: arbitrary, limiting"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'combinations-using, combinations, measurement, exercises' -> chọn D (đáp án dài thứ 2), nhớ từ 'duration, distance, strength'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'combinations-using, combinations, measurement, exercises' -> chọn D. Xanh (chọn): duration, distance, strength. Đỏ (loại): push-ups, exercise, invalid."
     }
   },
   {
@@ -13551,7 +13551,7 @@
         "words"
       ],
       "tu_khoa_chon": [
-        "you're",
+        "You're",
         "stateless",
         "retain"
       ],
@@ -13563,7 +13563,7 @@
       "cau_tuong_tu": [
         77
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc. Giống câu #77 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): You're, stateless, retain. Đỏ (loại): filled, dropped, remember. Giống câu #77."
     }
   },
   {
@@ -13592,7 +13592,7 @@
             "type": "green"
           },
           {
-            "text": "question",
+            "text": "action",
             "type": "green"
           }
         ]
@@ -13661,7 +13661,7 @@
       "tu_khoa_xanh": [
         "later",
         "clarifying",
-        "question"
+        "action"
       ],
       "tu_khoa_do": [
         "artists",
@@ -13692,7 +13692,7 @@
       "tu_khoa_chon": [
         "later",
         "clarifying",
-        "question"
+        "action"
       ],
       "tu_khoa_loai": [
         "B: artists, genres",
@@ -13700,7 +13700,7 @@
         "D: curated, notify"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'supports, actions, focus, play' -> chọn A (đáp án dài thứ 3), nhớ từ 'later, clarifying, question'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'supports, actions, focus, play' -> chọn A. Xanh (chọn): later, clarifying, action. Đỏ (loại): artists, genres, redirect."
     }
   },
   {
@@ -13837,7 +13837,7 @@
         "D: interpretations, respond"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'multi-question, appropriately, abandonment, reviewing' -> chọn C (đáp án dài thứ 2), nhớ từ 'wrong, interpretation, adjust'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'multi-question, appropriately, abandonment, reviewing' -> chọn C. Xanh (chọn): wrong, interpretation, adjust. Đỏ (loại): everything, requesting, high-ambiguity."
     }
   },
   {
@@ -13968,7 +13968,7 @@
         "D: making, strategy"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'ensuring, future, conditional, event' -> chọn A (đáp án dài thứ 4), nhớ từ 'direct, execution'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'ensuring, future, conditional, event' -> chọn A. Xanh (chọn): direct, execution. Đỏ (loại): thinking, thorough, reservation."
     }
   },
   {
@@ -14095,7 +14095,7 @@
         "emphasis"
       ],
       "tu_khoa_chon": [
-        "prettier",
+        "Prettier",
         "matcher",
         "runs"
       ],
@@ -14105,7 +14105,7 @@
         "D: dedicated, generating"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'indentation, violations, eliminate, emphasis' -> chọn B (đáp án dài thứ 3), nhớ từ 'prettier, matcher, runs'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'indentation, violations, eliminate, emphasis' -> chọn B. Xanh (chọn): Prettier, matcher, runs. Đỏ (loại): path-scoped, works, prompt-based."
     }
   },
   {
@@ -14242,7 +14242,7 @@
         "D: explains, endpoint"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): considerations, strategies, guarantees. Đỏ (loại): features, problems, implements."
     }
   },
   {
@@ -14379,7 +14379,7 @@
         "D: harder, think"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'iterate, toward, script, asked' -> chọn B (đáp án dài thứ 2), nhớ từ 'example, expected, input'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'iterate, toward, script, asked' -> chọn B. Xanh (chọn): example, expected, input. Đỏ (loại): working, parts, problem."
     }
   },
   {
@@ -14507,16 +14507,16 @@
       ],
       "tu_khoa_chon": [
         "emit",
-        "structure",
-        "task"
+        "Structure",
+        "Task"
       ],
       "tu_khoa_loai": [
         "A: threads, spawns",
-        "B: haiku-tier, individual",
+        "B: Haiku-tier, individual",
         "D: performance, benefits"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'concurrently, independent, neither, other's' -> chọn C (đáp án dài thứ 2), nhớ từ 'emit, structure, task'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'concurrently, independent, neither, other's' -> chọn C. Xanh (chọn): emit, Structure, Task. Đỏ (loại): threads, spawns, Haiku-tier."
     }
   },
   {
@@ -14653,7 +14653,7 @@
         "D: high, re-sends"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'pipeline's, truncated, severity, mid-json' -> chọn C (đáp án dài thứ 2), nhớ từ 'resulting, subset, arrays'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'pipeline's, truncated, severity, mid-json' -> chọn C. Xanh (chọn): resulting, subset, arrays. Đỏ (loại): prompting, markdown, words."
     }
   },
   {
@@ -14790,7 +14790,7 @@
         "D: readme, systematically"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'efficiently, responsible, unfamiliar, mismatch' -> chọn A (đáp án dài thứ 2), nhớ từ 'distinctive, mismatch, entity'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'efficiently, responsible, unfamiliar, mismatch' -> chọn A. Xanh (chọn): distinctive, mismatch, entity. Đỏ (loại): locate, module, associated."
     }
   },
   {
@@ -14927,7 +14927,7 @@
         "D: alphabetically, organically"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'comprehensive, prioritize, open-ended, decompose' -> chọn C (đáp án dài thứ 3), nhớ từ 'heavily-coupled, prioritized, high-impact'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'comprehensive, prioritize, open-ended, decompose' -> chọn C. Xanh (chọn): heavily-coupled, prioritized, high-impact. Đỏ (loại): inventory, accounts, importance."
     }
   },
   {
@@ -15056,7 +15056,7 @@
       "tu_khoa_chon": [
         "resources",
         "catalog",
-        "expose"
+        "Expose"
       ],
       "tu_khoa_loai": [
         "A: cross-referencing, capabilities",
@@ -15064,7 +15064,7 @@
         "D: prepare, accepts"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'cross-system, exploratory, sequential, visibility' -> chọn B (đáp án dài thứ 2), nhớ từ 'resources, catalog, expose'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'cross-system, exploratory, sequential, visibility' -> chọn B. Xanh (chọn): resources, catalog, Expose. Đỏ (loại): cross-referencing, capabilities, orchestrator."
     }
   },
   {
@@ -15192,18 +15192,18 @@
       ],
       "tu_khoa_chon": [
         "re-delegate",
-        "invoking",
+        "Invoking",
         "evaluate"
       ],
       "tu_khoa_loai": [
         "A: limitations, answered",
-        "B: autonomously, give",
+        "B: autonomously, Give",
         "D: probability, missing"
       ],
       "cau_tuong_tu": [
         45
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc. Giống câu #45 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): re-delegate, Invoking, evaluate. Đỏ (loại): limitations, answered, autonomously. Giống câu #45."
     }
   },
   {
@@ -15224,11 +15224,11 @@
         "why": "The best approach is to Structured data containing document IDs and metadata for each result. This most directly addresses the failure or constraint described in the scenario and is more reliable than weaker, more ambiguous alternatives.",
         "hl": [
           {
-            "text": "result",
+            "text": "Structured",
             "type": "green"
           },
           {
-            "text": "containing",
+            "text": "IDs",
             "type": "green"
           },
           {
@@ -15299,8 +15299,8 @@
       "ly_do": "Tool cần phục vụ workflow nhiều bước → trả dữ liệu có cấu trúc kèm ID và metadata để dùng tiếp ở bước sau; văn bản tự do khó dùng làm đầu vào cho tool khác.",
       "khong_chon_dai_nhat": "Đáp án dài nhất (C) sai vì chứa: human-readable, authors.",
       "tu_khoa_xanh": [
-        "result",
-        "containing",
+        "Structured",
+        "IDs",
         "metadata"
       ],
       "tu_khoa_do": [
@@ -15330,8 +15330,8 @@
         "annual"
       ],
       "tu_khoa_chon": [
-        "result",
-        "containing",
+        "Structured",
+        "IDs",
         "metadata"
       ],
       "tu_khoa_loai": [
@@ -15340,7 +15340,7 @@
         "D: titles, array"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'workflows, forecast, proposal, annual' -> chọn A (đáp án dài thứ 2), nhớ từ 'result, containing, metadata'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'workflows, forecast, proposal, annual' -> chọn A. Xanh (chọn): Structured, IDs, metadata. Đỏ (loại): browser, click, human-readable."
     }
   },
   {
@@ -15416,7 +15416,7 @@
             "type": "green"
           },
           {
-            "text": "unavailable",
+            "text": "discovered",
             "type": "green"
           },
           {
@@ -15437,7 +15437,7 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất (A) sai vì chứa: search-then-use, samples.",
       "tu_khoa_xanh": [
         "matched",
-        "unavailable",
+        "discovered",
         "once"
       ],
       "tu_khoa_do": [
@@ -15468,7 +15468,7 @@
       ],
       "tu_khoa_chon": [
         "matched",
-        "unavailable",
+        "discovered",
         "once"
       ],
       "tu_khoa_loai": [
@@ -15477,7 +15477,7 @@
         "C: compatibility, mismatched"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'composition, connectors, connector, searching' -> chọn D (đáp án dài thứ 2), nhớ từ 'matched, unavailable, once'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'composition, connectors, connector, searching' -> chọn D. Xanh (chọn): matched, discovered, once. Đỏ (loại): search-then-use, samples, composite."
     }
   },
   {
@@ -15616,7 +15616,7 @@
       "cau_tuong_tu": [
         116
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc. Giống câu #116 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): non-transient, corrective, fallures. Đỏ (loại): times-keeping, stateless, number. Giống câu #116."
     }
   },
   {
@@ -15753,7 +15753,7 @@
         "D: instructing, slots"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'appointment, scheduling, provider, retrieve' -> chọn A (đáp án dài thứ 2), nhớ từ 'alternatives, atomically, either'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'appointment, scheduling, provider, retrieve' -> chọn A. Xanh (chọn): alternatives, atomically, either. Đỏ (loại): temporary, provider, currently."
     }
   },
   {
@@ -15778,7 +15778,7 @@
             "type": "red"
           },
           {
-            "text": "boolean",
+            "text": "all",
             "type": "red"
           }
         ]
@@ -15799,7 +15799,7 @@
             "type": "green"
           },
           {
-            "text": "automatic",
+            "text": "details",
             "type": "green"
           }
         ]
@@ -15851,11 +15851,11 @@
       "tu_khoa_xanh": [
         "timeouts",
         "inside",
-        "automatic"
+        "details"
       ],
       "tu_khoa_do": [
         "retryable",
-        "boolean",
+        "all",
         "uniformly",
         "temporarily",
         "appropriately",
@@ -15882,17 +15882,17 @@
       "tu_khoa_chon": [
         "timeouts",
         "inside",
-        "automatic"
+        "details"
       ],
       "tu_khoa_loai": [
-        "A: retryable, boolean",
+        "A: retryable, all",
         "C: uniformly, temporarily",
         "D: appropriately, distinguish"
       ],
       "cau_tuong_tu": [
         114
       ],
-      "cach_nho": "Học thuộc: đề có 'user-provided, identically, filters, telling' -> chọn B (đáp án dài thứ 3), nhớ từ 'timeouts, inside, automatic'. Mẹo sẽ chọn sai: C. Giống câu #114 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'user-provided, identically, filters, telling' -> chọn B. Xanh (chọn): timeouts, inside, details. Đỏ (loại): retryable, all, uniformly. Giống câu #114."
     }
   },
   {
@@ -16029,7 +16029,7 @@
         "D: reliability, describing"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'low-confidence, restructure, unnecessary, scores' -> chọn A (đáp án dài thứ 2), nhớ từ 'triggered, computed, tested'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'low-confidence, restructure, unnecessary, scores' -> chọn A. Xanh (chọn): triggered, computed, tested. Đỏ (loại): verified, organized, interpret."
     }
   },
   {
@@ -16158,7 +16158,7 @@
       "tu_khoa_chon": [
         "games",
         "lookup",
-        "replace"
+        "Replace"
       ],
       "tu_khoa_loai": [
         "A: disambiguate, rematches",
@@ -16166,7 +16166,7 @@
         "C: official, names"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'nicknames, interface, rematches, official' -> chọn D (đáp án dài thứ 3), nhớ từ 'games, lookup, replace'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'nicknames, interface, rematches, official' -> chọn D. Xanh (chọn): games, lookup, Replace. Đỏ (loại): disambiguate, rematches, enforcing."
     }
   },
   {
@@ -16295,7 +16295,7 @@
       "tu_khoa_chon": [
         "increases",
         "reliable",
-        "choosing"
+        "Choosing"
       ],
       "tu_khoa_loai": [
         "A: misrouted, leading",
@@ -16303,7 +16303,7 @@
         "D: leaving, space"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): increases, reliable, Choosing. Đỏ (loại): misrouted, leading, role."
     }
   },
   {
@@ -16328,7 +16328,7 @@
             "type": "green"
           },
           {
-            "text": "loaded",
+            "text": "verify",
             "type": "green"
           },
           {
@@ -16400,7 +16400,7 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất (B) sai vì chứa: path-specific, scoping.",
       "tu_khoa_xanh": [
         "included",
-        "loaded",
+        "verify",
         "memory"
       ],
       "tu_khoa_do": [
@@ -16431,16 +16431,16 @@
       ],
       "tu_khoa_chon": [
         "included",
-        "loaded",
+        "verify",
         "memory"
       ],
       "tu_khoa_loai": [
         "B: path-specific, scoping",
-        "C: apierror, endpoint",
+        "C: ApiError, endpoint",
         "D: conflicting, override"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'diagnostic, apierror, appears, random' -> chọn A (đáp án dài thứ 4), nhớ từ 'included, loaded, memory'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'diagnostic, apierror, appears, random' -> chọn A. Xanh (chọn): included, verify, memory. Đỏ (loại): path-specific, scoping, ApiError."
     }
   },
   {
@@ -16577,7 +16577,7 @@
         "C: near-instant, per-review"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'security-focused, non-blocking, synchronous, evaluating' -> chọn D (đáp án dài thứ 4), nhớ từ 'actionable, creation, feedback'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'security-focused, non-blocking, synchronous, evaluating' -> chọn D. Xanh (chọn): actionable, creation, feedback. Đỏ (loại): multi-turn, refinement, submitted."
     }
   },
   {
@@ -16714,7 +16714,7 @@
         "C: discussed, capturing"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): user-defined, allergies, serving. Đỏ (loại): externally, portions, retaining."
     }
   },
   {
@@ -16851,7 +16851,7 @@
         "D: confirmations, presents"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'acknowledgment, provisioning, allocations, allocation' -> chọn A (đáp án dài thứ 3), nhớ từ 'estimate, resource, specifications'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'acknowledgment, provisioning, allocations, allocation' -> chọn A. Xanh (chọn): estimate, resource, specifications. Đỏ (loại): allocations, completes, acknowledged."
     }
   },
   {
@@ -16988,7 +16988,7 @@
         "D: fetched, controls"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'auto-fetches, pagination, paginated, redesign' -> chọn A (đáp án dài thứ 3), nhớ từ 'cursor, count, page'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'auto-fetches, pagination, paginated, redesign' -> chọn A. Xanh (chọn): cursor, count, page. Đỏ (loại): relevance, ranking, pagination."
     }
   },
   {
@@ -17109,7 +17109,7 @@
         "D: three"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'temporarily, conditions, according, encounter' -> chọn A (đáp án dài thứ 2), nhớ từ ''. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'temporarily, conditions, according, encounter' -> chọn A. Xanh (chọn): isError: true, tool results, JSON-RPC protocol error. Đỏ (loại): result, three."
     }
   },
   {
@@ -17241,12 +17241,12 @@
         "measurements"
       ],
       "tu_khoa_loai": [
-        "B: fine-tune, corrected",
+        "B: Fine-tune, corrected",
         "C: populate, phrases",
         "D: precise, measurement"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'corrections, corrected, handful, invents' -> chọn A (đáp án dài thứ 2), nhớ từ 'converting, omitting, measurements'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'corrections, corrected, handful, invents' -> chọn A. Xanh (chọn): converting, omitting, measurements. Đỏ (loại): Fine-tune, corrected, populate."
     }
   },
   {
@@ -17378,14 +17378,14 @@
         "strategy"
       ],
       "tu_khoa_loai": [
-        "A: session's, export",
+        "A: session's, Export",
         "B: developing, end-to-end",
         "D: beginning, re-read"
       ],
       "cau_tuong_tu": [
         10
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc. Giống câu #10 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): creating, fork, strategy. Đỏ (loại): session's, Export, developing. Giống câu #10."
     }
   },
   {
@@ -17522,7 +17522,7 @@
         "D: stronger, concern"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): another, posting, focused. Đỏ (loại): division-by-zero, calculation, visibility."
     }
   },
   {
@@ -17655,11 +17655,11 @@
       ],
       "tu_khoa_loai": [
         "B: aspects, simultaneously",
-        "C: orchestrator-workers, delegate",
+        "C: Orchestrator-workers, delegate",
         "D: refactor, feature"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): chaining, aspect, break. Đỏ (loại): aspects, simultaneously, Orchestrator-workers."
     }
   },
   {
@@ -17718,7 +17718,7 @@
             "type": "green"
           },
           {
-            "text": "complete",
+            "text": "directly",
             "type": "green"
           },
           {
@@ -17756,7 +17756,7 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất (B) sai vì chứa: identifiers, deposited.",
       "tu_khoa_xanh": [
         "subagent's",
-        "complete",
+        "directly",
         "synthesis"
       ],
       "tu_khoa_do": [
@@ -17787,7 +17787,7 @@
       ],
       "tu_khoa_chon": [
         "subagent's",
-        "complete",
+        "directly",
         "synthesis"
       ],
       "tu_khoa_loai": [
@@ -17798,7 +17798,7 @@
       "cau_tuong_tu": [
         39
       ],
-      "cach_nho": "Học thuộc: đề có 'synthesize, spawn, providing, tasks' -> chọn C (đáp án dài thứ 4), nhớ từ 'subagent's, complete, synthesis'. Mẹo sẽ chọn sai: B. Giống câu #39 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'synthesize, spawn, providing, tasks' -> chọn C. Xanh (chọn): subagent's, directly, synthesis. Đỏ (loại): callbacks, allow, identifiers. Giống câu #39."
     }
   },
   {
@@ -17840,11 +17840,11 @@
             "type": "green"
           },
           {
-            "text": "import",
+            "text": "statement",
             "type": "green"
           },
           {
-            "text": "pattern",
+            "text": "Grep",
             "type": "green"
           }
         ]
@@ -17895,8 +17895,8 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất (A) sai vì chứa: directories, execute.",
       "tu_khoa_xanh": [
         "contents",
-        "import",
-        "pattern"
+        "statement",
+        "Grep"
       ],
       "tu_khoa_do": [
         "directories",
@@ -17926,8 +17926,8 @@
       ],
       "tu_khoa_chon": [
         "contents",
-        "import",
-        "pattern"
+        "statement",
+        "Grep"
       ],
       "tu_khoa_loai": [
         "A: directories, execute",
@@ -17935,7 +17935,7 @@
         "D: filename, auth"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'import, productivity, monorepo, built-in' -> chọn B (đáp án dài thứ 3), nhớ từ 'contents, import, pattern'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'import, productivity, monorepo, built-in' -> chọn B. Xanh (chọn): contents, statement, Grep. Đỏ (loại): directories, execute, declarations."
     }
   },
   {
@@ -18072,7 +18072,7 @@
         "D: executes, confirm"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'archiving, archives, archive, backups' -> chọn C (đáp án dài thứ 3), nhớ từ 'adding, clarify, guidance'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'archiving, archives, archive, backups' -> chọn C. Xanh (chọn): adding, clarify, guidance. Đỏ (loại): suggesting, backups, involving."
     }
   },
   {
@@ -18209,7 +18209,7 @@
         "C: duplicates, automated"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): differentiating, single-click, executing. Đỏ (loại): contact, supply, soft-delete."
     }
   },
   {
@@ -18348,7 +18348,7 @@
       "cau_tuong_tu": [
         28
       ],
-      "cach_nho": "Học thuộc: đề có 'refinements, targeting, remaining, two-week' -> chọn D (đáp án dài thứ 3), nhớ từ 'refine, real, optimized'. Mẹo sẽ chọn sai: B. Giống câu #28 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'refinements, targeting, remaining, two-week' -> chọn D. Xanh (chọn): refine, real, optimized. Đỏ (loại): unacceptable, deadline, successive. Giống câu #28."
     }
   },
   {
@@ -18480,12 +18480,12 @@
         "updates"
       ],
       "tu_khoa_loai": [
-        "A: stored, regenerate",
+        "A: stored, Regenerate",
         "B: consistency, directing",
         "C: transition, updated"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> D. Xanh (chọn): associate, started, updates. Đỏ (loại): stored, Regenerate, consistency."
     }
   },
   {
@@ -18618,11 +18618,11 @@
       ],
       "tu_khoa_loai": [
         "A: scattered, meetings",
-        "B: upgrade, capable",
+        "B: Upgrade, capable",
         "D: pre-extraction, discussions"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'transcripts, scattered, meander, lengthy' -> chọn C (đáp án dài thứ 2), nhớ từ 'chunk, transcripts, separately'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'transcripts, scattered, meander, lengthy' -> chọn C. Xanh (chọn): chunk, transcripts, separately. Đỏ (loại): scattered, meetings, Upgrade."
     }
   },
   {
@@ -18758,7 +18758,7 @@
         "D: algorithm, feedback"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): covering, iterate, performance. Đỏ (loại): extensively, algorithm, comparing."
     }
   },
   {
@@ -18895,7 +18895,7 @@
         "C: organization, readability"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'infrastructure-as-code, terraform-specific, unnecessarily, kubernetes' -> chọn D (đáp án dài thứ 2), nhớ từ 'path-scoping, frontmatter, editing'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'infrastructure-as-code, terraform-specific, unnecessarily, kubernetes' -> chọn D. Xanh (chọn): path-scoping, frontmatter, editing. Đỏ (loại): tool-specific, modularly, directory-specific."
     }
   },
   {
@@ -19034,7 +19034,7 @@
       "cau_tuong_tu": [
         51
       ],
-      "cach_nho": "Học thuộc: đề có 'reschedule, overlaps, logged, driver' -> chọn B (đáp án dài thứ 3), nhớ từ 'compensation, tools-merge, overlapping'. Mẹo sẽ chọn sai: A. Giống câu #51 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'reschedule, overlaps, logged, driver' -> chọn B. Xanh (chọn): compensation, tools-merge, overlapping. Đỏ (loại): sub-agents, promo, defer. Giống câu #51."
     }
   },
   {
@@ -19173,7 +19173,7 @@
       "cau_tuong_tu": [
         52
       ],
-      "cach_nho": "Học thuộc: đề có 'reconcile, observed, allready, looking' -> chọn D (đáp án dài thứ 2), nhớ từ 'promotions, fold, overlapping'. Mẹo sẽ chọn sai: C. Giống câu #52 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'reconcile, observed, allready, looking' -> chọn D. Xanh (chọn): promotions, fold, overlapping. Đỏ (loại): applies, versus, discovers. Giống câu #52."
     }
   },
   {
@@ -19215,7 +19215,7 @@
             "type": "green"
           },
           {
-            "text": "three",
+            "text": "specific",
             "type": "green"
           },
           {
@@ -19270,7 +19270,7 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất (D) sai vì chứa: marked, combinations.",
       "tu_khoa_xanh": [
         "defining",
-        "three",
+        "specific",
         "Split"
       ],
       "tu_khoa_do": [
@@ -19301,8 +19301,8 @@
       ],
       "tu_khoa_chon": [
         "defining",
-        "three",
-        "split"
+        "specific",
+        "Split"
       ],
       "tu_khoa_loai": [
         "A: varies, whose",
@@ -19310,7 +19310,7 @@
         "D: marked, combinations"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'canceling, issuing, shares, reason' -> chọn B (đáp án dài thứ 4), nhớ từ 'defining, three, split'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'canceling, issuing, shares, reason' -> chọn B. Xanh (chọn): defining, specific, Split. Đỏ (loại): varies, whose, if-then-else."
     }
   },
   {
@@ -19447,7 +19447,7 @@
         "D: experience, user's"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): safety-critical, consultations, terminology. Đỏ (loại): pre-conversation, rating, periodization."
     }
   },
   {
@@ -19523,7 +19523,7 @@
             "type": "green"
           },
           {
-            "text": "search",
+            "text": "Grep",
             "type": "green"
           }
         ]
@@ -19540,7 +19540,7 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất (C) sai vì chứa: might, follow.",
       "tu_khoa_xanh": [
         "codebase",
-        "search"
+        "Grep"
       ],
       "tu_khoa_do": [
         "recursively",
@@ -19570,15 +19570,15 @@
       ],
       "tu_khoa_chon": [
         "codebase",
-        "search"
+        "Grep"
       ],
       "tu_khoa_loai": [
-        "A: recursively, bash",
-        "B: glob, like",
+        "A: recursively, Bash",
+        "B: Glob, like",
         "C: might, follow"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'occurrences, dangerous, scanning, eval' -> chọn D (đáp án dài thứ 3), nhớ từ 'codebase, search'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'occurrences, dangerous, scanning, eval' -> chọn D. Xanh (chọn): codebase, Grep. Đỏ (loại): recursively, Bash, Glob."
     }
   },
   {
@@ -19717,7 +19717,7 @@
       "cau_tuong_tu": [
         160
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc. Giống câu #160 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): distinguishing, fixtures, valuable. Đỏ (loại): post-generation, filters, low-scoring. Giống câu #160."
     }
   },
   {
@@ -19850,11 +19850,11 @@
       ],
       "tu_khoa_loai": [
         "A: reimbursements, approved",
-        "B: disbursing, pretooluse",
+        "B: disbursing, PreToolUse",
         "D: hard-coded, reimburse"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> C. Xanh (chọn): auto-disbursed, enforces, indicating. Đỏ (loại): reimbursements, approved, disbursing."
     }
   },
   {
@@ -19991,7 +19991,7 @@
         "D: substantially, consumes"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'investment, advantage, portfolio, formatted' -> chọn C (đáp án dài thứ 1), nhớ từ 'reliably, operations, free'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'investment, advantage, portfolio, formatted' -> chọn C. Xanh (chọn): reliably, operations, free. Đỏ (loại): returned, underlying, deterministically."
     }
   },
   {
@@ -20123,12 +20123,12 @@
         "sliding"
       ],
       "tu_khoa_loai": [
-        "A: consolidated, compress",
+        "A: consolidated, Compress",
         "C: deduplication, redundant",
-        "D: allocation, shift"
+        "D: allocation, Shift"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'degradation, coherence, crowding, composed' -> chọn B (đáp án dài thứ 3), nhớ từ 'last, preserving, sliding'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'degradation, coherence, crowding, composed' -> chọn B. Xanh (chọn): last, preserving, sliding. Đỏ (loại): consolidated, Compress, deduplication."
     }
   },
   {
@@ -20260,12 +20260,12 @@
         "version"
       ],
       "tu_khoa_loai": [
-        "A: skilloverrides, register",
+        "A: skillOverrides, register",
         "C: machine, developer's",
         "D: block, instruction"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'migrate-component, migrates, invoke, typing' -> chọn B (đáp án dài thứ 2), nhớ từ 'committed, control, version'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'migrate-component, migrates, invoke, typing' -> chọn B. Xanh (chọn): committed, control, version. Đỏ (loại): skillOverrides, register, machine."
     }
   },
   {
@@ -20341,11 +20341,11 @@
             "type": "green"
           },
           {
-            "text": "valid",
+            "text": "unclear",
             "type": "green"
           },
           {
-            "text": "empty",
+            "text": "pros",
             "type": "green"
           }
         ]
@@ -20362,8 +20362,8 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất (C) sai vì chứa: below, falls.",
       "tu_khoa_xanh": [
         "arrays",
-        "valid",
-        "empty"
+        "unclear",
+        "pros"
       ],
       "tu_khoa_do": [
         "null",
@@ -20393,8 +20393,8 @@
       ],
       "tu_khoa_chon": [
         "arrays",
-        "valid",
-        "empty"
+        "unclear",
+        "pros"
       ],
       "tu_khoa_loai": [
         "A: null, values",
@@ -20402,7 +20402,7 @@
         "C: below, falls"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'arbitrarily, interesting, fabricates, sentiment' -> chọn D (đáp án dài thứ 2), nhớ từ 'arrays, valid, empty'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'arbitrarily, interesting, fabricates, sentiment' -> chọn D. Xanh (chọn): arrays, unclear, pros. Đỏ (loại): null, values, neutral."
     }
   },
   {
@@ -20539,7 +20539,7 @@
         "D: pre-tool-use, terminates"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'interaction, terminates, escalating, gathering' -> chọn A (đáp án dài thứ 1), nhớ từ 'orchestration-layer, programmatically, termination'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'interaction, terminates, escalating, gathering' -> chọn A. Xanh (chọn): orchestration-layer, programmatically, termination. Đỏ (loại): determines, dispute, gathers."
     }
   },
   {
@@ -20676,7 +20676,7 @@
         "D: catching, tailored"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'same-session, discrepancy, explains, committing' -> chọn B (đáp án dài thứ 2), nhớ từ 'retains, making, likely'. Mẹo sẽ chọn sai: C."
+      "cach_nho": "Học thuộc: đề có 'same-session, discrepancy, explains, committing' -> chọn B. Xanh (chọn): retains, making, likely. Đỏ (loại): environment, local, thorough."
     }
   },
   {
@@ -20739,7 +20739,7 @@
             "type": "green"
           },
           {
-            "text": "servers",
+            "text": "discovered",
             "type": "green"
           }
         ]
@@ -20774,7 +20774,7 @@
       "tu_khoa_xanh": [
         "simultaneously",
         "connection",
-        "servers"
+        "discovered"
       ],
       "tu_khoa_do": [
         "selects",
@@ -20804,7 +20804,7 @@
       "tu_khoa_chon": [
         "simultaneously",
         "connection",
-        "servers"
+        "discovered"
       ],
       "tu_khoa_loai": [
         "A: selects, server's",
@@ -20812,7 +20812,7 @@
         "D: prefixes, handles"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'links, operations, ticket, branch' -> chọn C (đáp án dài thứ 3), nhớ từ 'simultaneously, connection, servers'. Mẹo sẽ chọn sai: D."
+      "cach_nho": "Học thuộc: đề có 'links, operations, ticket, branch' -> chọn C. Xanh (chọn): simultaneously, connection, discovered. Đỏ (loại): selects, server's, specify."
     }
   },
   {
@@ -20938,12 +20938,12 @@
         "error"
       ],
       "tu_khoa_loai": [
-        "A: neither, benefits",
+        "A: Neither, benefits",
         "B: rename, function",
         "C: benefit, equally"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'fetchuserprofile, multi-phase, getuserdata, everywhere' -> chọn D (đáp án dài thứ 3), nhớ từ 'handling, error'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'fetchuserprofile, multi-phase, getuserdata, everywhere' -> chọn D. Xanh (chọn): handling, error. Đỏ (loại): Neither, benefits, rename."
     }
   },
   {
@@ -21077,12 +21077,12 @@
       "tu_khoa_loai": [
         "B: permission-mode, auto-deny",
         "C: iteration, cheaper",
-        "D: timeout-minutes, anthropic"
+        "D: timeout-minutes, Anthropic"
       ],
       "cau_tuong_tu": [
         159
       ],
-      "cach_nho": "Học thuộc: đề có 'per-invocation, surrounding, iteration, enforces' -> chọn A (đáp án dài thứ 4), nhớ từ 'max-budget-usd, iterations, max-turns'. Mẹo sẽ chọn sai: D. Giống câu #159 (cùng đáp án)."
+      "cach_nho": "Học thuộc: đề có 'per-invocation, surrounding, iteration, enforces' -> chọn A. Xanh (chọn): max-budget-usd, iterations, max-turns. Đỏ (loại): permission-mode, auto-deny, iteration. Giống câu #159."
     }
   },
   {
@@ -21124,11 +21124,11 @@
             "type": "green"
           },
           {
-            "text": "Clear",
+            "text": "UUID",
             "type": "green"
           },
           {
-            "text": "descriptions",
+            "text": "user_id",
             "type": "green"
           }
         ]
@@ -21179,8 +21179,8 @@
       "khong_chon_dai_nhat": "Đáp án dài nhất chính là đáp án đúng.",
       "tu_khoa_xanh": [
         "expected",
-        "Clear",
-        "descriptions"
+        "UUID",
+        "user_id"
       ],
       "tu_khoa_do": [
         "encoding",
@@ -21210,8 +21210,8 @@
       ],
       "tu_khoa_chon": [
         "expected",
-        "clear",
-        "descriptions"
+        "UUID",
+        "user_id"
       ],
       "tu_khoa_loai": [
         "A: encoding, hints",
@@ -21219,7 +21219,7 @@
         "D: marking, defining"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): expected, UUID, user_id. Đỏ (loại): encoding, hints, rejected."
     }
   },
   {
@@ -21356,7 +21356,7 @@
         "D: passages, retrieved"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): brainstorming, elements, trimming. Đỏ (loại): sliding-window, infer, synopsis."
     }
   },
   {
@@ -21428,7 +21428,7 @@
         "why": "The best approach is to Maintain a structured state object with current preferences, update it on changes, and include it in each request. This manages context more deliberately so the model keeps the most important information available without depending on brittle long-history recall.",
         "hl": [
           {
-            "text": "object",
+            "text": "structured",
             "type": "green"
           },
           {
@@ -21436,7 +21436,7 @@
             "type": "green"
           },
           {
-            "text": "Maintain",
+            "text": "preferences",
             "type": "green"
           }
         ]
@@ -21452,9 +21452,9 @@
       "ly_do": "Thấy model dùng sở thích cũ dù cập nhật đã có trong lịch sử và context còn rộng → duy trì structured state object chứa trạng thái hiện tại, cập nhật và gửi kèm mỗi request.",
       "khong_chon_dai_nhat": "Đáp án dài nhất (B) sai vì chứa: emphasizing, recently.",
       "tu_khoa_xanh": [
-        "object",
+        "structured",
         "state",
-        "Maintain"
+        "preferences"
       ],
       "tu_khoa_do": [
         "outdated",
@@ -21483,9 +21483,9 @@
         "prefer"
       ],
       "tu_khoa_chon": [
-        "object",
+        "structured",
         "state",
-        "maintain"
+        "preferences"
       ],
       "tu_khoa_loai": [
         "A: outdated, pruning",
@@ -21493,7 +21493,7 @@
         "C: acknowledging, preference"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'updates, though, things, prefer' -> chọn D (đáp án dài thứ 4), nhớ từ 'object, state, maintain'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'updates, though, things, prefer' -> chọn D. Xanh (chọn): structured, state, preferences. Đỏ (loại): outdated, pruning, emphasizing."
     }
   },
   {
@@ -21630,7 +21630,7 @@
         "C: intentional, definite"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'contradicting, suggestions, generalize, suggestion' -> chọn D (đáp án dài thứ 2), nhớ từ 'acceptable, snippets, genuine'. Mẹo sẽ chọn sai: B."
+      "cach_nho": "Học thuộc: đề có 'contradicting, suggestions, generalize, suggestion' -> chọn D. Xanh (chọn): acceptable, snippets, genuine. Đỏ (loại): written, flagged, context-dependent."
     }
   },
   {
@@ -21769,7 +21769,7 @@
       "cau_tuong_tu": [
         154
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc. Giống câu #154 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): append-system-prompt, file-reading, overwriting. Đỏ (loại): incompatible, repo, stream-processing. Giống câu #154."
     }
   },
   {
@@ -21908,7 +21908,7 @@
       "cau_tuong_tu": [
         144
       ],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Không cần học thuộc. Giống câu #144 (cùng đáp án)."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> A. Xanh (chọn): distinguishing, fixtures, valuable. Đỏ (loại): low-scoring, developers, post-generation. Giống câu #144."
     }
   },
   {
@@ -22036,10 +22036,10 @@
       "tu_khoa_loai": [
         "A: instructing, forward",
         "B: environmental, variables",
-        "C: prepended, sending"
+        "C: Prepended, sending"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Học thuộc: đề có 'enthusiastic, reasoning, discovery, persist' -> chọn D (đáp án dài thứ 4), nhớ từ 'system, prompt'. Mẹo sẽ chọn sai: A."
+      "cach_nho": "Học thuộc: đề có 'enthusiastic, reasoning, discovery, persist' -> chọn D. Xanh (chọn): system, prompt. Đỏ (loại): instructing, forward, environmental."
     }
   },
   {
@@ -22157,7 +22157,7 @@
         "D: local, servers"
       ],
       "cau_tuong_tu": [],
-      "cach_nho": "Dùng mẹo: chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Không cần học thuộc."
+      "cach_nho": "Dùng mẹo: Chọn đáp án dài nhất (bỏ qua đáp án có 'without'/'alone') -> B. Xanh (chọn): .mcp.json, ~/.claude.json. Đỏ (loại): project-level, servers, local."
     }
   }
 ]
